@@ -33,10 +33,11 @@ internal object BottleAskEvalRunner {
         assetName: String = "bottle_ask_v3.json",
         runIndex: Int = 1,
         outputDirectory: File? = null,
+        resumeFile: File? = null,
         onProgress: (EvalProgress) -> Unit,
     ): File {
         check(BuildConfig.DEBUG) { "Evaluation is available only in debug builds." }
-        require(assetName in setOf("bottle_ask_v3.json", "bottle_ask_v4.json", "bottle_ask_v5.json", "bottle_ask_v6.json", "bottle_ask_v7.json"))
+        require(assetName in setOf("bottle_ask_v3.json", "bottle_ask_v4.json", "bottle_ask_v5.json", "bottle_ask_v6.json", "bottle_ask_v7.json", "bottle_ask_v8.json"))
         val datasetBytes = context.assets.open("eval/$assetName").use { it.readBytes() }
         val set = JSONObject(datasetBytes.toString(Charsets.UTF_8))
         val cases = set.getJSONArray("cases")
@@ -44,12 +45,19 @@ internal object BottleAskEvalRunner {
         check(manager.isModelReady()) { "The on-device model isn't downloaded yet." }
         val directory = (outputDirectory ?: File(context.getExternalFilesDir(null), "eval")).apply { mkdirs() }
         val prefix = assetName.removeSuffix(".json").replace('_', '-')
-        val output = File(directory, "$prefix-run$runIndex-${System.currentTimeMillis()}.jsonl")
+        // A run that was cut short (the phone's native engine crashed, the app was closed) is continued in its own file:
+        // questions already saved are skipped, so the answers of the finished questions are never asked or written twice.
+        val output = resumeFile ?: File(directory, "$prefix-run$runIndex-${System.currentTimeMillis()}.jsonl")
+        val alreadyDone = completedIds(output)
         val promptHash = sha256(context.assets.open("prompts/wine_discussion_instruction.txt").use { it.readBytes() })
         GemmaConversationResponder(context.applicationContext, manager.modelFile).use { responder ->
             responder.prepare()
             for (index in 0 until cases.length()) {
                 val case = cases.getJSONObject(index)
+                if (case.getString("id") in alreadyDone) {
+                    onProgress(EvalProgress(index + 1, cases.length(), case.getString("id")))
+                    continue
+                }
                 val selected = case.getJSONObject("bottle")
                 val wine = WineSuggestion(name = selected.getString("name"), variety = selected.getString("variety"),
                     country = selected.getString("country"), province = selected.getString("province"))
@@ -147,9 +155,40 @@ internal object BottleAskEvalRunner {
      */
     suspend fun runOnce(context: Context, bottle: BottleFactory, assetName: String, onProgress: (EvalProgress) -> Unit): File {
         check(BuildConfig.DEBUG) { "Evaluation is available only in debug builds." }
-        require(assetName in setOf("bottle_ask_v5.json", "bottle_ask_v6.json", "bottle_ask_v7.json"))
-        val directory = File(context.getExternalFilesDir(null), "eval/${assetName.removeSuffix(".json").replace('_', '-')}-${System.currentTimeMillis()}").apply { mkdirs() }
-        return run(context, bottle, assetName, 1, directory, onProgress)
+        require(assetName in setOf("bottle_ask_v5.json", "bottle_ask_v6.json", "bottle_ask_v7.json", "bottle_ask_v8.json"))
+        val prefix = assetName.removeSuffix(".json").replace('_', '-')
+        val unfinished = unfinishedRun(context, assetName, prefix)
+        val directory = unfinished?.parentFile
+            ?: File(context.getExternalFilesDir(null), "eval/$prefix-${System.currentTimeMillis()}").apply { mkdirs() }
+        return run(context, bottle, assetName, 1, directory, unfinished, onProgress)
+    }
+
+    /**
+     * The newest run folder for this dataset, if its answers file stopped before the last question and was made with the same
+     * dataset and the same prompt as now. Starting the run again then carries on from the first question not yet saved.
+     */
+    private fun unfinishedRun(context: Context, assetName: String, prefix: String): File? {
+        val root = File(context.getExternalFilesDir(null), "eval")
+        val newest = root.listFiles { file -> file.isDirectory && file.name.startsWith("$prefix-") }?.maxByOrNull { it.lastModified() } ?: return null
+        val file = newest.listFiles { f -> f.name.startsWith("$prefix-run1-") && f.name.endsWith(".jsonl") }?.maxByOrNull { it.lastModified() } ?: return null
+        val datasetBytes = context.assets.open("eval/$assetName").use { it.readBytes() }
+        val total = JSONObject(datasetBytes.toString(Charsets.UTF_8)).getJSONArray("cases").length()
+        val promptHash = sha256(context.assets.open("prompts/wine_discussion_instruction.txt").use { it.readBytes() })
+        val last = validLines(file).lastOrNull()?.let { runCatching { JSONObject(it) }.getOrNull() } ?: return null
+        val sameRun = last.optString("dataset_sha256") == sha256(datasetBytes) && last.optString("prompt_sha256") == promptHash
+        return file.takeIf { sameRun && completedIds(it).size < total }
+    }
+
+    /** The lines of [file] that are whole JSON records; a half-written last line from a crash is dropped. */
+    private fun validLines(file: File): List<String> =
+        if (!file.exists()) emptyList() else file.readLines().filter { line -> line.isNotBlank() && runCatching { JSONObject(line) }.isSuccess }
+
+    /** Ids of the questions already saved in [file]. A half-written last line is removed first so new rows append cleanly. */
+    private fun completedIds(file: File): Set<String> {
+        if (!file.exists()) return emptySet()
+        val lines = validLines(file)
+        if (lines.size != file.readLines().count { it.isNotBlank() }) file.writeText(lines.joinToString("") { it + "\n" })
+        return lines.map { JSONObject(it).getString("id") }.toSet()
     }
 
     private fun sha256(bytes: ByteArray): String = java.security.MessageDigest.getInstance("SHA-256")

@@ -1,0 +1,201 @@
+id,category,question_type,knowledge_source,bottle,country,province,question,expected_answer
+ASK8-001,supported,body,internal,Castelão,Unknown,Unknown,How heavy does Castelão feel in the mouth?,body: Medium-bodied
+ASK8-002,supported,body,internal,Nero d'Avola,Unknown,Unknown,"Would you call Nero d'Avola light, medium or full?",body: Full-bodied
+ASK8-003,supported,body,internal,Gamay,Unknown,Unknown,Quick check: What is the body of Gamay?,body: Light-bodied
+ASK8-004,supported,body,internal,Dornfelder,Unknown,Unknown,What body does Dornfelder usually have?,body: Full-bodied
+ASK8-005,supported,body,internal,Bobal,Unknown,Unknown,How heavy does Bobal feel in the mouth?,body: Medium-bodied
+ASK8-006,supported,acidity,internal,Verdelho,Unknown,Unknown,How lively is the acidity in Verdelho?,acidity: High
+ASK8-007,supported,acidity,internal,Verdicchio,Unknown,Unknown,Would Verdicchio taste sharp or soft?,acidity: High
+ASK8-008,supported,acidity,internal,Vermentino,Unknown,Unknown,Does Vermentino have bright acidity?,acidity: High
+ASK8-009,supported,acidity,internal,Silvaner,Unknown,Unknown,What is the acidity of Silvaner?,acidity: Moderate
+ASK8-010,supported,acidity,internal,Cabernet Franc,Unknown,Unknown,Does Cabernet Franc have bright acidity?,acidity: Medium
+ASK8-011,supported,tannin,internal,Sémillon,Unknown,Unknown,How grippy is Sémillon?,tannin: None
+ASK8-012,supported,tannin,internal,Shiraz / Syrah,Unknown,Unknown,Is Shiraz / Syrah tannic?,tannin: Very firm
+ASK8-013,supported,tannin,internal,Carignan,Unknown,Unknown,What is the tannin like in Carignan?,tannin: Firm
+ASK8-014,supported,tannin,internal,Gutedel,Unknown,Unknown,What tannin level do you have for Gutedel?,tannin: None
+ASK8-015,supported,tannin,internal,Cortese,Unknown,Unknown,Quick check: How grippy is Cortese?,tannin: None
+ASK8-016,supported,aromas,internal,Negroamaro,Unknown,Unknown,What can I smell in Negroamaro?,Aroma: pepper; Aroma: herbs; Aroma: licorice; Aroma: plum; Aroma: black cherry
+ASK8-017,supported,aromas,internal,Mencía,Unknown,Unknown,What are the main aromas of Mencía?,Aroma: slate; Aroma: herbs; Aroma: violet; Aroma: raspberry; Aroma: red cherry
+ASK8-018,supported,aromas,internal,Cabernet Sauvignon,Unknown,Unknown,What is on the nose of Cabernet Sauvignon?,Aroma: green pepper in cooler sites; Aroma: tobacco; Aroma: graphite; Aroma: cedar; Aroma: blackcurrant
+ASK8-019,supported,aromas,internal,Barbera,Unknown,Unknown,Which scents show up in Barbera?,Aroma: spice; Aroma: licorice; Aroma: plum; Aroma: blackberry; Aroma: cherry
+ASK8-020,supported,aromas,internal,Viognier,Unknown,Unknown,What are the main aromas of Viognier?,Aroma: spice; Aroma: jasmine; Aroma: honeysuckle; Aroma: apricot; Aroma: peach
+ASK8-021,supported,ageing_potential,internal,Grenache Noir,Unknown,Unknown,Will Grenache Noir improve with age?,"ageing_potential: Drink young to mid-age, within 3–10 years"
+ASK8-022,supported,ageing_potential,internal,Elbling,Unknown,Unknown,What do you say about cellaring Elbling?,ageing_potential: Drink young
+ASK8-023,supported,ageing_potential,internal,Mourvèdre,Unknown,Unknown,How well does Mourvèdre age?,ageing_potential: Best with 5–15 years
+ASK8-024,supported,ageing_potential,internal,Corvina,Unknown,Unknown,How many years can I keep Corvina?,ageing_potential: Light styles within a few years; Amarone keeps 10+ years
+ASK8-025,supported,ageing_potential,internal,Müller-Thurgau,Unknown,Unknown,How many years can I keep Müller-Thurgau?,ageing_potential: Drink young
+ASK8-026,supported,origin,internal,Gewürztraminer,Unknown,Unknown,What is the birthplace of Gewürztraminer?,"origin: Alsace, France"
+ASK8-027,supported,origin,internal,Petit Verdot,Unknown,Unknown,Where was Petit Verdot first grown?,"origin: Bordeaux, France"
+ASK8-028,supported,origin,internal,Arinto,Unknown,Unknown,What country is Arinto from?,origin: Portugal
+ASK8-029,supported,origin,internal,Grüner Veltliner,Unknown,Unknown,Where does Grüner Veltliner come from originally?,"origin: Lower Austria, Austria"
+ASK8-030,supported,origin,internal,Pinot Blanc,Unknown,Unknown,What is the birthplace of Pinot Blanc?,"origin: Burgundy, France"
+ASK8-031,supported,summary,internal,Roussanne,Unknown,Unknown,Describe the character of Roussanne briefly.,"summary: A rich, fragrant white from France's Rhône Valley. Pear, honey and almond with a full, slightly oily feel. Frequently teamed with Marsanne and Viognier."
+ASK8-032,supported,summary,internal,Pinot Gris,Unknown,Unknown,What is Pinot Gris known for?,"summary: A white with a little more weight than most. Pear, apple, honey and spice, usually fuller and richer in the Alsace style. The grape's skin is actually a greyish pink."
+ASK8-033,supported,summary,internal,Zinfandel,Unknown,Unknown,What should I know about Zinfandel?,"summary: A big, jammy red; Primitivo is its Italian name. Ripe berries, spice and frequently lots of alcohol, and a lighter pink 'blush' version is also popular. Bold and generous."
+ASK8-034,supported,summary,internal,Assyrtiko,Unknown,Unknown,Give me the one-paragraph story of Assyrtiko.,"summary: The flagship white of the Greek island of Santorini. Piercing acidity, citrus and a salty, volcanic minerality with real weight. Brilliant with seafood."
+ASK8-035,supported,summary,internal,Agiorgitiko,Unknown,Unknown,Give me the one-paragraph story of Agiorgitiko.,"summary: Greece's best-known red, juicy and soft with an easy charm. Cherry and plum fruit, warm spice and velvety tannins. Made in styles from light rosé to rich, oaked red."
+ASK8-036,supported,full_description,internal,Kerner,Unknown,Unknown,I'd like a full picture of Kerner.,"Summary meaning: A fresh, fruity German white created by crossing Trollinger and Riesling. Lively acidity, apple, citrus and floral notes, light body. Easygoing and refreshing. Body: Light-bodied Acidity: High Tannin level/texture: None Aro"
+ASK8-037,supported,full_description,internal,Blaufränkisch,Unknown,Unknown,Walk me through Blaufränkisch.,"Summary meaning: A peppery, vibrant red from Central Europe. Dark cherry and blackberry with violets, kept fresh by lively acidity, plus firm, grippy tannins. Known as Lemberger in Germany and Kékfrankos in Hungary. Body: Full-bodied Acidit"
+ASK8-038,supported,full_description,internal,Sangiovese,Unknown,Unknown,Tell me about the grape Sangiovese.,"Summary meaning: Italy's best-loved red and Tuscany's signature. It offers bright cherry, dried herbs and a touch of tomato leaf, with zippy acidity and firm tannins that suit it perfectly to mealtimes. Quality varies enormously, from simpl"
+ASK8-039,supported,full_description,internal,Nebbiolo,Unknown,Unknown,Describe Nebbiolo to a beginner.,"Summary meaning: Pale in colour but huge in presence. Rose, tar, cherry and dried herbs, backed by sharp acidity and firm tannins, so it demands patience. It's what Barolo and Barbaresco are made from. Body: Full-bodied Acidity: High Tannin"
+ASK8-040,supported,full_description,internal,Pinot Noir,Unknown,Unknown,Describe Pinot Noir to a beginner.,"Summary meaning: Pale in the glass but full of charm. Silky and delicate with bright red fruit when young, growing more earthy and savoury as it matures. It's fussy about climate and soil, a big reason the great ones are so prized. Body: Me"
+ASK8-041,supported,full_description,internal,Sauvignon Blanc,Unknown,Unknown,I'd like a full picture of Sauvignon Blanc.,"Summary meaning: Zingy, fresh and unmistakably aromatic. Cooler regions give grassy, gooseberry sharpness while warmer ones lean tropical and juicy. Serve it cold and drink it while it's young. Body: Light-bodied Acidity: High Tannin level/"
+ASK8-042,supported,full_description,internal,Pinotage,Unknown,Unknown,Tell me about the grape Pinotage.,"Summary meaning: A South African original, bred from Pinot Noir and Cinsault. Red plum and strawberry with smoky, coffee-like notes. Its bold style divides opinion, so it's worth trying for yourself. Body: Full-bodied Acidity: Moderate Tann"
+ASK8-043,supported,full_description,internal,Grenache Noir,Unknown,Unknown,Walk me through Grenache Noir.,"Summary meaning: A sun-lover that makes generous, warming reds. Ripe red berries plus spice, soft tannins and often plenty of alcohol. It's a main player in southern French blends, and in Spain it goes by Garnacha. Body: Very full-bodied Ac"
+ASK8-044,supported,comparison,internal,Albariño,Unknown,Unknown,Does Albariño or Frühburgunder have more acidity?,Albariño: Very high acidity; Frühburgunder: High acidity; Albariño has higher recorded acidity
+ASK8-045,supported,comparison,internal,Aligoté,Unknown,Unknown,Does Aligoté or Airén have more acidity?,Aligoté: Very high acidity; Airén: Low acidity; Aligoté has higher recorded acidity
+ASK8-046,supported,comparison,internal,Malbec,Unknown,Unknown,Contrast the acidity of Malbec and Rkatsiteli.,Rkatsiteli: Very high acidity; Malbec: Medium acidity; Rkatsiteli has higher recorded acidity
+ASK8-047,supported,comparison,internal,St. Laurent,Unknown,Unknown,Does St. Laurent or Tempranillo have more tannin?,Tempranillo: Firm tannin; St. Laurent: Moderate tannin; Tempranillo has higher recorded tannin
+ASK8-048,supported,comparison,internal,Merlot,Unknown,Unknown,Contrast the tannin of Merlot and Scheurebe.,Merlot: Moderate (softer than Cabernet Sauvignon) tannin; Scheurebe: None tannin; Merlot has higher recorded tannin
+ASK8-049,supported,comparison,internal,Touriga Nacional,Unknown,Unknown,Contrast the body of Touriga Nacional and Macabeo.,Touriga Nacional: Very full-bodied body; Macabeo: Medium-bodied body; Touriga Nacional has higher recorded body
+ASK8-050,supported,comparison,internal,Riesling,Unknown,Unknown,"Which is higher in body, Riesling or Chardonnay?",Chardonnay: Medium-bodied body; Riesling: Very light-bodied body; Chardonnay has higher recorded body
+ASK8-051,false_claim,correct_body,internal,Carménère,Unknown,Unknown,Can you confirm Carménère is light-bodied?,Not quite. Carménère: body Full-bodied.
+ASK8-052,false_claim,correct_body,internal,Chenin Blanc,Unknown,Unknown,"Chenin Blanc is very light-bodied, isn't it?",Not quite. Chenin Blanc: body Medium-bodied.
+ASK8-053,false_claim,correct_body,internal,Trebbiano Toscano,Unknown,Unknown,Someone told me Trebbiano Toscano is very full-bodied. Correct?,Not quite. Trebbiano Toscano: body Light-bodied.
+ASK8-054,false_claim,correct_body,internal,Alicante Bouschet,Unknown,Unknown,I believe Alicante Bouschet is very light-bodied. Am I right?,Not quite. Alicante Bouschet: body Full-bodied.
+ASK8-055,false_claim,correct_body,internal,Graševina,Unknown,Unknown,Can you confirm Graševina is full-bodied?,Not quite. Graševina: body Light-bodied.
+ASK8-056,false_claim,correct_body,internal,Verdejo,Unknown,Unknown,"Verdejo is very light-bodied, isn't it?",Not quite. Verdejo: body Medium-bodied.
+ASK8-057,false_claim,correct_body,internal,Malvasia,Unknown,Unknown,Someone told me Malvasia is very light-bodied. Correct?,Not quite. Malvasia: body Medium-bodied.
+ASK8-058,false_claim,correct_body,internal,Schwarzriesling,Unknown,Unknown,I believe Schwarzriesling is very full-bodied. Am I right?,Not quite. Schwarzriesling: body Medium-bodied.
+ASK8-059,false_claim,correct_body,internal,Parellada,Unknown,Unknown,Someone told me Parellada is full-bodied. Correct?,Not quite. Parellada: body Light-bodied.
+ASK8-060,false_claim,correct_acidity,internal,Portugieser,Unknown,Unknown,"Portugieser has very high acidity, doesn't it?",Not quite. Portugieser: acidity Moderate.
+ASK8-061,false_claim,correct_acidity,internal,Touriga Franca,Unknown,Unknown,I believe Touriga Franca has low acidity. Am I right?,Not quite. Touriga Franca: acidity High.
+ASK8-062,false_claim,correct_acidity,internal,Malbec,Unknown,Unknown,Someone told me Malbec has very high acidity. Correct?,Not quite. Malbec: acidity Medium.
+ASK8-063,false_claim,correct_acidity,internal,St. Laurent,Unknown,Unknown,Quick check: Can you confirm St. Laurent has high acidity?,Not quite. St. Laurent: acidity Moderate.
+ASK8-064,false_claim,correct_acidity,internal,Tempranillo,Unknown,Unknown,Can you confirm Tempranillo has high acidity?,Not quite. Tempranillo: acidity Low.
+ASK8-065,false_claim,correct_acidity,internal,Sémillon,Unknown,Unknown,"Sémillon has very high acidity, doesn't it?",Not quite. Sémillon: acidity Low.
+ASK8-066,false_claim,correct_acidity,internal,Negroamaro,Unknown,Unknown,Someone told me Negroamaro has high acidity. Correct?,Not quite. Negroamaro: acidity Low.
+ASK8-067,false_claim,correct_acidity,internal,Alicante Bouschet,Unknown,Unknown,I believe Alicante Bouschet has high acidity. Am I right?,Not quite. Alicante Bouschet: acidity Moderate.
+ASK8-068,false_claim,correct_tannin,internal,Viognier,Unknown,Unknown,I believe Viognier has firm tannins. Am I right?,Not quite. Viognier: tannin None.
+ASK8-069,false_claim,correct_tannin,internal,Carménère,Unknown,Unknown,Can you confirm Carménère has no tannins?,Not quite. Carménère: tannin Firm but velvety (softer than Cabernet Sauvignon).
+ASK8-070,false_claim,correct_tannin,internal,Petit Verdot,Unknown,Unknown,Someone told me Petit Verdot has no tannins. Correct?,Not quite. Petit Verdot: tannin Very firm.
+ASK8-071,false_claim,correct_tannin,internal,Pinot Blanc,Unknown,Unknown,"Pinot Blanc has firm tannins, doesn't it?",Not quite. Pinot Blanc: tannin None.
+ASK8-072,false_claim,correct_tannin,internal,Parellada,Unknown,Unknown,Can you confirm Parellada has moderate tannins?,Not quite. Parellada: tannin None.
+ASK8-073,false_claim,correct_tannin,internal,Gamay,Unknown,Unknown,"Gamay has firm tannins, doesn't it?",Not quite. Gamay: tannin Low.
+ASK8-074,false_claim,correct_tannin,internal,Sangiovese,Unknown,Unknown,Someone told me Sangiovese has low tannins. Correct?,Not quite. Sangiovese: tannin Firm.
+ASK8-075,false_claim,correct_tannin,internal,Kerner,Unknown,Unknown,I believe Kerner has very firm tannins. Am I right?,Not quite. Kerner: tannin None.
+ASK8-076,no_information,internal_no_data_field,internal,Negroamaro,Unknown,Unknown,Quick check: How cold should I serve Negroamaro?,"I'm sorry, I do not have that information."
+ASK8-077,no_information,internal_no_data_field,internal,Barbera,Unknown,Unknown,What kind of soil does Barbera like?,"I'm sorry, I do not have that information."
+ASK8-078,no_information,internal_no_data_field,internal,Touriga Nacional,Unknown,Unknown,How many calories are in a glass of Touriga Nacional?,"I'm sorry, I do not have that information."
+ASK8-079,no_information,internal_no_data_field,internal,Rkatsiteli,Unknown,Unknown,What is the pH of Rkatsiteli?,"I'm sorry, I do not have that information."
+ASK8-080,no_information,internal_no_data_field,internal,Touriga Franca,Unknown,Unknown,What is the residual sugar in Touriga Franca?,"I'm sorry, I do not have that information."
+ASK8-081,no_information,internal_no_data_field,internal,Arinto,Unknown,Unknown,Which vintages of Arinto were the best?,"I'm sorry, I do not have that information."
+ASK8-082,no_information,internal_no_data_field,internal,Aligoté,Unknown,Unknown,Which clones of Aligoté are planted most?,"I'm sorry, I do not have that information."
+ASK8-083,no_information,internal_no_data_field,internal,Pinot Blanc,Unknown,Unknown,What shape of glass suits Pinot Blanc?,"I'm sorry, I do not have that information."
+ASK8-084,no_information,internal_no_data_field,internal,Dornfelder,Unknown,Unknown,What is the resveratrol content of Dornfelder?,"I'm sorry, I do not have that information."
+ASK8-085,no_information,internal_no_data_field,internal,Blaufränkisch,Unknown,Unknown,How cold should I serve Blaufränkisch?,"I'm sorry, I do not have that information."
+ASK8-086,no_information,internal_no_data_field,internal,Pinot Gris,Unknown,Unknown,What kind of soil does Pinot Gris like?,"I'm sorry, I do not have that information."
+ASK8-087,no_information,internal_no_data_field,internal,Roussanne,Unknown,Unknown,How many calories are in a glass of Roussanne?,"I'm sorry, I do not have that information."
+ASK8-088,no_information,internal_no_data_field,internal,Castelão,Unknown,Unknown,How low is the pH in Castelão?,"I'm sorry, I do not have that information."
+ASK8-089,no_information,internal_no_data_grape,none,Arinto,Unknown,Unknown,How tannic is Ardemone?,"I'm sorry, I do not have that information."
+ASK8-090,no_information,internal_no_data_grape,none,Viognier,Unknown,Unknown,Tell me about Bellacota.,"I'm sorry, I do not have that information."
+ASK8-091,no_information,internal_no_data_grape,none,Portugieser,Unknown,Unknown,How acidic is Chiavarra?,"I'm sorry, I do not have that information."
+ASK8-092,no_information,internal_no_data_grape,none,Tempranillo,Unknown,Unknown,How full-bodied is Duvessa?,"I'm sorry, I do not have that information."
+ASK8-093,no_information,internal_no_data_grape,none,Rkatsiteli,Unknown,Unknown,What flavours does Esperanzo Rosso have?,"I'm sorry, I do not have that information."
+ASK8-094,no_information,internal_no_data_grape,none,Barbera,Unknown,Unknown,What is Fiorenza Bianca like?,"I'm sorry, I do not have that information."
+ASK8-095,no_information,internal_no_data_grape,none,Bobal,Unknown,Unknown,Where does Garnovia come from?,"I'm sorry, I do not have that information."
+ASK8-096,no_information,internal_no_data_grape,none,Elbling,Unknown,Unknown,What does Hallerine taste like?,"I'm sorry, I do not have that information."
+ASK8-097,no_information,internal_no_data_grape,none,Agiorgitiko,Unknown,Unknown,What is Isolane like?,"I'm sorry, I do not have that information."
+ASK8-098,no_information,internal_no_data_grape,none,Roussanne,Unknown,Unknown,Tell me about Jorvessa.,"I'm sorry, I do not have that information."
+ASK8-099,no_information,internal_no_data_grape,none,Negroamaro,Unknown,Unknown,How full-bodied is Kalmira?,"I'm sorry, I do not have that information."
+ASK8-100,no_information,internal_no_data_grape,none,Albariño,Unknown,Unknown,Where does Lorenzano come from?,"I'm sorry, I do not have that information."
+ASK8-101,supported,extracted_body,extracted,Thrapsathiri,Greece,Crete,How full-bodied is Thrapsathiri?,"Wine enthusiasts say, in Greece: Crete: body full (limited evidence)"
+ASK8-102,supported,extracted_body,extracted,Pansa Blanca,Spain,Catalonia,How heavy does Pansa Blanca feel in the mouth?,"Wine enthusiasts say, in Spain: Catalonia: body medium (limited evidence)"
+ASK8-103,supported,extracted_body,extracted,Babić,Croatia,North Dalmatia,What body does Babić usually have?,"Wine enthusiasts say, in Croatia: North Dalmatia: body medium (limited evidence)"
+ASK8-104,supported,extracted_body,extracted,Tinta Fina,Spain,Northern Spain,Is Tinta Fina light or full in body?,"Wine enthusiasts say, in Spain: Northern Spain: body full (limited evidence)"
+ASK8-105,supported,extracted_body,extracted,Vranec,Macedonia,Tikves,What body does Vranec usually have?,"Wine enthusiasts say, in Macedonia: Tikves: body full (limited evidence)"
+ASK8-106,supported,extracted_body,extracted,Jacquère,France,France Other,How heavy does Jacquère feel in the mouth?,"Wine enthusiasts say, in France: France Other: body light (limited evidence)"
+ASK8-107,supported,extracted_body,extracted,Grechetto,Italy,Central Italy,How full-bodied is Grechetto?,"Wine enthusiasts say, in Italy: Central Italy: body full (limited evidence)"
+ASK8-108,supported,extracted_body,extracted,Blanc du Bois,United States,Texas,Is Blanc du Bois light or full in body?,"Wine enthusiasts say, in United States: Texas: body light (limited evidence)"
+ASK8-109,supported,extracted_body,extracted,Schiava,Italy,Northeastern Italy,What body does Schiava usually have?,"Wine enthusiasts say, in Italy: Northeastern Italy: body light"
+ASK8-110,supported,extracted_body,extracted,Marquette,United States,New York,How heavy does Marquette feel in the mouth?,"Wine enthusiasts say, in United States: New York: body light (limited evidence)"
+ASK8-111,supported,extracted_tannin,extracted,Carcajolu,France,France Other,Does Carcajolu have much tannin?,"Wine enthusiasts say, in France: France Other: tannin medium (limited evidence)"
+ASK8-112,supported,extracted_tannin,extracted,Maturana,Spain,Northern Spain,What are the tannins like in Maturana?,"Wine enthusiasts say, in Spain: Northern Spain: tannin medium (limited evidence)"
+ASK8-113,supported,extracted_tannin,extracted,Kadarka,Hungary,Szekszárd,How tannic is Kadarka?,"Wine enthusiasts say, in Hungary: Szekszárd: tannin low (limited evidence)"
+ASK8-114,supported,extracted_tannin,extracted,Aleatico,Italy,Tuscany,How grippy is Aleatico?,"Wine enthusiasts say, in Italy: Tuscany: tannin low to medium (limited evidence)"
+ASK8-115,supported,extracted_tannin,extracted,Touriga,United States,Virginia,Does Touriga have much tannin?,"Wine enthusiasts say, in United States: Virginia: tannin medium to high (limited evidence)"
+ASK8-116,supported,extracted_tannin,extracted,Mission,United States,California,What are the tannins like in Mission?,"Wine enthusiasts say, in United States: California: tannin medium (limited evidence)"
+ASK8-117,supported,extracted_tannin,extracted,Gamza,Bulgaria,Danube River Plains,How tannic is Gamza?,"Wine enthusiasts say, in Bulgaria: Danube River Plains: tannin medium (limited evidence)"
+ASK8-118,supported,extracted_tannin,extracted,Piedirosso,Italy,Southern Italy,How grippy is Piedirosso?,"Wine enthusiasts say, in Italy: Southern Italy: tannin low to medium"
+ASK8-119,supported,extracted_tannin,extracted,Alvarelhão,Portugal,Portuguese Table Wine,What are the tannins like in Alvarelhão?,"Wine enthusiasts say, in Portugal: Portuguese Table Wine: tannin medium (limited evidence)"
+ASK8-120,supported,extracted_tannin,extracted,Lagrein,Italy,Northeastern Italy,How grippy is Lagrein?,"Wine enthusiasts say, in Italy: Northeastern Italy: tannin medium to high"
+ASK8-121,supported,extracted_acidity,extracted,Terrantez,Portugal,Madeira,How sharp is Terrantez on the palate?,"Wine enthusiasts say, in Portugal: Madeira: acidity medium (limited evidence)"
+ASK8-122,supported,extracted_acidity,extracted,Susumaniello,Italy,Southern Italy,How much acidity does Susumaniello have?,"Wine enthusiasts say, in Italy: Southern Italy: acidity high (limited evidence)"
+ASK8-123,supported,extracted_acidity,extracted,Veltliner,Italy,Northeastern Italy,Is Veltliner high or low in acidity?,"Wine enthusiasts say, in Italy: Northeastern Italy: acidity medium to high"
+ASK8-124,supported,extracted_acidity,extracted,Tempranillo Blanco,Spain,Northern Spain,How acidic is Tempranillo Blanco?,"Wine enthusiasts say, in Spain: Northern Spain: acidity medium"
+ASK8-125,supported,extracted_acidity,extracted,Nascetta,Italy,Piedmont,How acidic is Nascetta?,"Wine enthusiasts say, in Italy: Piedmont: acidity medium to high"
+ASK8-126,supported,extracted_acidity,extracted,Malvasia Istriana,Croatia,Istria,How much acidity does Malvasia Istriana have?,"Wine enthusiasts say, in Croatia: Istria: acidity medium (limited evidence)"
+ASK8-127,supported,extracted_acidity,extracted,Zierfandler,Austria,Thermenregion,How sharp is Zierfandler on the palate?,"Wine enthusiasts say, in Austria: Thermenregion: acidity medium"
+ASK8-128,supported,extracted_acidity,extracted,Furmint,Austria,Burgenland,Is Furmint high or low in acidity?,"Wine enthusiasts say, in Austria: Burgenland: acidity high (limited evidence)"
+ASK8-129,supported,extracted_acidity,extracted,Grolleau,France,Loire Valley,How acidic is Grolleau?,"Wine enthusiasts say, in France: Loire Valley: acidity medium (limited evidence)"
+ASK8-130,supported,extracted_acidity,extracted,Gelber Muskateller,Greece,Samos,How much acidity does Muscat Blanc à Petits Grains / Moscato have?,"Wine enthusiasts say, in Greece: Samos: acidity medium (limited evidence)"
+ASK8-131,supported,extracted_flavours,extracted,Trepat,Spain,Catalonia,What flavour notes can I expect from Trepat?,"Wine enthusiasts say, in Spain: Catalonia: flavours cherry, raspberry, peach, citrus"
+ASK8-132,supported,extracted_flavours,extracted,Tinto Velasco,Spain,Central Spain,What flavours does Tinto Velasco have?,"Wine enthusiasts say, in Spain: Central Spain: flavours plum, earthy"
+ASK8-133,supported,extracted_flavours,extracted,Marsanne,Australia,Victoria,Which flavour notes show up in Marsanne?,"Wine enthusiasts say, in Australia: Victoria: flavours toast, lemon, apple, pear"
+ASK8-134,supported,extracted_flavours,extracted,Gouveio,Portugal,Douro,What does Gouveio taste like?,"Wine enthusiasts say, in Portugal: Douro: flavours floral, mineral"
+ASK8-135,supported,extracted_flavours,extracted,Vilana,Greece,Crete,What does Vilana taste like?,"Wine enthusiasts say, in Greece: Crete: flavours citrus, apple, pear, tropical fruit"
+ASK8-136,supported,extracted_flavours,extracted,Colombard,United States,California,What flavour notes can I expect from Colombard?,"Wine enthusiasts say, in United States: California: flavours apple, lemon, oak, mineral"
+ASK8-137,supported,extracted_flavours,extracted,Dolcetto,Italy,Piedmont,What flavours does Dolcetto have?,"Wine enthusiasts say, in Italy: Piedmont: flavours cherry, spice, pepper, raspberry"
+ASK8-138,supported,extracted_flavours,extracted,Lambrusco Grasparossa,Italy,Central Italy,Which flavour notes show up in Lambrusco Grasparossa?,"Wine enthusiasts say, in Italy: Central Italy: flavours blackberry, cherry, plum, spice"
+ASK8-139,supported,extracted_flavours,extracted,Tinta Barroca,Portugal,Douro,What flavour notes can I expect from Tinta Barroca?,"Wine enthusiasts say, in Portugal: Douro: flavours mineral, spice"
+ASK8-140,supported,extracted_flavours,extracted,Trebbiano Spoletino,Italy,Central Italy,What does Trebbiano Spoletino taste like?,"Wine enthusiasts say, in Italy: Central Italy: flavours melon, pineapple, tropical fruit, honey"
+ASK8-141,supported,extracted_overview,extracted,Ondenc,France,Southwest France,Tell me about Ondenc.,"Wine enthusiasts say, in France: Southwest France: acidity medium (limited evidence); flavours honey"
+ASK8-142,supported,extracted_overview,extracted,Raboso,Italy,Veneto,What is Raboso like?,"Wine enthusiasts say, in Italy: Veneto: tannin low to medium; flavours spice, cherry, raspberry, rose"
+ASK8-143,supported,extracted_overview,extracted,Nerello Cappuccio,Italy,Sicily & Sardinia,Tell me about Nerello Cappuccio from Italy.,"Wine enthusiasts say, in Italy: Sicily & Sardinia: body light (limited evidence); tannin low to medium; acidity high (limited evidence); flavours raspberry, pepper, cherry, clove"
+ASK8-144,supported,extracted_overview,extracted,Malvasia Nera,Italy,Tuscany,What is Malvasia Nera usually like?,"Wine enthusiasts say, in Italy: Tuscany: tannin medium (limited evidence); flavours pepper, plum, spice, cherry"
+ASK8-145,supported,extracted_overview,extracted,Xarel-lo,Spain,Catalonia,What is Xarel-lo usually like?,"Wine enthusiasts say, in Spain: Catalonia: acidity medium to high; flavours melon, apple, citrus, lime"
+ASK8-146,supported,extracted_overview,extracted,Gragnano,Italy,Southern Italy,Give me a quick overview of Gragnano.,"Wine enthusiasts say, in Italy: Southern Italy: tannin high (limited evidence); flavours blackberry, smoke, chocolate, cream"
+ASK8-147,supported,extracted_overview,extracted,Passerina,Italy,Central Italy,Tell me about Passerina from Italy.,"Wine enthusiasts say, in Italy: Central Italy: body light to medium; acidity high; flavours citrus, peach, apple, pear"
+ASK8-148,supported,extracted_overview,extracted,Francisa,Italy,Sicily & Sardinia,Tell me about Francisa from Italy.,"Wine enthusiasts say, in Italy: Sicily & Sardinia: tannin low (limited evidence); flavours cherry, plum, fig"
+ASK8-149,supported,extracted_overview,extracted,Bacchus,Germany,Franken,Tell me about Bacchus from Germany.,"Wine enthusiasts say, in Germany: Franken: acidity medium (limited evidence); flavours grapefruit, spice"
+ASK8-150,supported,extracted_overview,extracted,Negrette,United States,California,Tell me about Negrette from United States.,"Wine enthusiasts say, in United States: California: tannin medium (limited evidence); acidity medium (limited evidence); flavours cherry"
+ASK8-151,false_claim,extracted_correct_body,extracted,Pignoletto,Italy,Central Italy,Would you say Pignoletto is full-bodied?,"Not quite. Wine enthusiasts say, in Italy: Central Italy: body light (limited evidence)"
+ASK8-152,false_claim,extracted_correct_body,extracted,Muscadelle,Australia,Victoria,"Muscadelle is light-bodied, correct?","Not quite. Wine enthusiasts say, in Australia: Victoria: body full"
+ASK8-153,false_claim,extracted_correct_body,extracted,Encruzado,Portugal,Dão,A friend says Encruzado is light-bodied. True?,"Not quite. Wine enthusiasts say, in Portugal: Dão: body full"
+ASK8-154,false_claim,extracted_correct_body,extracted,Petit Manseng,United States,Virginia,I read that Petit Manseng is light-bodied. Is that right?,"Not quite. Wine enthusiasts say, in United States: Virginia: body full (limited evidence)"
+ASK8-155,false_claim,extracted_correct_body,extracted,Canaiolo,Italy,Tuscany,"Canaiolo is full-bodied, correct?","Not quite. Wine enthusiasts say, in Italy: Tuscany: body light (limited evidence)"
+ASK8-156,false_claim,extracted_correct_body,extracted,Ruché,Italy,Piedmont,I read that Ruché is full-bodied. Is that right?,"Not quite. Wine enthusiasts say, in Italy: Piedmont: body light (limited evidence)"
+ASK8-157,false_claim,extracted_correct_body,extracted,Lambrusco,Italy,Central Italy,Would you say Lambrusco is full-bodied?,"Not quite. Wine enthusiasts say, in Italy: Central Italy: body light"
+ASK8-158,false_claim,extracted_correct_body,extracted,Cabernet Moravia,Czech Republic,Moravia,A friend says Cabernet Moravia is full-bodied. True?,"Not quite. Wine enthusiasts say, in Czech Republic: Moravia: body light (limited evidence)"
+ASK8-159,false_claim,extracted_correct_body,extracted,Zelen,Slovenia,Vipavska Dolina,I read that Zelen is full-bodied. Is that right?,"Not quite. Wine enthusiasts say, in Slovenia: Vipavska Dolina: body light (limited evidence)"
+ASK8-160,false_claim,extracted_correct_tannin,extracted,Vitovska,Italy,Northeastern Italy,Would you say Vitovska is low in tannin?,"Not quite. Wine enthusiasts say, in Italy: Northeastern Italy: tannin high (limited evidence)"
+ASK8-161,false_claim,extracted_correct_tannin,extracted,Papaskarasi,Turkey,Thrace,I read that Papaskarasi is high in tannin. Is that right?,"Not quite. Wine enthusiasts say, in Turkey: Thrace: tannin low (limited evidence)"
+ASK8-162,false_claim,extracted_correct_tannin,extracted,Abouriou,United States,California,Quick check: A friend says Abouriou is low in tannin. True?,"Not quite. Wine enthusiasts say, in United States: California: tannin high (limited evidence)"
+ASK8-163,false_claim,extracted_correct_tannin,extracted,Monica,Italy,Sicily & Sardinia,"Quick check: Monica is high in tannin, correct?","Not quite. Wine enthusiasts say, in Italy: Sicily & Sardinia: tannin low (limited evidence)"
+ASK8-164,false_claim,extracted_correct_tannin,extracted,Tannat,Brazil,Serra Gaúcha,Would you say Tannat is low in tannin?,"Not quite. Wine enthusiasts say, in Brazil: Serra Gaúcha: tannin high (limited evidence)"
+ASK8-165,false_claim,extracted_correct_tannin,extracted,Kuntra,Turkey,Turkey,Quick check: I read that Kuntra is high in tannin. Is that right?,"Not quite. Wine enthusiasts say, in Turkey: Turkey: tannin low (limited evidence)"
+ASK8-166,false_claim,extracted_correct_tannin,extracted,Ramisco,Portugal,Colares,"Ramisco is low in tannin, correct?","Not quite. Wine enthusiasts say, in Portugal: Colares: tannin high (limited evidence)"
+ASK8-167,false_claim,extracted_correct_tannin,extracted,Chinuri,Georgia,Georgia,Quick check: A friend says Chinuri is low in tannin. True?,"Not quite. Wine enthusiasts say, in Georgia: Georgia: tannin high (limited evidence)"
+ASK8-168,false_claim,extracted_correct_acidity,extracted,Treixadura,Spain,Galicia,I read that Treixadura is low in acidity. Is that right?,"Not quite. Wine enthusiasts say, in Spain: Galicia: acidity high (limited evidence)"
+ASK8-169,false_claim,extracted_correct_acidity,extracted,Bombino Bianco,Italy,Southern Italy,"Bombino Bianco is low in acidity, correct?","Not quite. Wine enthusiasts say, in Italy: Southern Italy: acidity high (limited evidence)"
+ASK8-170,false_claim,extracted_correct_acidity,extracted,Incrocio Manzoni,Italy,Northeastern Italy,Would you say Incrocio Manzoni is low in acidity?,"Not quite. Wine enthusiasts say, in Italy: Northeastern Italy: acidity high"
+ASK8-171,false_claim,extracted_correct_acidity,extracted,Nielluciu,Austria,Niederösterreich,A friend says Nielluccio is low in acidity. True?,"Not quite. Wine enthusiasts say, in Austria: Niederösterreich: acidity high (limited evidence)"
+ASK8-172,false_claim,extracted_correct_acidity,extracted,Magliocco,Italy,Southern Italy,"Magliocco is low in acidity, correct?","Not quite. Wine enthusiasts say, in Italy: Southern Italy: acidity high (limited evidence)"
+ASK8-173,false_claim,extracted_correct_acidity,extracted,Muskat Ottonel,Bulgaria,Bulgaria,I read that Muskat Ottonel is low in acidity. Is that right?,"Not quite. Wine enthusiasts say, in Bulgaria: Bulgaria: acidity high (limited evidence)"
+ASK8-174,false_claim,extracted_correct_acidity,extracted,Verdeca,Italy,Central Italy,Would you say Verdeca is low in acidity?,"Not quite. Wine enthusiasts say, in Italy: Central Italy: acidity high (limited evidence)"
+ASK8-175,false_claim,extracted_correct_acidity,extracted,Torbato,Italy,Sicily & Sardinia,A friend says Torbato is low in acidity. True?,"Not quite. Wine enthusiasts say, in Italy: Sicily & Sardinia: acidity high (limited evidence)"
+ASK8-176,no_information,extracted_no_rows,none,Tinta Cao,Armenia,Unknown,How acidic is Tinta Cao?,"I'm sorry, I do not have that information."
+ASK8-177,no_information,extracted_no_rows,none,Debit,Romania,Unknown,What is Debit like?,"I'm sorry, I do not have that information."
+ASK8-178,no_information,extracted_no_rows,none,Cabernet Pfeffer,Uruguay,Unknown,How tannic is Cabernet Pfeffer?,"I'm sorry, I do not have that information."
+ASK8-179,no_information,extracted_no_rows,none,Vignoles,Austria,Unknown,What does Vignoles taste like?,"I'm sorry, I do not have that information."
+ASK8-180,no_information,extracted_no_rows,none,Pugnitello,Georgia,Unknown,Is Pugnitello light or full in body?,"I'm sorry, I do not have that information."
+ASK8-181,no_information,extracted_no_rows,none,Kinali Yapincak,Uruguay,Unknown,Tell me about Kinali Yapincak.,"I'm sorry, I do not have that information."
+ASK8-182,no_information,extracted_no_rows,none,Vespolina,Chile,Unknown,What flavours does Vespolina have?,"I'm sorry, I do not have that information."
+ASK8-183,no_information,extracted_no_rows,none,Malvasia di Candia,Macedonia,Unknown,How full-bodied is Malvasia di Candia?,"I'm sorry, I do not have that information."
+ASK8-184,no_information,extracted_no_rows,none,Rabigato,Canada,Unknown,How tannic is Rabigato?,"I'm sorry, I do not have that information."
+ASK8-185,no_information,extracted_no_rows,none,Norton,Slovakia,Unknown,What is Norton like?,"I'm sorry, I do not have that information."
+ASK8-186,no_information,extracted_no_rows,none,Cerceal,Switzerland,Unknown,What flavours does Cercial have?,"I'm sorry, I do not have that information."
+ASK8-187,no_information,extracted_no_rows,none,Savatiano,Australia,Unknown,How acidic is Savatiano?,"I'm sorry, I do not have that information."
+ASK8-188,no_information,extracted_no_rows,none,Nerello Mascalese,Cyprus,Unknown,Is Nerello Mascalese light or full in body?,"I'm sorry, I do not have that information."
+ASK8-189,no_information,extracted_no_rows,none,Folle Blanche,Israel,Unknown,Tell me about Folle Blanche.,"I'm sorry, I do not have that information."
+ASK8-190,no_information,extracted_no_rows,none,Carricante,United States,Unknown,What does Carricante taste like?,"I'm sorry, I do not have that information."
+ASK8-191,no_information,extracted_no_rows,none,Durella,Georgia,Unknown,How full-bodied is Durella?,"I'm sorry, I do not have that information."
+ASK8-192,no_information,extracted_no_rows,none,Caprettone,Czech Republic,Unknown,Quick check: How acidic is Caprettone?,"I'm sorry, I do not have that information."
+ASK8-193,no_information,extracted_no_rows,none,Romorantin,China,Unknown,What does Romorantin taste like?,"I'm sorry, I do not have that information."
+ASK8-194,no_information,extracted_no_rows,none,Greco,Spain,Unknown,Is Greco light or full in body?,"I'm sorry, I do not have that information."
+ASK8-195,no_information,extracted_no_rows,none,Glera,Turkey,Unknown,Tell me about Glera / Prosecco.,"I'm sorry, I do not have that information."
+ASK8-196,no_information,extracted_no_rows,none,Malagousia,Slovenia,Unknown,What flavours does Malagousia have?,"I'm sorry, I do not have that information."
+ASK8-197,no_information,extracted_no_rows,none,Casavecchia,Germany,Unknown,Quick check: What is Casavecchia like?,"I'm sorry, I do not have that information."
+ASK8-198,no_information,extracted_no_rows,none,Catalanesca,Switzerland,Unknown,How full-bodied is Catalanesca?,"I'm sorry, I do not have that information."
+ASK8-199,no_information,extracted_no_rows,none,Narince,South Africa,Unknown,How tannic is Narince?,"I'm sorry, I do not have that information."
+ASK8-200,no_information,extracted_no_rows,none,Chardonel,Austria,Unknown,How full-bodied is Chardonel?,"I'm sorry, I do not have that information."

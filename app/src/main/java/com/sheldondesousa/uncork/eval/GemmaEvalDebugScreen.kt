@@ -194,6 +194,17 @@ internal fun GemmaEvalDebugScreen(onBack: () -> Unit,
                         stage1Controller.paused = stage1Paused
                     }) { Text(if (stage1Paused) "Resume" else "Pause after this case") }
                     TextButton(onClick = { stage1Job?.cancel() }) { Text("Cancel run") }
+                if (bottle != null) Button(onClick = {
+                    state = EvalRunState.Running(0, 200, "ASK8")
+                    stage1Job = scope.launch {
+                        runCatching {
+                            BottleAskEvalRunner.runOnce(context, bottle, "bottle_ask_v8.json") { progress ->
+                                state = EvalRunState.Running(progress.completed, progress.total, progress.lastCaseId)
+                            }
+                        }.onSuccess { file -> state = EvalRunState.Done(file) }
+                            .onFailure { error -> state = EvalRunState.Failed(error.message ?: error.javaClass.simpleName) }
+                    }
+                }) { Text("Run ASK v8: 200 answerable, false-claim and no-data questions × 1 run") }
                 }
             }
 

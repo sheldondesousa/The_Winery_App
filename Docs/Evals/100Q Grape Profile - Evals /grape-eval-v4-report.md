@@ -22,18 +22,22 @@ Gemma's own answers are accurate and mostly complete: 92 to 94% fully correct, o
 
 ## Results
 
-| Measure | Run 1 | Runs 2 and 3 |
-|---|---|---|
-| **Decision, what the user sees** | **91%** (precision 100%, recall 88%, F1 93.6%) | same |
-| Fully correct (2) / partial (1) / zero (0) | 86 / 5 / 9 | 87 / 4 / 9 |
-| Weighted score (partial = half) | 88.5% | 89.0% |
-| **Gemma-written answers fully correct** | **61 of 66 (92.4%)** | **62 of 66 (93.9%)** |
-| Gemma-only claim precision / recall / F1 | 99.6% / 96.5% / 98.0% | 99.6% / 97.6% / 98.6% |
-| Whole-app claim precision / recall / F1 | 95.7% / 83.7% / 89.3% | 95.7% / 84.7% / 89.9% |
-| Unsupported questions refused correctly | 25 of 25 (by Kotlin) | same |
-| Time to first word (median) | 0.40 s | 0.41 to 0.46 s |
-| Full reply (median / slowest 5%) | 4.3 s / 7.4 s | 4.4 to 5.7 s / 7.6 to 10.1 s |
-| Answers over 6 sentences | 1 (ASK4-013, 7 sentences) | same |
+| | Run 1 | Run 2 | Run 3 |
+|---|---|---|---|
+| **Overall** | | | |
+| Decision (accuracy; answer vs decline, what the user sees) | 91% | 91% | 91% |
+| Answers Fully Correct - App | 86% | 87% | 87% |
+| Answers Partially Correct - App | 5% | 4% | 4% |
+| Answers Fully Correct - Gemma | 92.4% (61 of 66) | 93.9% (62 of 66) | 93.9% (62 of 66) |
+| Answers Partially Correct - Gemma | 7.6% (5 of 66) | 6.1% (4 of 66) | 6.1% (4 of 66) |
+| **Performance - App** | | | |
+| Claims precision | 95.7% | 95.7% | 95.7% |
+| Claims recall | 83.7% | 84.7% | 84.7% |
+| Claims F1 | 89.3% | 89.9% | 89.9% |
+| **Performance - Gemma** | | | |
+| Claims precision | 99.6% | 99.6% | 99.6% |
+| Claims recall | 96.5% | 97.6% | 97.6% |
+| Claims F1 | 98.0% | 98.6% | 98.6% |
 
 ## Confidence intervals
 
@@ -42,34 +46,20 @@ Gemma's own answers are accurate and mostly complete: 92 to 94% fully correct, o
 | Measure | Run 1 | 95% interval | Runs 2 and 3 | 95% interval |
 |---|---|---|---|---|
 | Decision accuracy (what the user sees) | 91 of 100 | 84–95% | 91 of 100 | 84–95% |
-| Decision recall | 66 of 75 | 79–94% | 66 of 75 | 79–94% |
 | Fully correct, whole app | 86 of 100 | 78–91% | 87 of 100 | 79–92% |
 | Fully correct, Gemma-written answers | 61 of 66 | 83–97% | 62 of 66 | 85–98% |
 | Unsupported questions refused | 25 of 25 | 87–100% | 25 of 25 | 87–100% |
 
-## By question type (run 1)
+## Other results
 
-| Type | Questions | Fully correct |
-|---|---|---|
-| Comparison | 10 | 10 |
-| Body, acidity, aromas, origin | 15 | 15 |
-| Tannin | 4 | 3 (the miss is Kotlin's) |
-| False claims | 25 | 24 (the miss is Kotlin's) |
-| Unsupported | 25 | 25 |
-| Full description | 15 | 9 (4 are Kotlin's) |
-| Summary | 3 | 0 (1 Kotlin, 2 partial) |
-| Ageing | 3 | 0 (2 Kotlin, 1 partial) |
-
-## What cost points, and who owns them
-
-| Cause | Owner | Questions | Grade |
+| Measure | Run 1 | Run 2 | Run 3 |
 |---|---|---|---|
-| Reply check replaced a good answer with a refusal: ASK4-005, 006, 007, 030, 037, 039 | Kotlin | 6 | 0 |
-| Winery list instead of the grape answer: ASK4-015 Carignan, 049 Müller-Thurgau, 064 Kerner | Kotlin | 3 | 0 |
-| Description left out core fields Kotlin supplied: ASK4-008 Carménère (no body or acidity); ASK4-001 Barbera, run 1 only | Gemma (omission) | 2 (1 in runs 2 and 3) | 1 |
-| Summary only partly covered: ASK4-032 Cabernet Sauvignon, 046 Petit Verdot | Gemma (omission) | 2 | 1 |
-| Ageing wording shifts the meaning: ASK4-044 "enjoyed after 8 to 15 years" | Gemma (error) | 1 | 1 |
-| Seven sentences, over the limit of six: ASK4-013; the content is correct | Gemma (format) | 1 | 2, flagged |
+| Fully correct (2) / partial (1) / zero (0) | 86 / 5 / 9 | 87 / 4 / 9 | 87 / 4 / 9 |
+| Weighted score (partial = half) | 88.5% | 89.0% | 89.0% |
+| Unsupported questions refused correctly | 25 of 25 (by Kotlin) | same | same |
+| Time to first word (median) | 0.40 s | 0.41 s | 0.46 s |
+| Full reply (median / slowest 5%) | 4.3 s / 7.4 s | 4.4 s / 7.6 s | 5.7 s / 10.1 s |
+| Answers over 6 sentences | 1 (ASK4-013, 7 sentences) | same | same |
 
 ## What I'd take from this
 
