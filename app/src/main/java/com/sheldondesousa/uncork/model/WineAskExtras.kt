@@ -363,12 +363,36 @@ class WineAskExtras(
     private val loadWineryWines: suspend (winery: String, country: String?, limit: Int, exclude: Set<String>) -> WineryWinesSample? = { _, _, _, _ -> null },
     private val loadReviews: suspend (spellings: List<String>, country: String) -> VarietyCountryDigest?,
 ) : AskExtras {
-    private val sentGrapes = ownGrapes.toMutableSet()
-    private val sentKaggleExtracted = mutableSetOf<String>()
-    private val sentWineries = mutableSetOf<String>()
-    private val sentReviews = mutableSetOf<String>()
+    // Topics already put in front of Gemma. A topic counts as sent only for a few turns: older facts are held loosely, so a
+    // topic brought back later is sent again. The open wine's own grape (in the first message) stays sent.
+    private var lookupTurn = 0
+
+    private inner class SentTopics(initiallyKept: Set<String> = emptySet()) {
+        private val permanent = initiallyKept.toMutableSet()
+        private val sentAt = mutableMapOf<String, Int>()
+
+        operator fun contains(key: String): Boolean =
+            key in permanent || sentAt[key]?.let { lookupTurn - it < GemmaConversationResponder.RESURFACE_FACTS_AFTER_TURNS } == true
+
+        fun add(key: String): Boolean {
+            if (key in this) return false
+            sentAt[key] = lookupTurn
+            return true
+        }
+
+        operator fun plusAssign(key: String) { sentAt[key] = lookupTurn }
+        operator fun plusAssign(keys: Iterable<String>) { keys.forEach { sentAt[it] = lookupTurn } }
+        fun remove(key: String) { sentAt.remove(key) }
+        fun keep(keys: Set<String>) { permanent += keys }
+        fun clear() { sentAt.clear(); permanent.clear() }
+    }
+
+    private val sentGrapes = SentTopics(ownGrapes)
+    private val sentKaggleExtracted = SentTopics()
+    private val sentWineries = SentTopics()
+    private val sentReviews = SentTopics()
     private val sentAskPlace = mutableSetOf<String>()
-    private val sentProduction = mutableSetOf<String>()
+    private val sentProduction = SentTopics()
     // The grape last named in the conversation, so "How is it made in Bordeaux?" can still find which grape "it" is.
     private var lastGrape: String? = null
     private var lastCountry: String? = null
@@ -513,6 +537,7 @@ class WineAskExtras(
         FollowUp.clarification(query, recentTopics.toList(), namesGrape = GrapeVarietyLookup.findMentioned(query).isNotEmpty())
 
     override suspend fun lookup(rawQuery: String): AskLookup {
+        lookupTurn++
         clarificationFor(rawQuery)?.let { return AskLookup(null, it) }
         unanswerableReply(rawQuery)?.let { return AskLookup(null, it) }
         val query = standalone(rawQuery)
@@ -975,7 +1000,7 @@ class WineAskExtras(
 
     override fun reset() {
         sentGrapes.clear()
-        sentGrapes += ownGrapes
+        sentGrapes.keep(ownGrapes)
         sentKaggleExtracted.clear()
         sentWineries.clear()
         sentReviews.clear()

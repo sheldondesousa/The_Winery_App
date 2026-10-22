@@ -173,7 +173,7 @@ class RagCoverageTest {
             row.getString("province"), row.getString("country"),
         )
         val block = WineFactsNote.kaggleExtractedBlock(listOf(style), "Aglianico")
-        assertTrue(block.contains("Grape_Profile_Kaggle_Extracted") && block.contains("Wine enthusiasts say"))
+        assertTrue(block.contains("Grape_Profile_Kaggle_Extracted") && block.contains("Some enthusiasts say"))
     }
 
     // ---- FRENCH_WINE_KNOWLEDGE_SEED.md -> Wine_Production ----------------------------------------------------

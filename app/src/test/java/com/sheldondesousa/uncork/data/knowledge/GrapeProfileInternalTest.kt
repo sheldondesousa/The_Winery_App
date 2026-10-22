@@ -92,8 +92,8 @@ class GrapeProfileInternalTest {
         val withNotes = WineFactsNote.build(wine.copy(variety = "Syrah"), base.find("Syrah"), listOf(style))
         assertFalse(withNotes.contains("Grape_Profile_Kaggle_Extracted"))
         val without = WineFactsNote.build(wine, base.find("Zzyzx"), listOf(style))
-        assertTrue(without.contains("Grape_Profile_Kaggle_Extracted: what wine enthusiasts say about Zzyzx in France"))
-        assertTrue(without.contains("NOT verified grape facts"))
+        assertTrue(without.contains("Grape_Profile_Kaggle_Extracted: what wine enthusiasts say, from reviews (not verified)"))
+        assertTrue(without.contains("credit enthusiasts"))
         assertTrue(without.contains("- Rhône Valley: body full (limited evidence); tannin medium to high; flavours black pepper, olive"))
         assertFalse(without.contains("*"))
         assertFalse(without.contains("acidity"))
@@ -106,8 +106,8 @@ class GrapeProfileInternalTest {
             com.sheldondesousa.uncork.data.reviews.CountryReviewCount("Italy", 400),
         )
         val note = WineFactsNote.build(wine, base.find("Merlot"), otherCountries = others)
-        assertTrue(note.contains("OTHER COUNTRIES with the most reviews of Merlot"))
-        assertTrue(note.contains("United States (900 reviews), Italy (400 reviews)"))
+        // Left out of the warm-up for now.
+        assertFalse(note.contains("OTHER COUNTRIES"))
         assertFalse(WineFactsNote.build(wine, base.find("Merlot")).contains("OTHER COUNTRIES"))
     }
 
@@ -191,18 +191,17 @@ class ReviewDigestNoteTest {
 }
 
 class WineReminderTest {
-    @Test fun reminderNamesTheWineAndRepeatsTheHonestyRuleInAFewLines() {
+    @Test fun reminderNamesTheWineAndTheRulesFollowEveryQuestion() {
         val reminder = WineFactsNote.reminder(
             WineSuggestion(name = "Estate Merlot", province = "Bordeaux", country = "France", variety = "Merlot"),
         )
-        assertTrue(reminder.contains("Estate Merlot (Merlot, Bordeaux, France)"))
-        assertTrue(reminder.contains("State specifics about this bottle or <more context>"))
-        assertTrue(reminder.length < 400)
+        assertEquals("Bottle: Estate Merlot (Merlot, Bordeaux, France)", reminder)
+        assertTrue(WineFactsNote.TURN_REMINDER.contains("under 700 characters"))
     }
 
     @Test fun reminderSkipsUnknownFields() {
         val reminder = WineFactsNote.reminder(WineSuggestion(name = "Unknown", province = "Unknown"))
-        assertTrue(reminder.contains("about this wine."))
+        assertEquals("Bottle: this wine", reminder)
         assertFalse(reminder.contains("Unknown"))
     }
 }
@@ -328,7 +327,7 @@ class AskExtrasKaggleExtractedTest {
         )
         val block = extras.forQuestion("What about Aglianico?")!!
         assertEquals(listOf(listOf("Aglianico") to "Italy"), requests)
-        assertTrue(block.contains("Grape_Profile_Kaggle_Extracted: what wine enthusiasts say about Aglianico in Italy"))
+        assertTrue(block.contains("Grape_Profile_Kaggle_Extracted: what wine enthusiasts say, from reviews (not verified)"))
         assertNull(extras.forQuestion("Aglianico again?"))
         assertEquals(1, requests.size)
     }
@@ -355,7 +354,7 @@ class AskExtrasKaggleExtractedTest {
         )
         val block = extras.forQuestion("Yes, how is it in Italy?")!!
         assertEquals(listOf(listOf("Merlot") to "Italy"), requests)
-        assertTrue(block.contains("Grape_Profile_Kaggle_Extracted: what wine enthusiasts say about Merlot in Italy"))
+        assertTrue(block.contains("Grape_Profile_Kaggle_Extracted: what wine enthusiasts say, from reviews (not verified)"))
         assertNull(extras.forQuestion("And in Italy again?"))
     }
 
@@ -502,7 +501,7 @@ class ChatExtrasTest {
         assertTrue(requests.isEmpty())
         val block = extras.forQuestion("What is Aglianico like in Italy?")!!
         assertEquals(listOf(listOf("Aglianico") to "Italy"), requests)
-        assertTrue(block.contains("Grape_Profile_Kaggle_Extracted: what wine enthusiasts say about Aglianico in Italy"))
+        assertTrue(block.contains("Grape_Profile_Kaggle_Extracted: what wine enthusiasts say, from reviews (not verified)"))
     }
 
     @Test fun winerySamplesWorkWithoutAnOpenWine() = kotlinx.coroutines.runBlocking {

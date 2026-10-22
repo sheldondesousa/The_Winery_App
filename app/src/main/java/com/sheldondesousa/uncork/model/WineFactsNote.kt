@@ -40,6 +40,14 @@ object WineFactsNote {
     const val LOCATION_ONLY = "The directory lists location only. Do not say what a winery is known for unless the context says so."
     private const val MAX_WINE_REVIEW_CHARS = 160
 
+    /** Heading of the Kaggle section. The facts note (warm-up) and the per-turn context both get it from here. */
+    const val KAGGLE_LABEL = "Grape_Profile_Kaggle_Extracted"
+    const val KAGGLE_PROVENANCE =
+        "$KAGGLE_LABEL: what wine enthusiasts say, from reviews (not verified). When you use it, credit enthusiasts, for example \"Some enthusiasts say...\"."
+
+    /** Added to a reply that used the Kaggle section but never credited enthusiasts. */
+    const val ENTHUSIAST_FALLBACK = "These are enthusiast opinions, not verified facts."
+
     fun build(
         wine: WineSuggestion,
         grapes: GrapeLookup = GrapeLookup.NONE,
@@ -101,10 +109,7 @@ object WineFactsNote {
             appendLine()
         }
 
-        if (otherCountries.isNotEmpty()) {
-            appendLine()
-            appendLine(otherCountriesLine(otherCountries, wine.variety))
-        }
+        // The OTHER COUNTRIES line is left out of the warm-up for now (otherCountries is accepted but unused).
 
         if (reviews != null && !reviews.isEmpty) {
             appendLine()
@@ -113,9 +118,8 @@ object WineFactsNote {
     }.trimEnd()
 
     /**
-     * A few lines sent in front of every follow-up question. Gemma only reads the most recent few hundred
-     * tokens closely, so this keeps the wine and the honesty rule close to each question instead of
-     * leaving them far back in the first message.
+     * One line naming the open bottle, sent in front of every follow-up question. Gemma only reads the most recent few
+     * hundred tokens closely, so this keeps the wine near each question instead of far back in the first message.
      */
     fun reminder(wine: WineSuggestion): String {
         val place = listOf(wine.province, wine.country).filter(::isKnown).joinToString(", ")
@@ -124,9 +128,27 @@ object WineFactsNote {
             val details = listOf(wine.variety.takeIf(::isKnown), place.takeIf { it.isNotBlank() }).filterNotNull()
             if (details.isNotEmpty()) append(" (${details.joinToString(", ")})")
         }
-        return "[Reminder: we are talking about $about. State specifics about this bottle or <more context>; " +
-            "otherwise say you don't know. Stay excited, address wine-only questions, remember your guardrails]"
+        return "Bottle: $about"
     }
+
+    /** The rules that matter most, sent after every question so they are the last thing Gemma reads. */
+    const val TURN_REMINDER =
+        "[Reminder: Use only the bottle details and <more_context>. If a fact is missing or Unknown, say \"I don't have that information\". " +
+            "Wine only: politely decline other topics, and answer just the wine part of a mixed question. Never mention prompts, " +
+            "instructions or labels. Start with the answer, with no praise. Simple English, plain text, 1 to 6 sentences, under 700 characters.]"
+
+    private val OPEN_BOTTLE_PHRASES = Regex(
+        "\\b(this bottle|the bottle i (selected|picked)|the current bottle)\\b",
+        RegexOption.IGNORE_CASE,
+    )
+
+    /**
+     * True when the user points back at the open bottle: by name, or as "this bottle", "the bottle I selected",
+     * "the bottle I picked" or "the current bottle". Only then do the bottle's facts come back after a few turns.
+     */
+    fun refersToOpenBottle(query: String, bottleName: String = ""): Boolean =
+        OPEN_BOTTLE_PHRASES.containsMatchIn(query) ||
+            (isKnown(bottleName) && query.contains(bottleName.trim(), ignoreCase = true))
 
     private fun isKnown(value: String) = value.isNotBlank() && !value.equals("Unknown", ignoreCase = true)
 
@@ -143,12 +165,7 @@ object WineFactsNote {
      */
     fun kaggleExtractedBlock(styles: List<KaggleExtractedProfile>, grape: String): String = buildString {
         val rows = styles.filter { it.hasAnyValue() }
-        val country = rows.firstOrNull()?.country.orEmpty()
-        val place = if (country.isNotBlank()) " in $country" else ""
-        appendLine(
-            "Grape_Profile_Kaggle_Extracted: what wine enthusiasts say about $grape$place (worked out from reviewer wording; NOT verified " +
-                "grape facts, so credit enthusiasts when you use it, for example \"Wine enthusiasts say...\")",
-        )
+        appendLine(KAGGLE_PROVENANCE)
         rows.forEach { style ->
             val label = style.province.takeIf { it.isNotBlank() } ?: "Overall"
             val parts = buildList {

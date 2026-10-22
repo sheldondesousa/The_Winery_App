@@ -901,15 +901,21 @@ class GemmaConversationResponder(
         factsProvider: suspend () -> String,
         reminder: String = "",
         extras: AskExtras? = null,
-    ): WineDiscussion = WineDiscussion(factsProvider, reminder, extras)
+        bottleName: String = "",
+    ): WineDiscussion = WineDiscussion(factsProvider, reminder, extras, bottleName)
 
     inner class WineDiscussion internal constructor(
         private val factsProvider: suspend () -> String,
         private val reminder: String,
         private val extras: AskExtras?,
+        private val bottleName: String,
     ) : ConversationResponder, AutoCloseable {
         private var conversation: Conversation? = null
         private var factsSent = false
+
+        // Turns answered since the bottle's facts were last in front of Gemma. After a few, a question about the open
+        // bottle gets the facts again, because the reminder only names the bottle and does not carry its details.
+        private var turnsSinceFacts = 0
 
         // The facts note is built in the background after the Ask screen has opened, so the screen is never held up
         // by the database lookups. Whichever of the warm-up or the first question needs it first builds it once.
@@ -998,18 +1004,37 @@ class GemmaConversationResponder(
                 return refusal
             }
             val extra = found?.context?.let { "<more_context>\n$it\n</more_context>\n" }.orEmpty()
+            val resurfaceFacts = factsSent && turnsSinceFacts >= RESURFACE_FACTS_AFTER_TURNS && WineFactsNote.refersToOpenBottle(query, bottleName)
+            if (resurfaceFacts) logFlow("Question returns to the open bottle after $turnsSinceFacts turns; sending its facts again")
             val message = when {
-                !factsSent -> "${factsBlock()}${extra}The user says: $query"
-                reminder.isNotBlank() -> "$reminder\n${extra}The user says: $query"
+                !factsSent || resurfaceFacts -> "${factsBlock()}${extra}The user says: $query\n\n${WineFactsNote.TURN_REMINDER}"
+                reminder.isNotBlank() -> "$reminder\n${extra}The user says: $query\n\n${WineFactsNote.TURN_REMINDER}"
                 else -> "$extra$query"
             }
+            val factsInMessage = !factsSent || resurfaceFacts
             val first = send(message, onUpdate).also { reply ->
                 factsSent = true
+                turnsSinceFacts = if (factsInMessage) 0 else turnsSinceFacts + 1
                 noteUsage("turn", message.length, reply.length)
             }
-            return checkedReply(first, message, record = { lastWineReplyAudit = it }) { extra ->
+            val checked = checkedReply(first, message, record = { lastWineReplyAudit = it }) { extra ->
                 send(message + extra?.let { "\n$it" }.orEmpty()) {}
             }
+            // The reply is streamed to the screen as it is written, so a missing credit cannot be regenerated away:
+            // when the Kaggle section was sent and the final reply never says "enthusiast", a fixed sentence is added.
+            val kaggleSent = message.contains(WineFactsNote.KAGGLE_LABEL)
+            val creditedFirstPass = first.contains("enthusiast", ignoreCase = true)
+            val appendFallback = kaggleSent &&
+                !checked.contains("enthusiast", ignoreCase = true) &&
+                lastWineReplyAudit?.outputSource != "KOTLIN_SCRIPT_REFUSAL"
+            logFlow(
+                "Wine discussion turn: kaggle_section_sent=$kaggleSent, enthusiast_credit_first_pass=$creditedFirstPass, " +
+                    "regenerated=false, fallback_appended=$appendFallback",
+            )
+            if (!appendFallback) return checked
+            val withCredit = "$checked ${WineFactsNote.ENTHUSIAST_FALLBACK}"
+            lastWineReplyAudit = lastWineReplyAudit?.copy(displayedText = withCredit)
+            return withCredit
         }
 
         private suspend fun send(message: String, onUpdate: (ConversationStreamUpdate) -> Unit): String {
@@ -1162,6 +1187,8 @@ class GemmaConversationResponder(
     companion object {
         /** Context window requested from the on-device engine, in tokens. */
         internal const val ENGINE_MAX_TOKENS = 8192
+        /** Answered turns after which a question about the open bottle gets the bottle's facts again. */
+        internal const val RESURFACE_FACTS_AFTER_TURNS = 3
 
         /** A known variety, type and country are required; region may be unknown. */
         internal fun missingGemmaCardFields(card: WineSuggestion): List<String> = buildList {

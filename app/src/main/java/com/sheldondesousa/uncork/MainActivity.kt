@@ -334,6 +334,7 @@ class MainActivity : ComponentActivity() {
                                         },
                                         reminder = WineFactsNote.reminder(suggestion),
                                         extras = askContext.extrasFor(suggestion),
+                                        bottleName = suggestion.name,
                                     )
                                     askSession = AskSession(
                                         wine = wine,
