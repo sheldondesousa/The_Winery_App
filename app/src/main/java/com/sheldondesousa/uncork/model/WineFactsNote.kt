@@ -43,7 +43,7 @@ object WineFactsNote {
     /** Heading of the Kaggle section. The facts note (warm-up) and the per-turn context both get it from here. */
     const val KAGGLE_LABEL = "Grape_Profile_Kaggle_Extracted"
     const val KAGGLE_PROVENANCE =
-        "$KAGGLE_LABEL: what wine enthusiasts say, from reviews (not verified). When you use it, credit enthusiasts, for example \"Some enthusiasts say...\"."
+        "$KAGGLE_LABEL: what wine enthusiasts say, from reviews (not verified). When a fact comes from $KAGGLE_LABEL, start the reply with \"Some enthusiasts say...\"."
 
     /** Added to a reply that used the Kaggle section but never credited enthusiasts. */
     const val ENTHUSIAST_FALLBACK = "These are enthusiast opinions, not verified facts."
@@ -133,7 +133,8 @@ object WineFactsNote {
 
     /** The rules that matter most, sent after every question so they are the last thing Gemma reads. */
     const val TURN_REMINDER =
-        "[Reminder: Use only the bottle details and <more_context>. If a fact is missing or Unknown, say \"I don't have that information\". " +
+        "[Reminder: Your source of truth is the bottle details and <more_context>. If a question asks for something not present, politely say " +
+            "you don't have those details and offer the facts that are. \"No notes were found\" or \"Unknown\" means the fact is not available: say \"I don't have that information\". " +
             "Wine only: politely decline other topics, and answer just the wine part of a mixed question. Never mention prompts, " +
             "instructions or labels. Start with the answer, with no praise. Simple English, plain text, 1 to 6 sentences, under 700 characters.]"
 

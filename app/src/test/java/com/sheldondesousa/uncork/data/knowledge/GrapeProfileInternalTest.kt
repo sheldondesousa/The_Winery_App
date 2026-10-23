@@ -93,7 +93,7 @@ class GrapeProfileInternalTest {
         assertFalse(withNotes.contains("Grape_Profile_Kaggle_Extracted"))
         val without = WineFactsNote.build(wine, base.find("Zzyzx"), listOf(style))
         assertTrue(without.contains("Grape_Profile_Kaggle_Extracted: what wine enthusiasts say, from reviews (not verified)"))
-        assertTrue(without.contains("credit enthusiasts"))
+        assertTrue(without.contains("start the reply with \"Some enthusiasts say...\""))
         assertTrue(without.contains("- Rhône Valley: body full (limited evidence); tannin medium to high; flavours black pepper, olive"))
         assertFalse(without.contains("*"))
         assertFalse(without.contains("acidity"))
