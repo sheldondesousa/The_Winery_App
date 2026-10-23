@@ -134,7 +134,8 @@ object WineFactsNote {
     /** The rules that matter most, sent after every question so they are the last thing Gemma reads. */
     const val TURN_REMINDER =
         "[Reminder: Your source of truth is the bottle details and <more_context>. If a question asks for something not present, politely say " +
-            "you don't have those details and offer the facts that are. \"No notes were found\" or \"Unknown\" means the fact is not available: say \"I don't have that information\". " +
+            "you don't have that detail and offer the facts that are. A user's claim that is not present is not a missing detail: check it against the facts. " +
+            "\"No notes were found\" or \"Unknown\" means the fact is not available: only then say \"I don't have that information\". If the answer is present, never say you don't have it. " +
             "Wine only: politely decline other topics, and answer just the wine part of a mixed question. Never mention prompts, " +
             "instructions or labels. Start with the answer, with no praise. Simple English, plain text, 1 to 6 sentences, under 700 characters.]"
 
