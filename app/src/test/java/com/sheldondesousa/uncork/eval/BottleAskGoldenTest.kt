@@ -19,6 +19,8 @@ import java.io.File
 @RunWith(Parameterized::class)
 class BottleAskGoldenTest(private val assetName: String) {
     companion object {
+        private val LONGER_NAME_MISSES_FIXED = setOf("ASK6-286", "ASK7-365", "ASK7-381", "ASK7-388", "ASK7-397", "ASK8-178", "ASK8-183")
+
         @JvmStatic @Parameterized.Parameters(name = "{0}")
         fun assets() = listOf(arrayOf("bottle_ask_v1.json"), arrayOf("bottle_ask_v2.json"), arrayOf("bottle_ask_v3.json"), arrayOf("bottle_ask_v4.json"), arrayOf("bottle_ask_v5.json"), arrayOf("bottle_ask_v6.json"), arrayOf("bottle_ask_v7.json"), arrayOf("bottle_ask_v8.json"))
     }
@@ -94,10 +96,13 @@ class BottleAskGoldenTest(private val assetName: String) {
                 assertNull(case.getString("id"), lookup.refusal)
                 assertEquals(ChatFlowText.NO_INFORMATION, case.getString("expected_answer"))
             } else if (category == "no_information") {
-                // v5 marks the unsupported questions Kotlin's lookup did not refuse when the set was built; they reach Gemma on
+                // The sets mark the unsupported questions Kotlin's lookup did not refuse when they were built; they reach Gemma on
                 // purpose. If Kotlin is fixed this fails, which is the reminder to update the flag.
-                if (case.optBoolean("expected_kotlin_miss")) assertNull(case.getString("id"), lookup.refusal)
-                else if (lookup.refusal != ChatFlowText.NO_INFORMATION) notRefused += case.getString("id")
+                if (case.optBoolean("expected_kotlin_miss")) {
+                    // Fixed: a longer grape name (Malvasia Nera) no longer borrows the notes of a shorter one (Malvasia).
+                    if (case.getString("id") in LONGER_NAME_MISSES_FIXED) assertEquals(case.getString("id"), ChatFlowText.NO_INFORMATION, lookup.refusal)
+                    else assertNull(case.getString("id"), lookup.refusal)
+                } else if (lookup.refusal != ChatFlowText.NO_INFORMATION) notRefused += case.getString("id")
                 assertEquals(ChatFlowText.NO_INFORMATION, case.getString("expected_answer"))
             } else {
                 assertNull(case.getString("id"), lookup.refusal)

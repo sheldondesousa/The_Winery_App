@@ -86,12 +86,23 @@ class GrapeProfileInternal(entries: List<InternalGrapeProfile>) {
             for (start in 0..tokens.size - length) {
                 if ((start until start + length).any { used[it] }) continue
                 val phrase = tokens.subList(start, start + length).joinToString(" ")
-                val grape = index[phrase] ?: singleGrape(phrase) ?: continue
+                val grape = index[phrase] ?: singleGrape(phrase)
+                if (grape == null) {
+                    // A grape named in full that has no notes ("Malvasia Nera") must not fall back to the shorter
+                    // grape that is only part of its name ("Malvasia"), so its words are used up here.
+                    if (length > 1 && phrase in knownGrapeNames) (start until start + length).forEach { used[it] = true }
+                    continue
+                }
                 (start until start + length).forEach { used[it] = true }
                 found.putIfAbsent(grape.grape, grape)
             }
         }
         return found.values.toList()
+    }
+
+    /** Every grape name and database spelling of more than one word, as [normalize] writes it. */
+    private val knownGrapeNames: Set<String> by lazy {
+        GrapeVarieties.all.flatMap { it.databaseNames + it.name.split(" / ") }.map(::normalize).filter { ' ' in it }.toSet()
     }
 
     private fun singleGrape(name: String): InternalGrapeProfile? {
