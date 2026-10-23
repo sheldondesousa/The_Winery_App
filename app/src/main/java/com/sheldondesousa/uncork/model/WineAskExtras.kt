@@ -111,6 +111,17 @@ class AskLookup(
     },
 )
 
+/** Words for keeping a wine ("cellaring", "storing", "best after", "how well does it age") that all ask for the Ageing field. */
+object AgeingIntent {
+    private val PATTERN = Regex(
+        "\\b(cellar(ing|ed|s)?|stor(e|ing|age)|keep(ing)?|ages?|aged|ageing|aging|mature|maturing|maturity|lay\\s+down|" +
+            "best\\s+(after|before)|drink(ing)?\\s+(by|before|until|within))\\b",
+        RegexOption.IGNORE_CASE,
+    )
+
+    fun asksAboutAgeing(query: String): Boolean = PATTERN.containsMatchIn(query)
+}
+
 /**
  * Questions the app holds no data for: what a bottle costs, where to buy it, whether it is in stock, today's rating.
  * Kept short and specific; words such as "points" or "reviews" are data the app does hold and are not listed.
@@ -639,6 +650,16 @@ class WineAskExtras(
         if (newNotes.isNotEmpty()) {
             blocks += WineFactsNote.grapeBlock(newNotes)
             sentGrapes += newNotes.map { it.grape }
+        }
+        // Words for keeping a wine all mean the Ageing field; the grape's own value is quoted so it is the answer.
+        // A question about something unfamiliar ("How long can zhasvith age?") stays refusable, so it gets no hint.
+        if (AgeingIntent.asksAboutAgeing(query) && !RefusalGate.shouldRefuse(query, ownWords)) {
+            val own = ownVariety.firstNotNullOfOrNull { knowledge.find(it).grapes.takeIf { g -> g.isNotEmpty() } }.orEmpty()
+            val ageing = (inNotes + own).distinctBy { it.grape }.filter { it.ageing.isNotBlank() }
+            if (ageing.isNotEmpty()) {
+                blocks += "AGEING\nCellaring, storing, keeping, ageing and \"best after\" all refer to the Ageing field. " +
+                    ageing.joinToString(" ") { "${it.grape}: Ageing: ${it.ageing}." }
+            }
         }
 
         // 2. A grape that is not in Grape_Profile_Internal needs a country: what enthusiasts say there. Without one,
