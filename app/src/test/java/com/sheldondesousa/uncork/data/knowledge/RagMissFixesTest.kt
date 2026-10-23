@@ -18,7 +18,9 @@ class RagMissFixesTest {
 
     @Test fun aWineryIsFoundByItsCoreNameWithoutAWineryWord() = runBlocking {
         assertTrue(extras().forQuestion("Tell me about Château Ausone.").orEmpty().contains("Ausone"))
-        assertTrue(extras().forQuestion("Tell me about Ausone.").orEmpty().contains("Ausone"))
+        // A short name ("Ausone") needs a winery word; the full name does not.
+        assertTrue(extras().forQuestion("Tell me about the winery Ausone.").orEmpty().contains("Ausone"))
+        assertTrue(!extras().forQuestion("Tell me about Ausone.").orEmpty().contains("Ausone"))
     }
 
     @Test fun bordeauxAloneIsAPlace() = runBlocking {

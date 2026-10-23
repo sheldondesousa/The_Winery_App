@@ -30,6 +30,13 @@ class GrapeNotWineryTest {
         }
     }
 
+    @Test fun aShortWineryNameNeedsAWineryWord() = runBlocking {
+        val without = extras("Merlot").lookup("Tell me about Ausone.")
+        assertFalse(without.refusal.orEmpty() + without.context.orEmpty(), (without.refusal.orEmpty() + without.context.orEmpty()).contains("Ausone is in"))
+        val with = extras("Merlot").lookup("Which winery is Ausone?")
+        assertTrue(with.refusal.orEmpty() + with.context.orEmpty(), (with.refusal.orEmpty() + with.context.orEmpty()).contains("Ausone"))
+    }
+
     @Test fun aWineryNamedInFullIsStillFound() = runBlocking {
         val text = extras("Kerner").lookup("Where is Weingut Kerner?")
         assertTrue(text.refusal.orEmpty() + text.context.orEmpty(), (text.refusal.orEmpty() + text.context.orEmpty()).contains("Weingut Kerner"))

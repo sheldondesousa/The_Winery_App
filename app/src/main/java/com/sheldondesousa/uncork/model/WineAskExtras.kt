@@ -481,7 +481,7 @@ class WineAskExtras(
     private suspend fun unanswerableReply(query: String): String? {
         val missing = UnanswerableIntent.missingData(query) ?: return null
         val directory = loadWineries?.let { runCatching { it() }.getOrNull() }
-        val listed = directory?.findMentioned(query, null, limit = 1)?.firstOrNull()
+        val listed = directory?.findMentioned(query, null, limit = 1, allowShortNames = WineryIntent.asksAboutWineries(query))?.firstOrNull()
         val name = listed?.winery ?: nameIn(query) ?: ownWineName.takeIf { it.isNotBlank() }
         val sorry = "I'm sorry, I do not have information on $missing${name?.let { " for $it" }.orEmpty()}."
         return if (listed != null) "$sorry\nWhat I can tell you is that ${listed.winery} is in ${listed.place}, ${listed.country}." else sorry
@@ -722,8 +722,8 @@ class WineAskExtras(
 
         // 4. Wineries: a named winery's location, or a small sample of the wineries in a place the user names.
         val wineryLoader = loadWineries
-        // A winery named in the question is looked up even without a word like "winery" ("Tell me about Château Ausone");
-        // a sample of the wineries in a place needs the question to ask about wineries.
+        // A winery named in full is looked up even without a word like "winery" ("Tell me about Château Ausone"); a short
+        // name ("Ausone") and a sample of the wineries in a place need the question to use a winery word.
         if (wineryLoader != null) {
             val asksWineries = WineryIntent.asksAboutWineries(query)
             val directory = runCatching { wineryLoader() }.getOrNull()
@@ -731,8 +731,11 @@ class WineAskExtras(
                 // A country the user names is strict. The open wine's country is only a preference: a winery in
                 // another country is still found if it is not listed in this one.
                 val own = ownCountry.takeIf { it.isNotBlank() }
-                val mentioned = countryNamed?.let { directory.findMentioned(query, it) }
-                    ?: directory.findMentioned(query, own).ifEmpty { directory.findMentioned(query, null) }
+                // A winery's short name ("Ausone", "Kerner") counts only when the question uses a winery word.
+                val shortNames = asksWineries
+                val mentioned = countryNamed?.let { directory.findMentioned(query, it, allowShortNames = shortNames) }
+                    ?: directory.findMentioned(query, own, allowShortNames = shortNames)
+                        .ifEmpty { directory.findMentioned(query, null, allowShortNames = shortNames) }
                 val named = mentioned.filter { "${it.winery}|${it.country}|${it.region}".lowercase() !in sentWineries }
                 // A winery already sent is not re-sent, and must not turn into a sample of the open wine's country.
                 if (mentioned.isNotEmpty() && named.isEmpty()) alreadySentHit = true

@@ -119,9 +119,9 @@ class WineriesDirectory(entries: List<WineryLocation>) {
     /**
      * Wineries from the directory that are named in a question. Longest name first. A one-word winery name must be
      * at least six letters and not an everyday wine word, so "wine" or "estate" never matches. When [country] is known
-     * only wineries there count.
+     * only wineries there count. With [allowShortNames] false only a winery's full name matches ("Château Ausone", not "Ausone").
      */
-    fun findMentioned(text: String, country: String? = null, limit: Int = 3): List<WineryLocation> {
+    fun findMentioned(text: String, country: String? = null, limit: Int = 3, allowShortNames: Boolean = true): List<WineryLocation> {
         val tokens = GrapeProfileInternal.normalize(text).split(' ').filter { it.isNotBlank() }
         val used = BooleanArray(tokens.size)
         // Words that name a grape ("Kerner", "Müller-Thurgau"): a winery that only shares such a name by its short form
@@ -139,6 +139,8 @@ class WineriesDirectory(entries: List<WineryLocation>) {
                 val phrase = tokens.subList(start, start + length).joinToString(" ")
                 if (length == 1 && (phrase.length < MIN_SINGLE_WORD || phrase in EVERYDAY_WORDS)) continue
                 if ((start until start + length).any { grapeWords[it] } && byName[phrase].isNullOrEmpty()) continue
+                // "Ausone" for "Château Ausone" is a short name: it counts only when the question uses a winery word.
+                if (!allowShortNames && byName[phrase].isNullOrEmpty()) continue
                 val hit = find(phrase, country, limit = 1).firstOrNull() ?: continue
                 (start until start + length).forEach { used[it] = true }
                 found.putIfAbsent(phrase, hit)
