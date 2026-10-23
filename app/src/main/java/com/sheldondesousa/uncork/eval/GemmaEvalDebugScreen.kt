@@ -188,6 +188,17 @@ internal fun GemmaEvalDebugScreen(onBack: () -> Unit,
                             .onFailure { error -> state = EvalRunState.Failed(error.message ?: error.javaClass.simpleName) }
                     }
                 }) { Text("Run ASK v7 hedge-fix subset: 120 false-claim, decline-opener and control questions × 1 run") }
+                if (bottle != null) Button(onClick = {
+                    state = EvalRunState.Running(0, 33, "ASK7")
+                    stage1Job = scope.launch {
+                        runCatching {
+                            BottleAskEvalRunner.runOnce(context, bottle, "bottle_ask_v7_review.json") { progress ->
+                                state = EvalRunState.Running(progress.completed, progress.total, progress.lastCaseId)
+                            }
+                        }.onSuccess { file -> state = EvalRunState.Done(file) }
+                            .onFailure { error -> state = EvalRunState.Failed(error.message ?: error.javaClass.simpleName) }
+                    }
+                }) { Text("Run ASK v7 prompt-review subset: 33 internal misses and control questions × 1 run") }
             }
 
             is EvalRunState.Running -> Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
