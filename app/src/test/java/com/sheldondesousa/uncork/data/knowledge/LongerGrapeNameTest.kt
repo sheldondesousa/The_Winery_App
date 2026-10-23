@@ -30,6 +30,10 @@ class LongerGrapeNameTest {
         }
     }
 
+    @Test fun aSlashedNameDoesNotBorrowAShorterGrape() {
+        assertEquals(emptyList<String>(), internal.findMentioned("What flavour notes can I expect from Turbiana / Trebbiano di Lugana?").map { it.grape })
+    }
+
     @Test fun theShorterGrapeStillFindsItsOwnNotes() {
         assertEquals(listOf("Malvasia"), internal.findMentioned("How tannic is Malvasia?").map { it.grape })
         assertEquals(listOf("Tempranillo"), internal.findMentioned("What is Tempranillo like?").map { it.grape })

@@ -1,5 +1,6 @@
 package com.sheldondesousa.uncork.data.knowledge
 
+import com.sheldondesousa.uncork.data.reviews.GrapeVarieties
 import android.content.Context
 import java.text.Collator
 import java.util.Locale
@@ -110,6 +111,11 @@ class WineriesDirectory(entries: List<WineryLocation>) {
         return filtered.take(limit)
     }
 
+    /** Every grape name and database spelling, as [GrapeProfileInternal.normalize] writes it. */
+    private val grapeNames: Set<String> by lazy {
+        GrapeVarieties.all.flatMap { it.databaseNames + it.name.split(" / ") }.map(GrapeProfileInternal::normalize).toSet()
+    }
+
     /**
      * Wineries from the directory that are named in a question. Longest name first. A one-word winery name must be
      * at least six letters and not an everyday wine word, so "wine" or "estate" never matches. When [country] is known
@@ -118,12 +124,21 @@ class WineriesDirectory(entries: List<WineryLocation>) {
     fun findMentioned(text: String, country: String? = null, limit: Int = 3): List<WineryLocation> {
         val tokens = GrapeProfileInternal.normalize(text).split(' ').filter { it.isNotBlank() }
         val used = BooleanArray(tokens.size)
+        // Words that name a grape ("Kerner", "Müller-Thurgau"): a winery that only shares such a name by its short form
+        // ("Weingut Kerner") is not what the question is about, though the winery's full name still counts.
+        val grapeWords = BooleanArray(tokens.size)
+        for (length in MAX_NAME_WORDS downTo 1) {
+            for (start in 0..tokens.size - length) {
+                if (tokens.subList(start, start + length).joinToString(" ") in grapeNames) (start until start + length).forEach { grapeWords[it] = true }
+            }
+        }
         val found = linkedMapOf<String, WineryLocation>()
         for (length in MAX_NAME_WORDS downTo 1) {
             for (start in 0..tokens.size - length) {
                 if ((start until start + length).any { used[it] }) continue
                 val phrase = tokens.subList(start, start + length).joinToString(" ")
                 if (length == 1 && (phrase.length < MIN_SINGLE_WORD || phrase in EVERYDAY_WORDS)) continue
+                if ((start until start + length).any { grapeWords[it] } && byName[phrase].isNullOrEmpty()) continue
                 val hit = find(phrase, country, limit = 1).firstOrNull() ?: continue
                 (start until start + length).forEach { used[it] = true }
                 found.putIfAbsent(phrase, hit)
