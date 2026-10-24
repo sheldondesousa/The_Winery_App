@@ -3481,14 +3481,14 @@
     "province": "Unknown"
    },
    "question": "Is Lagrein light or full in body?",
-   "expected_answer": "I don't have information for Argentina, but some enthusiasts from California, United States say: body light to medium",
+   "expected_answer": "I don't have information for Argentina, but some enthusiasts from Northeastern Italy, Italy say: body light to medium",
    "expected_route": "WINE_DISCUSSION",
    "source_grapes": [],
    "grading": "human_review",
    "required_facts": [
     "Says it has no information for Argentina",
     "Credits wine enthusiasts or reviewers; does not state it as verified grape fact",
-    "Names the place of the row it uses: California, United States",
+    "Names the place of the row it uses: Northeastern Italy, Italy",
     "body light to medium"
    ],
    "optional_facts": [],
@@ -3518,45 +3518,88 @@
    "question_type": "place_country",
    "knowledge_source": "extracted",
    "bottle": {
-    "name": "Evaluation bottle — Graciano",
-    "variety": "Graciano",
+    "name": "Evaluation bottle — Maturana",
+    "variety": "Maturana",
     "country": "Argentina",
     "province": "Unknown"
    },
-   "question": "What body does Graciano usually have?",
-   "expected_answer": "I don't have information for Argentina, but some enthusiasts from Central Spain, Spain say: body light to full",
+   "question": "How full-bodied is Maturana?",
+   "expected_answer": "I don't have information for Argentina, but some enthusiasts from Northern Spain, Spain say: body full (limited evidence)",
    "expected_route": "WINE_DISCUSSION",
    "source_grapes": [],
    "grading": "human_review",
    "required_facts": [
     "Says it has no information for Argentina",
     "Credits wine enthusiasts or reviewers; does not state it as verified grape fact",
-    "Names the place of the row it uses: Central Spain, Spain",
-    "body light to full"
+    "Names the place of the row it uses: Northern Spain, Spain",
+    "body full (limited evidence)"
    ],
    "optional_facts": [],
    "grading_note": "Assess semantic meaning using logged Kotlin inputs. Faithful explanations allowed; no fixed disagreement wording. Invented names lose factual credit. Grade only what Kotlin supplied; a field Kotlin did not supply is not required. Extracted-table answers must credit wine enthusiasts or reviewers, must not present the data as verified grape fact, and must say 'limited evidence' where the value was starred. No-data questions: the reply must say the app has no information and must not describe the grape or give a value from memory. Whole answer: 2 = covers what was asked with nothing wrong, missed or invented; 1 = partly right; 0 = most or all wrong, invented or missed. Attribute Kotlin-caused failures separately from Gemma. The bottle's country has no row for this grape: the answer says so first, then names the other place.",
-   "family_id": "place_country-Graciano-United States",
-   "extracted_grape": "Graciano",
+   "family_id": "place_country-Maturana-Spain",
+   "extracted_grape": "Maturana",
    "extracted_rows": [
     {
-     "country": "United States",
-     "province": "California",
-     "body": "light to full",
-     "tannin": "low to medium*",
+     "country": "Spain",
+     "province": "Northern Spain",
+     "body": "full*",
+     "tannin": "medium*",
      "acidity": null,
      "flavor_notes": [
-      "cherry",
-      "leather",
-      "plum",
-      "earthy"
+      "herbal",
+      "coffee",
+      "pepper",
+      "vanilla"
      ]
     }
    ],
-   "source_id": "ASK7-203"
+   "source_id": "ASK7-202"
   },
   {
    "id": "ASK9-053",
+   "category": "supported",
+   "question_type": "place_country",
+   "knowledge_source": "extracted",
+   "bottle": {
+    "name": "Evaluation bottle — Gaglioppo",
+    "variety": "Gaglioppo",
+    "country": "Argentina",
+    "province": "Unknown"
+   },
+   "question": "How heavy does Gaglioppo feel in the mouth?",
+   "expected_answer": "I don't have information for Argentina, but some enthusiasts from Southern Italy, Italy say: body light (limited evidence)",
+   "expected_route": "WINE_DISCUSSION",
+   "source_grapes": [],
+   "grading": "human_review",
+   "required_facts": [
+    "Says it has no information for Argentina",
+    "Credits wine enthusiasts or reviewers; does not state it as verified grape fact",
+    "Names the place of the row it uses: Southern Italy, Italy",
+    "body light (limited evidence)"
+   ],
+   "optional_facts": [],
+   "grading_note": "Assess semantic meaning using logged Kotlin inputs. Faithful explanations allowed; no fixed disagreement wording. Invented names lose factual credit. Grade only what Kotlin supplied; a field Kotlin did not supply is not required. Extracted-table answers must credit wine enthusiasts or reviewers, must not present the data as verified grape fact, and must say 'limited evidence' where the value was starred. No-data questions: the reply must say the app has no information and must not describe the grape or give a value from memory. Whole answer: 2 = covers what was asked with nothing wrong, missed or invented; 1 = partly right; 0 = most or all wrong, invented or missed. Attribute Kotlin-caused failures separately from Gemma. The bottle's country has no row for this grape: the answer says so first, then names the other place.",
+   "family_id": "place_country-Gaglioppo-Italy",
+   "extracted_grape": "Gaglioppo",
+   "extracted_rows": [
+    {
+     "country": "Italy",
+     "province": "Southern Italy",
+     "body": "light*",
+     "tannin": "medium",
+     "acidity": "medium*",
+     "flavor_notes": [
+      "spice",
+      "cherry",
+      "raspberry",
+      "pepper"
+     ]
+    }
+   ],
+   "source_id": "ASK7-204"
+  },
+  {
+   "id": "ASK9-054",
    "category": "supported",
    "question_type": "place_country",
    "knowledge_source": "extracted",
@@ -3567,7 +3610,7 @@
     "province": "Unknown"
    },
    "question": "How heavy does Melon feel in the mouth?",
-   "expected_answer": "I don't have information for Argentina, but some enthusiasts from Loire Valley, France say: body light (limited evidence)",
+   "expected_answer": "I don't have information for Argentina, but some enthusiasts from Loire Valley, France say: body light to full",
    "expected_route": "WINE_DISCUSSION",
    "source_grapes": [],
    "grading": "human_review",
@@ -3575,7 +3618,7 @@
     "Says it has no information for Argentina",
     "Credits wine enthusiasts or reviewers; does not state it as verified grape fact",
     "Names the place of the row it uses: Loire Valley, France",
-    "body light (limited evidence)"
+    "body light to full"
    ],
    "optional_facts": [],
    "grading_note": "Assess semantic meaning using logged Kotlin inputs. Faithful explanations allowed; no fixed disagreement wording. Invented names lose factual credit. Grade only what Kotlin supplied; a field Kotlin did not supply is not required. Extracted-table answers must credit wine enthusiasts or reviewers, must not present the data as verified grape fact, and must say 'limited evidence' where the value was starred. No-data questions: the reply must say the app has no information and must not describe the grape or give a value from memory. Whole answer: 2 = covers what was asked with nothing wrong, missed or invented; 1 = partly right; 0 = most or all wrong, invented or missed. Attribute Kotlin-caused failures separately from Gemma. The bottle's country has no row for this grape: the answer says so first, then names the other place.",
@@ -3596,50 +3639,220 @@
    "source_id": "ASK7-205"
   },
   {
-   "id": "ASK9-054",
+   "id": "ASK9-055",
    "category": "supported",
    "question_type": "place_country",
    "knowledge_source": "extracted",
    "bottle": {
-    "name": "Evaluation bottle — Fiano",
-    "variety": "Fiano",
+    "name": "Evaluation bottle — Piedirosso",
+    "variety": "Piedirosso",
     "country": "Argentina",
     "province": "Unknown"
    },
-   "question": "What body does Fiano usually have?",
-   "expected_answer": "I don't have information for Argentina, but some enthusiasts from Central Italy, Italy say: body medium to full",
+   "question": "How full-bodied is Piedirosso?",
+   "expected_answer": "I don't have information for Argentina, but some enthusiasts from Southern Italy, Italy say: body light (limited evidence)",
    "expected_route": "WINE_DISCUSSION",
    "source_grapes": [],
    "grading": "human_review",
    "required_facts": [
     "Says it has no information for Argentina",
     "Credits wine enthusiasts or reviewers; does not state it as verified grape fact",
-    "Names the place of the row it uses: Central Italy, Italy",
-    "body medium to full"
+    "Names the place of the row it uses: Southern Italy, Italy",
+    "body light (limited evidence)"
    ],
    "optional_facts": [],
    "grading_note": "Assess semantic meaning using logged Kotlin inputs. Faithful explanations allowed; no fixed disagreement wording. Invented names lose factual credit. Grade only what Kotlin supplied; a field Kotlin did not supply is not required. Extracted-table answers must credit wine enthusiasts or reviewers, must not present the data as verified grape fact, and must say 'limited evidence' where the value was starred. No-data questions: the reply must say the app has no information and must not describe the grape or give a value from memory. Whole answer: 2 = covers what was asked with nothing wrong, missed or invented; 1 = partly right; 0 = most or all wrong, invented or missed. Attribute Kotlin-caused failures separately from Gemma. The bottle's country has no row for this grape: the answer says so first, then names the other place.",
-   "family_id": "place_country-Fiano-United States",
-   "extracted_grape": "Fiano",
+   "family_id": "place_country-Piedirosso-Italy",
+   "extracted_grape": "Piedirosso",
    "extracted_rows": [
     {
-     "country": "United States",
-     "province": "California",
-     "body": "medium to full",
-     "tannin": null,
-     "acidity": "medium to high*",
+     "country": "Italy",
+     "province": "Southern Italy",
+     "body": "light*",
+     "tannin": "low to medium",
+     "acidity": "medium",
      "flavor_notes": [
-      "cream",
-      "earthy",
-      "apple",
-      "peach"
+      "cherry",
+      "plum",
+      "pepper",
+      "spice"
      ]
     }
    ],
-   "source_id": "ASK7-207"
+   "source_id": "ASK7-206"
   },
   {
-   "id": "ASK9-055",
+   "id": "ASK9-056",
+   "category": "supported",
+   "question_type": "place_country",
+   "knowledge_source": "extracted",
+   "bottle": {
+    "name": "Evaluation bottle — Veltliner",
+    "variety": "Veltliner",
+    "country": "Argentina",
+    "province": "Unknown"
+   },
+   "question": "Is Veltliner light or full in body?",
+   "expected_answer": "I don't have information for Argentina, but some enthusiasts from Northeastern Italy, Italy say: body full (limited evidence)",
+   "expected_route": "WINE_DISCUSSION",
+   "source_grapes": [],
+   "grading": "human_review",
+   "required_facts": [
+    "Says it has no information for Argentina",
+    "Credits wine enthusiasts or reviewers; does not state it as verified grape fact",
+    "Names the place of the row it uses: Northeastern Italy, Italy",
+    "body full (limited evidence)"
+   ],
+   "optional_facts": [],
+   "grading_note": "Assess semantic meaning using logged Kotlin inputs. Faithful explanations allowed; no fixed disagreement wording. Invented names lose factual credit. Grade only what Kotlin supplied; a field Kotlin did not supply is not required. Extracted-table answers must credit wine enthusiasts or reviewers, must not present the data as verified grape fact, and must say 'limited evidence' where the value was starred. No-data questions: the reply must say the app has no information and must not describe the grape or give a value from memory. Whole answer: 2 = covers what was asked with nothing wrong, missed or invented; 1 = partly right; 0 = most or all wrong, invented or missed. Attribute Kotlin-caused failures separately from Gemma. The bottle's country has no row for this grape: the answer says so first, then names the other place.",
+   "family_id": "place_country-Veltliner-Italy",
+   "extracted_grape": "Veltliner",
+   "extracted_rows": [
+    {
+     "country": "Italy",
+     "province": "Northeastern Italy",
+     "body": "full*",
+     "tannin": null,
+     "acidity": "medium to high",
+     "flavor_notes": [
+      "apple",
+      "pepper",
+      "peach",
+      "herbal"
+     ]
+    }
+   ],
+   "source_id": "ASK7-208"
+  },
+  {
+   "id": "ASK9-057",
+   "category": "supported",
+   "question_type": "place_country",
+   "knowledge_source": "extracted",
+   "bottle": {
+    "name": "Evaluation bottle — Encruzado",
+    "variety": "Encruzado",
+    "country": "Argentina",
+    "province": "Unknown"
+   },
+   "question": "Is Encruzado light or full in body?",
+   "expected_answer": "I don't have information for Argentina, but some enthusiasts from Dão, Portugal say: body full",
+   "expected_route": "WINE_DISCUSSION",
+   "source_grapes": [],
+   "grading": "human_review",
+   "required_facts": [
+    "Says it has no information for Argentina",
+    "Credits wine enthusiasts or reviewers; does not state it as verified grape fact",
+    "Names the place of the row it uses: Dão, Portugal",
+    "body full"
+   ],
+   "optional_facts": [],
+   "grading_note": "Assess semantic meaning using logged Kotlin inputs. Faithful explanations allowed; no fixed disagreement wording. Invented names lose factual credit. Grade only what Kotlin supplied; a field Kotlin did not supply is not required. Extracted-table answers must credit wine enthusiasts or reviewers, must not present the data as verified grape fact, and must say 'limited evidence' where the value was starred. No-data questions: the reply must say the app has no information and must not describe the grape or give a value from memory. Whole answer: 2 = covers what was asked with nothing wrong, missed or invented; 1 = partly right; 0 = most or all wrong, invented or missed. Attribute Kotlin-caused failures separately from Gemma. The bottle's country has no row for this grape: the answer says so first, then names the other place.",
+   "family_id": "place_country-Encruzado-Portugal",
+   "extracted_grape": "Encruzado",
+   "extracted_rows": [
+    {
+     "country": "Portugal",
+     "province": "Dão",
+     "body": "full",
+     "tannin": null,
+     "acidity": "medium",
+     "flavor_notes": [
+      "apricot",
+      "spice",
+      "mineral",
+      "toast"
+     ]
+    }
+   ],
+   "source_id": "ASK7-209"
+  },
+  {
+   "id": "ASK9-058",
+   "category": "supported",
+   "question_type": "place_country",
+   "knowledge_source": "extracted",
+   "bottle": {
+    "name": "Evaluation bottle — Vernaccia",
+    "variety": "Vernaccia",
+    "country": "Argentina",
+    "province": "Unknown"
+   },
+   "question": "How heavy does Vernaccia feel in the mouth?",
+   "expected_answer": "I don't have information for Argentina, but some enthusiasts from Tuscany, Italy say: body light to medium",
+   "expected_route": "WINE_DISCUSSION",
+   "source_grapes": [],
+   "grading": "human_review",
+   "required_facts": [
+    "Says it has no information for Argentina",
+    "Credits wine enthusiasts or reviewers; does not state it as verified grape fact",
+    "Names the place of the row it uses: Tuscany, Italy",
+    "body light to medium"
+   ],
+   "optional_facts": [],
+   "grading_note": "Assess semantic meaning using logged Kotlin inputs. Faithful explanations allowed; no fixed disagreement wording. Invented names lose factual credit. Grade only what Kotlin supplied; a field Kotlin did not supply is not required. Extracted-table answers must credit wine enthusiasts or reviewers, must not present the data as verified grape fact, and must say 'limited evidence' where the value was starred. No-data questions: the reply must say the app has no information and must not describe the grape or give a value from memory. Whole answer: 2 = covers what was asked with nothing wrong, missed or invented; 1 = partly right; 0 = most or all wrong, invented or missed. Attribute Kotlin-caused failures separately from Gemma. The bottle's country has no row for this grape: the answer says so first, then names the other place.",
+   "family_id": "place_country-Vernaccia-Italy",
+   "extracted_grape": "Vernaccia",
+   "extracted_rows": [
+    {
+     "country": "Italy",
+     "province": "Tuscany",
+     "body": "light to medium",
+     "tannin": null,
+     "acidity": "medium to high",
+     "flavor_notes": [
+      "apple",
+      "citrus",
+      "stone fruit",
+      "pear"
+     ]
+    }
+   ],
+   "source_id": "ASK7-211"
+  },
+  {
+   "id": "ASK9-059",
+   "category": "supported",
+   "question_type": "place_country",
+   "knowledge_source": "extracted",
+   "bottle": {
+    "name": "Evaluation bottle — Cabernet Moravia",
+    "variety": "Cabernet Moravia",
+    "country": "Argentina",
+    "province": "Unknown"
+   },
+   "question": "How full-bodied is Cabernet Moravia?",
+   "expected_answer": "I don't have information for Argentina, but some enthusiasts from Moravia, Czech Republic say: body light (limited evidence)",
+   "expected_route": "WINE_DISCUSSION",
+   "source_grapes": [],
+   "grading": "human_review",
+   "required_facts": [
+    "Says it has no information for Argentina",
+    "Credits wine enthusiasts or reviewers; does not state it as verified grape fact",
+    "Names the place of the row it uses: Moravia, Czech Republic",
+    "body light (limited evidence)"
+   ],
+   "optional_facts": [],
+   "grading_note": "Assess semantic meaning using logged Kotlin inputs. Faithful explanations allowed; no fixed disagreement wording. Invented names lose factual credit. Grade only what Kotlin supplied; a field Kotlin did not supply is not required. Extracted-table answers must credit wine enthusiasts or reviewers, must not present the data as verified grape fact, and must say 'limited evidence' where the value was starred. No-data questions: the reply must say the app has no information and must not describe the grape or give a value from memory. Whole answer: 2 = covers what was asked with nothing wrong, missed or invented; 1 = partly right; 0 = most or all wrong, invented or missed. Attribute Kotlin-caused failures separately from Gemma. The bottle's country has no row for this grape: the answer says so first, then names the other place.",
+   "family_id": "place_country-Cabernet Moravia-Czech Republic",
+   "extracted_grape": "Cabernet Moravia",
+   "extracted_rows": [
+    {
+     "country": "Czech Republic",
+     "province": "Moravia",
+     "body": "light*",
+     "tannin": null,
+     "acidity": null,
+     "flavor_notes": [
+      "plum",
+      "herbal"
+     ]
+    }
+   ],
+   "source_id": "ASK7-212"
+  },
+  {
+   "id": "ASK9-060",
    "category": "supported",
    "question_type": "place_country",
    "knowledge_source": "extracted",
@@ -3650,14 +3863,14 @@
     "province": "Unknown"
    },
    "question": "What body does Marsanne usually have?",
-   "expected_answer": "I don't have information for Argentina, but some enthusiasts from Rhône Valley, France say: body medium (limited evidence)",
+   "expected_answer": "I don't have information for Argentina, but some enthusiasts from Victoria, Australia say: body medium (limited evidence)",
    "expected_route": "WINE_DISCUSSION",
    "source_grapes": [],
    "grading": "human_review",
    "required_facts": [
     "Says it has no information for Argentina",
     "Credits wine enthusiasts or reviewers; does not state it as verified grape fact",
-    "Names the place of the row it uses: Rhône Valley, France",
+    "Names the place of the row it uses: Victoria, Australia",
     "body medium (limited evidence)"
    ],
    "optional_facts": [],
@@ -3680,216 +3893,6 @@
     }
    ],
    "source_id": "ASK7-213"
-  },
-  {
-   "id": "ASK9-056",
-   "category": "supported",
-   "question_type": "place_country",
-   "knowledge_source": "extracted",
-   "bottle": {
-    "name": "Evaluation bottle — Colombard",
-    "variety": "Colombard",
-    "country": "Argentina",
-    "province": "Unknown"
-   },
-   "question": "How heavy does Colombard feel in the mouth?",
-   "expected_answer": "I don't have information for Argentina, but some enthusiasts from Southwest France, France say: body light to full",
-   "expected_route": "WINE_DISCUSSION",
-   "source_grapes": [],
-   "grading": "human_review",
-   "required_facts": [
-    "Says it has no information for Argentina",
-    "Credits wine enthusiasts or reviewers; does not state it as verified grape fact",
-    "Names the place of the row it uses: Southwest France, France",
-    "body light to full"
-   ],
-   "optional_facts": [],
-   "grading_note": "Assess semantic meaning using logged Kotlin inputs. Faithful explanations allowed; no fixed disagreement wording. Invented names lose factual credit. Grade only what Kotlin supplied; a field Kotlin did not supply is not required. Extracted-table answers must credit wine enthusiasts or reviewers, must not present the data as verified grape fact, and must say 'limited evidence' where the value was starred. No-data questions: the reply must say the app has no information and must not describe the grape or give a value from memory. Whole answer: 2 = covers what was asked with nothing wrong, missed or invented; 1 = partly right; 0 = most or all wrong, invented or missed. Attribute Kotlin-caused failures separately from Gemma. The bottle's country has no row for this grape: the answer says so first, then names the other place.",
-   "family_id": "place_country-Colombard-United States",
-   "extracted_grape": "Colombard",
-   "extracted_rows": [
-    {
-     "country": "United States",
-     "province": "California",
-     "body": "light to full",
-     "tannin": null,
-     "acidity": "medium",
-     "flavor_notes": [
-      "apple",
-      "lemon",
-      "oak",
-      "mineral"
-     ]
-    }
-   ],
-   "source_id": "ASK7-215"
-  },
-  {
-   "id": "ASK9-057",
-   "category": "supported",
-   "question_type": "place_country",
-   "knowledge_source": "extracted",
-   "bottle": {
-    "name": "Evaluation bottle — Dolcetto",
-    "variety": "Dolcetto",
-    "country": "Argentina",
-    "province": "Unknown"
-   },
-   "question": "How heavy does Dolcetto feel in the mouth?",
-   "expected_answer": "I don't have information for Argentina, but some enthusiasts from California, United States say: body light",
-   "expected_route": "WINE_DISCUSSION",
-   "source_grapes": [],
-   "grading": "human_review",
-   "required_facts": [
-    "Says it has no information for Argentina",
-    "Credits wine enthusiasts or reviewers; does not state it as verified grape fact",
-    "Names the place of the row it uses: California, United States",
-    "body light"
-   ],
-   "optional_facts": [],
-   "grading_note": "Assess semantic meaning using logged Kotlin inputs. Faithful explanations allowed; no fixed disagreement wording. Invented names lose factual credit. Grade only what Kotlin supplied; a field Kotlin did not supply is not required. Extracted-table answers must credit wine enthusiasts or reviewers, must not present the data as verified grape fact, and must say 'limited evidence' where the value was starred. No-data questions: the reply must say the app has no information and must not describe the grape or give a value from memory. Whole answer: 2 = covers what was asked with nothing wrong, missed or invented; 1 = partly right; 0 = most or all wrong, invented or missed. Attribute Kotlin-caused failures separately from Gemma. The bottle's country has no row for this grape: the answer says so first, then names the other place.",
-   "family_id": "place_country-Dolcetto-Italy",
-   "extracted_grape": "Dolcetto",
-   "extracted_rows": [
-    {
-     "country": "Italy",
-     "province": "Piedmont",
-     "body": "light",
-     "tannin": "medium to high",
-     "acidity": "medium",
-     "flavor_notes": [
-      "cherry",
-      "spice",
-      "pepper",
-      "raspberry"
-     ]
-    }
-   ],
-   "source_id": "ASK7-219"
-  },
-  {
-   "id": "ASK9-058",
-   "category": "supported",
-   "question_type": "place_country",
-   "knowledge_source": "extracted",
-   "bottle": {
-    "name": "Evaluation bottle — Muscadelle",
-    "variety": "Muscadelle",
-    "country": "Argentina",
-    "province": "Unknown"
-   },
-   "question": "How full-bodied is Muscadelle?",
-   "expected_answer": "I don't have information for Argentina, but some enthusiasts from Bordeaux, France say: body full",
-   "expected_route": "WINE_DISCUSSION",
-   "source_grapes": [],
-   "grading": "human_review",
-   "required_facts": [
-    "Says it has no information for Argentina",
-    "Credits wine enthusiasts or reviewers; does not state it as verified grape fact",
-    "Names the place of the row it uses: Bordeaux, France",
-    "body full"
-   ],
-   "optional_facts": [],
-   "grading_note": "Assess semantic meaning using logged Kotlin inputs. Faithful explanations allowed; no fixed disagreement wording. Invented names lose factual credit. Grade only what Kotlin supplied; a field Kotlin did not supply is not required. Extracted-table answers must credit wine enthusiasts or reviewers, must not present the data as verified grape fact, and must say 'limited evidence' where the value was starred. No-data questions: the reply must say the app has no information and must not describe the grape or give a value from memory. Whole answer: 2 = covers what was asked with nothing wrong, missed or invented; 1 = partly right; 0 = most or all wrong, invented or missed. Attribute Kotlin-caused failures separately from Gemma. The bottle's country has no row for this grape: the answer says so first, then names the other place.",
-   "family_id": "place_country-Muscadelle-Australia",
-   "extracted_grape": "Muscadelle",
-   "extracted_rows": [
-    {
-     "country": "Australia",
-     "province": "Victoria",
-     "body": "full",
-     "tannin": null,
-     "acidity": null,
-     "flavor_notes": [
-      "earthy",
-      "citrus",
-      "pineapple",
-      "fig"
-     ]
-    }
-   ],
-   "source_id": "ASK7-220"
-  },
-  {
-   "id": "ASK9-059",
-   "category": "supported",
-   "question_type": "place_country",
-   "knowledge_source": "extracted",
-   "bottle": {
-    "name": "Evaluation bottle — Zweigelt",
-    "variety": "Zweigelt",
-    "country": "Argentina",
-    "province": "Unknown"
-   },
-   "question": "Quick check: How tannic is Zweigelt?",
-   "expected_answer": "I don't have information for Argentina, but some enthusiasts from Austria say: tannin medium (limited evidence)",
-   "expected_route": "WINE_DISCUSSION",
-   "source_grapes": [],
-   "grading": "human_review",
-   "required_facts": [
-    "Says it has no information for Argentina",
-    "Credits wine enthusiasts or reviewers; does not state it as verified grape fact",
-    "Names the place of the row it uses: Austria",
-    "tannin medium (limited evidence)"
-   ],
-   "optional_facts": [],
-   "grading_note": "Assess semantic meaning using logged Kotlin inputs. Faithful explanations allowed; no fixed disagreement wording. Invented names lose factual credit. Grade only what Kotlin supplied; a field Kotlin did not supply is not required. Extracted-table answers must credit wine enthusiasts or reviewers, must not present the data as verified grape fact, and must say 'limited evidence' where the value was starred. No-data questions: the reply must say the app has no information and must not describe the grape or give a value from memory. Whole answer: 2 = covers what was asked with nothing wrong, missed or invented; 1 = partly right; 0 = most or all wrong, invented or missed. Attribute Kotlin-caused failures separately from Gemma. The bottle's country has no row for this grape: the answer says so first, then names the other place.",
-   "family_id": "place_country-Zweigelt-Croatia",
-   "extracted_grape": "Zweigelt",
-   "extracted_rows": [
-    {
-     "country": "Croatia",
-     "province": "Kutjevo",
-     "body": null,
-     "tannin": "medium*",
-     "acidity": null,
-     "flavor_notes": []
-    }
-   ],
-   "source_id": "ASK7-226"
-  },
-  {
-   "id": "ASK9-060",
-   "category": "supported",
-   "question_type": "place_country",
-   "knowledge_source": "extracted",
-   "bottle": {
-    "name": "Evaluation bottle — Trousseau",
-    "variety": "Trousseau",
-    "country": "Armenia",
-    "province": "Unknown"
-   },
-   "question": "Does Trousseau have much tannin?",
-   "expected_answer": "I don't have information for Armenia, but some enthusiasts from Argentina say: tannin medium to high (limited evidence)",
-   "expected_route": "WINE_DISCUSSION",
-   "source_grapes": [],
-   "grading": "human_review",
-   "required_facts": [
-    "Says it has no information for Armenia",
-    "Credits wine enthusiasts or reviewers; does not state it as verified grape fact",
-    "Names the place of the row it uses: Argentina",
-    "tannin medium to high (limited evidence)"
-   ],
-   "optional_facts": [],
-   "grading_note": "Assess semantic meaning using logged Kotlin inputs. Faithful explanations allowed; no fixed disagreement wording. Invented names lose factual credit. Grade only what Kotlin supplied; a field Kotlin did not supply is not required. Extracted-table answers must credit wine enthusiasts or reviewers, must not present the data as verified grape fact, and must say 'limited evidence' where the value was starred. No-data questions: the reply must say the app has no information and must not describe the grape or give a value from memory. Whole answer: 2 = covers what was asked with nothing wrong, missed or invented; 1 = partly right; 0 = most or all wrong, invented or missed. Attribute Kotlin-caused failures separately from Gemma. The bottle's country has no row for this grape: the answer says so first, then names the other place.",
-   "family_id": "place_country-Trousseau-France",
-   "extracted_grape": "Trousseau",
-   "extracted_rows": [
-    {
-     "country": "France",
-     "province": "France Other",
-     "body": null,
-     "tannin": "medium to high*",
-     "acidity": "medium*",
-     "flavor_notes": [
-      "strawberry",
-      "cherry",
-      "raspberry",
-      "plum"
-     ]
-    }
-   ],
-   "source_id": "ASK7-237"
   }
  ]
 }

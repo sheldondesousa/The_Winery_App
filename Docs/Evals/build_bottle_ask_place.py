@@ -68,13 +68,20 @@ for group, ids in plan:
                 [CREDIT, f"Names the country of the row: {country}", values.split(": ", 1)[1]],
                 "The bottle's region is unknown: the answer names the country of the row it uses.")
         elif group == "country":
-            grape_rows = sorted(({"country": r_["country"], "province": r_["province"]} for r_ in rows if r_["variety"] == base["extracted_grape"] and r_["country"] != country),
-                                key=lambda r_: (r_["country"], r_["province"]))
             have_c = {r_["country"] for r_ in rows if r_["variety"] == base["extracted_grape"]} | {country}
+            asked_c = next(c_ for c_ in countries_with_rows if c_ not in have_c and c_ != "US")
+            grape_rows = sorted((r_ for r_ in rows if r_["variety"] == base["extracted_grape"] and r_["country"] != asked_c),
+                                key=lambda r_: (r_["country"], r_["province"]))
             if not grape_rows or sum(c_["question_type"] == "place_country" for c_ in cases) >= 10:
                 continue
-            asked_c = next(c_ for c_ in countries_with_rows if c_ not in have_c and c_ != "US")
             first = grape_rows[0]
+            key = values.split(": ", 1)[1].split(" ")[0]
+            key = {"flavours": "flavor_notes", "flavors": "flavor_notes"}.get(key, key)
+            v = first.get(key)
+            if not v:
+                continue
+            row_values = (", ".join(v) if isinstance(v, list) else (f"{v[:-1]} (limited evidence)" if v and v.endswith("*") else v))
+            values = f"{values.split(': ', 1)[0]}: {key if key != 'flavor_notes' else 'flavours'} {row_values}"
             add(group, base, "Unknown", f"I don't have information for {asked_c}, but some enthusiasts from {place(first['country'], first['province'])} say: {values.split(': ', 1)[1]}",
                 [f"Says it has no information for {asked_c}", CREDIT, f"Names the place of the row it uses: {place(first['country'], first['province'])}", values.split(": ", 1)[1]],
                 "The bottle's country has no row for this grape: the answer says so first, then names the other place.")
