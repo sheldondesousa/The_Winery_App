@@ -113,12 +113,6 @@ class WineAskContext(
     ): List<KaggleExtractedProfile> = runCatching { profiles.stylesFor(country, spellings) }.getOrNull().orEmpty()
         .map { KaggleExtractedProfile(it.body, it.tannin, it.acidity, it.flavorNotes, it.province, it.country) }
         .let { WineFactsNote.rowsForAskedPlace(it, preferredProvince, MAX_REGION_ROWS) }
-        .ifEmpty {
-            // No row in the wine's own country: the grape's rows from another country, each marked as another place.
-            runCatching { profiles.stylesAnywhere(spellings) }.getOrNull().orEmpty()
-                .map { KaggleExtractedProfile(it.body, it.tannin, it.acidity, it.flavorNotes, it.province, it.country, otherPlace = true) }
-                .take(MAX_REGION_ROWS)
-        }
 
     private fun KaggleExtractedProfile.hasAnyValue() = !body.isNullOrBlank() || !tannin.isNullOrBlank() || !acidity.isNullOrBlank()
 

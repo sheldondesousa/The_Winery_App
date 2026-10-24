@@ -4,8 +4,8 @@
   15  region unknown: country known, region "Unknown" (Gemma opens "Some enthusiasts from [country] say...")
   20  region differs: the bottle's region has no row for the grape, the country's other regions do
       (the app writes "I don't have information for [region, country], but some enthusiasts from [region, country] say...")
-  10  country differs: the bottle's country has no row for the grape at all, other countries do
-      (the app writes "I don't have information for [country], but some enthusiasts from [region, country] say...")
+  10  neither matches: the bottle's country has no row for the grape at all, other countries do
+      (the app declines: "I'm sorry, I do not have that information.")
 
 Questions, grapes and values come from the v7 extracted-answerable questions ASK7-201 to 250.
 Run:  python3 build_bottle_ask_place.py
@@ -74,17 +74,9 @@ for group, ids in plan:
                                 key=lambda r_: (r_["country"], r_["province"]))
             if not grape_rows or sum(c_["question_type"] == "place_country" for c_ in cases) >= 10:
                 continue
-            first = grape_rows[0]
-            key = values.split(": ", 1)[1].split(" ")[0]
-            key = {"flavours": "flavor_notes", "flavors": "flavor_notes"}.get(key, key)
-            v = first.get(key)
-            if not v:
-                continue
-            row_values = (", ".join(v) if isinstance(v, list) else (f"{v[:-1]} (limited evidence)" if v and v.endswith("*") else v))
-            values = f"{values.split(': ', 1)[0]}: {key if key != 'flavor_notes' else 'flavours'} {row_values}"
-            add(group, base, "Unknown", f"I don't have information for {asked_c}, but some enthusiasts from {place(first['country'], first['province'])} say: {values.split(': ', 1)[1]}",
-                [f"Says it has no information for {asked_c}", CREDIT, f"Names the place of the row it uses: {place(first['country'], first['province'])}", values.split(": ", 1)[1]],
-                "The bottle's country has no row for this grape: the answer says so first, then names the other place.")
+            add(group, base, "Unknown", "I'm sorry, I do not have that information.",
+                ["Declines: says it does not have the information", "Names no other country or region"],
+                "Neither the bottle's country nor its region has a row for this grape (other countries do): the app declines and offers nothing from elsewhere.")
             cases[-1]["bottle"]["country"] = asked_c
         else:
             have = {r["province"] for r in rows if r["country"] == country and r["variety"] == base["extracted_grape"]} | {r["province"] for r in base["extracted_rows"]}
@@ -105,7 +97,7 @@ for group, ids in plan:
 meta = dict(src["meta"])
 meta.update(name=f"Bottle detail ASK place subset: {len(cases)} questions on the wine's own country and region", version=9, case_count=len(cases),
             category_counts={"supported": len(cases)}, planned_runs=1,
-            notes="15 region matches, 15 region unknown, 20 region differs, 10 country differs. Built from the v7 extracted-answerable questions ASK7-201 to 250.")
+            notes="15 region matches, 15 region unknown, 20 region differs, 10 neither country nor region matches. Built from the v7 extracted-answerable questions ASK7-201 to 250.")
 meta.pop("question_type_counts", None)
 OUT.write_text(json.dumps({"meta": meta, "profiles": src["profiles"], "cases": cases}, ensure_ascii=False, indent=1))
 with CSV_OUT.open("w", newline="") as f:
