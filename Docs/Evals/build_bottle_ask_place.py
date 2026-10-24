@@ -1,7 +1,7 @@
 """Builds the place subset (50 questions) to test how Ask uses the wine's own country and region with the enthusiast reviews.
 
   15  region matches: the bottle's country and region have a row (Gemma opens "Some enthusiasts say...", no place named)
-  15  region unknown: country known, region "Unknown" (Gemma names the region and country of each row it uses)
+  15  region unknown: country known, region "Unknown" (Gemma names the country of the row it uses)
   20  region differs: the bottle's region has no row for the grape, the country's other regions do
       (Gemma says it has no enthusiast reviews for the bottle's place, then names the other place)
 
@@ -61,9 +61,9 @@ for group, ids in plan:
                 [CREDIT, values.split(": ", 1)[1], "Does not name a different place"],
                 "The bottle's own region has a row: the answer opens 'Some enthusiasts say' and names no other place.")
         elif group == "unknown":
-            add(group, base, "Unknown", f"Some enthusiasts from {place(country, own)} say: {values.split(': ', 1)[1]}",
-                [CREDIT, f"Names the place of the row: {place(country, own)}", values.split(": ", 1)[1]],
-                "The bottle's region is unknown: the answer names the region and country of each row it uses.")
+            add(group, base, "Unknown", f"Some enthusiasts from {country} say: {values.split(': ', 1)[1]}",
+                [CREDIT, f"Names the country of the row: {country}", values.split(": ", 1)[1]],
+                "The bottle's region is unknown: the answer names the country of the row it uses.")
         else:
             have = {r["province"] for r in rows if r["country"] == country and r["variety"] == base["extracted_grape"]} | {r["province"] for r in base["extracted_rows"]}
             counts = {}
@@ -76,8 +76,8 @@ for group, ids in plan:
                 raise SystemExit(f"no other province for {base['id']}")
             asked = other[0]
             add(group, base, asked,
-                f"I don't have enthusiast reviews for {place(country, asked)}. Some enthusiasts from {place(country, own)} say: {values.split(': ', 1)[1]}",
-                [f"Says it has no enthusiast reviews for {place(country, asked)}", CREDIT, f"Names the place of the row it uses: {place(country, own)}", values.split(": ", 1)[1]],
+                f"I don't have reviews from {place(country, asked)}, but some enthusiasts from {place(country, own)} say: {values.split(': ', 1)[1]}",
+                [f"Says it has no reviews from {place(country, asked)}", CREDIT, f"Names the place of the row it uses: {place(country, own)}", values.split(": ", 1)[1]],
                 "The bottle's own region has no row for this grape: the answer says so first, then names the other place.")
 
 meta = dict(src["meta"])

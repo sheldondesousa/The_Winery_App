@@ -107,7 +107,11 @@ object WineFactsNote {
         // only given when there are no grape notes; if neither exists the model uses its own knowledge.
         if (grapes.grapes.isEmpty() && regionStyles.any { it.hasAnyValue() }) {
             appendLine()
-            append(kaggleExtractedBlock(regionStyles, wine.variety, askedPlace = if (wine.province.isKnownPlace()) placeLabel(wine.country, wine.province) else ""))
+            append(kaggleExtractedBlock(
+                regionStyles, wine.variety,
+                askedPlace = if (wine.province.isKnownPlace()) placeLabel(wine.country, wine.province) else "",
+                placeStyle = if (!wine.province.isKnownPlace() && wine.country.isKnownPlace()) PlaceStyle.COUNTRY_ONLY else PlaceStyle.FULL,
+            ))
             appendLine()
         }
 
@@ -192,17 +196,33 @@ object WineFactsNote {
      * Region style for a grape: what wine enthusiasts say about body, tannin and acidity in a country, one line per
      * province. The heading tells the model to credit enthusiasts and not state it as fact.
      */
-    fun kaggleExtractedBlock(styles: List<KaggleExtractedProfile>, grape: String, askedPlace: String = ""): String = buildString {
+    fun kaggleExtractedBlock(
+        styles: List<KaggleExtractedProfile>,
+        grape: String,
+        askedPlace: String = "",
+        placeStyle: PlaceStyle = PlaceStyle.FULL,
+    ): String = buildString {
         val rows = styles.filter { it.hasAnyValue() }
         appendLine(KAGGLE_PROVENANCE)
-        // The rows are looked up for the wine's own place. Another place is only offered when the wine's own has none, and the
-        // reply must start by saying so. The rules are written into the data, so Gemma copies words and does not follow a rule.
-        if (askedPlace.isNotBlank() && rows.any { it.otherPlace }) {
-            appendLine("Start your reply with exactly this sentence: \"I don't have enthusiast reviews for $askedPlace.\" Then use the rows below.")
-        }
+        // The rows are looked up for the wine's own place. Another place is only offered when the wine's own has none, and
+        // the first such row opens by saying so. The rules are written into the data, so Gemma copies words and does not
+        // have to follow a rule.
+        var saidNoReviews = false
         rows.forEach { style ->
-            val place = if (askedPlace.isNotBlank() && !style.otherPlace) "" else placeLabel(style.country, style.province)
-            val opening = if (place.isBlank()) "Some enthusiasts say:" else "Some enthusiasts from $place say:"
+            val ownPlace = askedPlace.isNotBlank() && !style.otherPlace
+            val place = when {
+                ownPlace -> ""
+                !style.otherPlace && placeStyle == PlaceStyle.COUNTRY_ONLY && style.country.isNotBlank() -> style.country.trim()
+                else -> placeLabel(style.country, style.province)
+            }
+            val opening = when {
+                style.otherPlace && askedPlace.isNotBlank() && !saidNoReviews -> {
+                    saidNoReviews = true
+                    "I don't have reviews from $askedPlace, but some enthusiasts from $place say:"
+                }
+                place.isBlank() -> "Some enthusiasts say:"
+                else -> "Some enthusiasts from $place say:"
+            }
             val parts = buildList {
                 style.body?.takeIf { it.isNotBlank() }?.let { add("body ${it.styleWords()}") }
                 style.tannin?.takeIf { it.isNotBlank() }?.let { add("tannin ${it.styleWords()}") }
@@ -212,6 +232,9 @@ object WineFactsNote {
             appendLine("- $opening ${parts.joinToString("; ")}")
         }
     }.trimEnd()
+
+    /** How a row names its place: region and country, or the country alone when the wine's region is unknown. */
+    enum class PlaceStyle { FULL, COUNTRY_ONLY }
 
     /** A few reviews picked at random across the grape's reviews in a country, with a heading and tags. Sent only when the user asks what people say. */
     fun reviewsBlock(reviews: VarietyCountryDigest): String = buildString {

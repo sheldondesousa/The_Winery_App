@@ -104,7 +104,7 @@ class GrapeProfileInternalTest {
         val sent = WineFactsNote.rowsForAskedPlace(rows, "Tuscany")
         assertTrue(sent.all { it.otherPlace })
         val block = WineFactsNote.kaggleExtractedBlock(sent, "Grape", askedPlace = "Tuscany, Italy")
-        assertTrue(block, block.contains("Start your reply with exactly this sentence: \"I don't have enthusiast reviews for Tuscany, Italy.\"") && block.contains("- Some enthusiasts from Piedmont, Italy say: body full"))
+        assertTrue(block, block.contains("- I don't have reviews from Tuscany, Italy, but some enthusiasts from Piedmont, Italy say: body full") && block.contains("- Some enthusiasts from Sicily & Sardinia, Italy say:"))
     }
 
     @Test fun aWineWithNoKnownRegionKeepsTheCountrysRowsWithTheirPlaces() {
@@ -113,7 +113,9 @@ class GrapeProfileInternalTest {
         assertEquals(3, sent.size)
         assertTrue(sent.none { it.otherPlace })
         val block = WineFactsNote.kaggleExtractedBlock(sent, "Grape")
-        assertTrue(block, block.contains("- Some enthusiasts from Piedmont, Italy say:") && !block.contains("Start your reply with"))
+        val countryOnly = WineFactsNote.kaggleExtractedBlock(sent, "Grape", placeStyle = WineFactsNote.PlaceStyle.COUNTRY_ONLY)
+        assertTrue(countryOnly, countryOnly.contains("- Some enthusiasts from Italy say: body full") && !countryOnly.contains("Piedmont"))
+        assertTrue(block, block.contains("- Some enthusiasts from Piedmont, Italy say:") && !block.contains("I don't have reviews"))
     }
 
     @Test fun aRegionStyleRowNamesTheCountryAndTheRegion() {
