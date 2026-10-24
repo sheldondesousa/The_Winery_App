@@ -567,7 +567,7 @@ class WineAskExtras(
         // Winery lookups are written by the app from a template, so Gemma cannot add claims such as "known for ...". Notes
         // about a grape beside them are only side information, unless the user also asked for the grape to be explained.
         if (blocks.any { it in rendered } && blocks.all { it in rendered || isSideInfo(it) } &&
-            !(blocks.any { isSideInfo(it) } && EXPLAINS.containsMatchIn(query))
+            !(blocks.any { isSideInfo(it) && it !in rendered } && EXPLAINS.containsMatchIn(query))
         ) {
             val reply = blocks.mapNotNull { rendered[it] }.filter { it.isNotBlank() }.joinToString("\n\n")
             if (reply.isNotBlank()) return AskLookup(null, reply, rewritten)
@@ -685,11 +685,18 @@ class WineAskExtras(
                 sentKaggleExtracted += key
                 val styles = runCatching { loadKaggleExtracted(spellings, country) }.getOrNull().orEmpty()
                 val askedPlace = if (ownRegion.isNotBlank() && country.equals(ownCountry, ignoreCase = true)) WineFactsNote.placeLabel(ownCountry, ownRegion) else ""
-                blocks += if (styles.isNotEmpty()) WineFactsNote.kaggleExtractedBlock(
-                    styles, grape, askedPlace,
-                    placeStyle = if (ownCountry.isNotBlank() && ownRegion.isBlank() && country.equals(ownCountry, ignoreCase = true)) WineFactsNote.PlaceStyle.COUNTRY_ONLY else WineFactsNote.PlaceStyle.FULL,
-                )
-                else WineFactsNote.noNotes("$grape in $country")
+                if (styles.isEmpty()) {
+                    blocks += WineFactsNote.noNotes("$grape in $country")
+                } else {
+                    val block = WineFactsNote.kaggleExtractedBlock(
+                        styles, grape, askedPlace,
+                        placeStyle = if (ownCountry.isNotBlank() && ownRegion.isBlank() && country.equals(ownCountry, ignoreCase = true)) WineFactsNote.PlaceStyle.COUNTRY_ONLY else WineFactsNote.PlaceStyle.FULL,
+                    )
+                    blocks += block
+                    // The country matches but the wine's own region has no row: the app recognises the mismatch and writes the
+                    // reply itself, naming the wine's place and the place of the reviews, so Gemma cannot drop either.
+                    if (askedPlace.isNotBlank()) WineFactsNote.otherPlaceReply(styles, askedPlace)?.let { rendered[block] = it }
+                }
             }
         }
 

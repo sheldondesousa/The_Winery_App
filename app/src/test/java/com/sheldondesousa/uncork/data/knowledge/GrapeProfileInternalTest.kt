@@ -107,6 +107,35 @@ class GrapeProfileInternalTest {
         assertTrue(block, block.contains("- I don't have reviews from Tuscany, Italy, but some enthusiasts from Piedmont, Italy say: body full") && block.contains("- Some enthusiasts from Sicily & Sardinia, Italy say:"))
     }
 
+    @Test fun theAppWritesTheReplyWhenTheWinesRegionHasNoRow() {
+        val sent = WineFactsNote.rowsForAskedPlace(listOf(row("Tuscany", body = "light")), "Northeastern Italy")
+        assertEquals(
+            "I don't have reviews from Northeastern Italy, Italy, but some enthusiasts from Tuscany, Italy say: body light; acidity medium.",
+            WineFactsNote.otherPlaceReply(sent, "Northeastern Italy, Italy"),
+        )
+        assertEquals(null, WineFactsNote.otherPlaceReply(WineFactsNote.rowsForAskedPlace(listOf(row("Tuscany")), "Tuscany"), "Tuscany, Italy"))
+    }
+
+    @Test fun askAnswersFromTheAppWhenTheWinesRegionHasNoRowButTheCountryDoes() = kotlinx.coroutines.runBlocking {
+        val rows = WineFactsNote.rowsForAskedPlace(listOf(row("Tuscany", body = "light")), "Northeastern Italy")
+        fun extras(region: String) = com.sheldondesousa.uncork.model.WineAskExtras(
+            base, ownVariety = listOf("Canaiolo"), ownCountry = "Italy", ownRegion = region,
+            loadKaggleExtracted = { _, _ -> rows }, loadReviews = { _, _ -> null },
+        )
+        val lookup = extras("Northeastern Italy").lookup("How tannic is Canaiolo?")
+        assertEquals(
+            "I don't have reviews from Northeastern Italy, Italy, but some enthusiasts from Tuscany, Italy say: body light; acidity medium.",
+            lookup.refusal,
+        )
+        // The wine's own region has the row: Gemma answers, with the row's text as context.
+        val own = com.sheldondesousa.uncork.model.WineAskExtras(
+            base, ownVariety = listOf("Canaiolo"), ownCountry = "Italy", ownRegion = "Tuscany",
+            loadKaggleExtracted = { _, _ -> WineFactsNote.rowsForAskedPlace(listOf(row("Tuscany")), "Tuscany") }, loadReviews = { _, _ -> null },
+        ).lookup("How tannic is Canaiolo?")
+        assertEquals(null, own.refusal)
+        assertTrue(own.context.orEmpty(), own.context.orEmpty().contains("- Some enthusiasts say: body full"))
+    }
+
     @Test fun aWineWithNoKnownRegionKeepsTheCountrysRowsWithTheirPlaces() {
         val rows = listOf(row("Piedmont"), row("Tuscany"), row("Veneto"), row("Lombardy"))
         val sent = WineFactsNote.rowsForAskedPlace(rows, "")

@@ -233,6 +233,25 @@ object WineFactsNote {
         }
     }.trimEnd()
 
+    /**
+     * The app's own reply when the wine's region has no row but the country's other regions do: "I don't have reviews from
+     * <the wine's place>, but some enthusiasts from <region, country> say: ...". Null when no row is from another place.
+     */
+    fun otherPlaceReply(styles: List<KaggleExtractedProfile>, askedPlace: String): String? {
+        val rows = styles.filter { it.otherPlace && it.hasAnyValue() }
+        if (rows.isEmpty() || askedPlace.isBlank()) return null
+        return rows.mapIndexed { i, style ->
+            val place = placeLabel(style.country, style.province)
+            val facts = buildList {
+                style.body?.takeIf { it.isNotBlank() }?.let { add("body ${it.styleWords()}") }
+                style.tannin?.takeIf { it.isNotBlank() }?.let { add("tannin ${it.styleWords()}") }
+                style.acidity?.takeIf { it.isNotBlank() }?.let { add("acidity ${it.styleWords()}") }
+                if (style.flavorNotes.isNotEmpty()) add("flavours ${style.flavorNotes.joinToString(", ")}")
+            }.joinToString("; ")
+            if (i == 0) "I don't have reviews from $askedPlace, but some enthusiasts from $place say: $facts." else "Some enthusiasts from $place say: $facts."
+        }.joinToString(" ")
+    }
+
     /** How a row names its place: region and country, or the country alone when the wine's region is unknown. */
     enum class PlaceStyle { FULL, COUNTRY_ONLY }
 
