@@ -95,7 +95,7 @@ class GrapeProfileInternalTest {
         assertEquals(listOf("Tuscany"), sent.map { it.province })
         assertTrue(sent.none { it.otherPlace })
         val block = WineFactsNote.kaggleExtractedBlock(sent, "Grape", askedPlace = "Tuscany, Italy")
-        assertTrue(block, block.contains("\n- Some enthusiasts say: body full; acidity medium") && !block.contains("Start your reply with"))
+        assertTrue(block, block.contains("\n- body full; acidity medium") && !block.contains("I don't have reviews"))
         assertFalse(block, block.contains("Piedmont") || block.contains("Sicily"))
     }
 
@@ -104,7 +104,7 @@ class GrapeProfileInternalTest {
         val sent = WineFactsNote.rowsForAskedPlace(rows, "Tuscany")
         assertTrue(sent.all { it.otherPlace })
         val block = WineFactsNote.kaggleExtractedBlock(sent, "Grape", askedPlace = "Tuscany, Italy")
-        assertTrue(block, block.contains("- I don't have reviews from Tuscany, Italy, but some enthusiasts from Piedmont, Italy say: body full") && block.contains("- Some enthusiasts from Sicily & Sardinia, Italy say:"))
+        assertTrue(block, block.contains("- I don't have reviews from Tuscany, Italy, but these are from another place. region: Piedmont; country: Italy; body full") && block.contains("- region: Sicily & Sardinia; country: Italy; body full"))
     }
 
     @Test fun theAppWritesTheReplyWhenTheWinesRegionHasNoRow() {
@@ -133,7 +133,7 @@ class GrapeProfileInternalTest {
             loadKaggleExtracted = { _, _ -> WineFactsNote.rowsForAskedPlace(listOf(row("Tuscany")), "Tuscany") }, loadReviews = { _, _ -> null },
         ).lookup("How tannic is Canaiolo?")
         assertEquals(null, own.refusal)
-        assertTrue(own.context.orEmpty(), own.context.orEmpty().contains("- Some enthusiasts say: body full"))
+        assertTrue(own.context.orEmpty(), own.context.orEmpty().contains("\n- body full"))
     }
 
     @Test fun aWineWithNoKnownRegionKeepsTheCountrysRowsWithTheirPlaces() {
@@ -143,8 +143,8 @@ class GrapeProfileInternalTest {
         assertTrue(sent.none { it.otherPlace })
         val block = WineFactsNote.kaggleExtractedBlock(sent, "Grape")
         val countryOnly = WineFactsNote.kaggleExtractedBlock(sent, "Grape", placeStyle = WineFactsNote.PlaceStyle.COUNTRY_ONLY)
-        assertTrue(countryOnly, countryOnly.contains("- Some enthusiasts from Italy say: body full") && !countryOnly.contains("Piedmont"))
-        assertTrue(block, block.contains("- Some enthusiasts from Piedmont, Italy say:") && !block.contains("I don't have reviews"))
+        assertTrue(countryOnly, countryOnly.contains("- country: Italy; body full") && !countryOnly.contains("Piedmont"))
+        assertTrue(block, block.contains("- region: Piedmont; country: Italy; body full") && !block.contains("I don't have reviews"))
     }
 
     @Test fun aRegionStyleRowNamesTheCountryAndTheRegion() {
@@ -154,8 +154,8 @@ class GrapeProfileInternalTest {
         assertEquals("France", WineFactsNote.placeLabel("France", "France Other"))
         assertEquals("", WineFactsNote.placeLabel("", ""))
         val noPlace = WineFactsNote.kaggleExtractedBlock(listOf(KaggleExtractedProfile("full", null, "medium", listOf("plum"))), "Grape")
-        assertTrue(noPlace, noPlace.contains("\n- Some enthusiasts say: body full; acidity medium; flavours plum") && !noPlace.contains("Overall"))
-        assertTrue(WineFactsNote.KAGGLE_PROVENANCE.contains("Open each fact with the words the row starts with"))
+        assertTrue(noPlace, noPlace.contains("\n- body full; acidity medium; flavours plum") && !noPlace.contains("Overall"))
+        assertTrue(WineFactsNote.KAGGLE_PROVENANCE.contains("Some enthusiasts from [region, country] say"))
     }
 
     @Test fun regionStyleIsOnlyUsedWhenTheGrapeHasNoNotesAndIsCreditedToEnthusiasts() {
@@ -163,9 +163,9 @@ class GrapeProfileInternalTest {
         val withNotes = WineFactsNote.build(wine.copy(variety = "Syrah"), base.find("Syrah"), listOf(style))
         assertFalse(withNotes.contains("Grape_Profile_Kaggle_Extracted"))
         val without = WineFactsNote.build(wine, base.find("Zzyzx"), listOf(style))
-        assertTrue(without.contains("Grape_Profile_Kaggle_Extracted: what wine enthusiasts say, from reviews (not verified)"))
-        assertTrue(without.contains("Open each fact with the words the row starts with"))
-        assertTrue(without.contains("\n- Some enthusiasts say: body full (limited evidence); tannin medium to high; flavours black pepper, olive"))
+        assertTrue(without.contains("Grape_Profile_Kaggle_Extracted: Begin answer with"))
+        assertTrue(without.contains("Some enthusiasts from [region, country] say"))
+        assertTrue(without.contains("\n- body full (limited evidence); tannin medium to high; flavours black pepper, olive"))
         assertFalse(without.contains("*"))
         assertFalse(without.contains("acidity"))
     }
@@ -398,7 +398,7 @@ class AskExtrasKaggleExtractedTest {
         )
         val block = extras.forQuestion("What about Aglianico?")!!
         assertEquals(listOf(listOf("Aglianico") to "Italy"), requests)
-        assertTrue(block.contains("Grape_Profile_Kaggle_Extracted: what wine enthusiasts say, from reviews (not verified)"))
+        assertTrue(block.contains("Grape_Profile_Kaggle_Extracted: Begin answer with"))
         assertNull(extras.forQuestion("Aglianico again?"))
         assertEquals(1, requests.size)
     }
@@ -425,7 +425,7 @@ class AskExtrasKaggleExtractedTest {
         )
         val block = extras.forQuestion("Yes, how is it in Italy?")!!
         assertEquals(listOf(listOf("Merlot") to "Italy"), requests)
-        assertTrue(block.contains("Grape_Profile_Kaggle_Extracted: what wine enthusiasts say, from reviews (not verified)"))
+        assertTrue(block.contains("Grape_Profile_Kaggle_Extracted: Begin answer with"))
         assertNull(extras.forQuestion("And in Italy again?"))
     }
 
@@ -572,7 +572,7 @@ class ChatExtrasTest {
         assertTrue(requests.isEmpty())
         val block = extras.forQuestion("What is Aglianico like in Italy?")!!
         assertEquals(listOf(listOf("Aglianico") to "Italy"), requests)
-        assertTrue(block.contains("Grape_Profile_Kaggle_Extracted: what wine enthusiasts say, from reviews (not verified)"))
+        assertTrue(block.contains("Grape_Profile_Kaggle_Extracted: Begin answer with"))
     }
 
     @Test fun winerySamplesWorkWithoutAnOpenWine() = kotlinx.coroutines.runBlocking {

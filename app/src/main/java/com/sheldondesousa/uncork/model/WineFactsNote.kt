@@ -45,7 +45,8 @@ object WineFactsNote {
     /** Heading of the Kaggle section. The facts note (warm-up) and the per-turn context both get it from here. */
     const val KAGGLE_LABEL = "Grape_Profile_Kaggle_Extracted"
     const val KAGGLE_PROVENANCE =
-        "$KAGGLE_LABEL: what wine enthusiasts say, from reviews (not verified). Open each fact with the words the row starts with, as written. Never guess a place."
+        "$KAGGLE_LABEL: Begin answer with \"Some enthusiasts from [region, country] say...\", using the region and country on the row. " +
+            "Leave out any the row does not give; a row with neither begins \"Some enthusiasts say...\"."
 
     /** Added to a reply that used the Kaggle section but never credited enthusiasts. */
     const val ENTHUSIAST_FALLBACK = "These are enthusiast opinions, not verified facts."
@@ -210,26 +211,29 @@ object WineFactsNote {
         var saidNoReviews = false
         rows.forEach { style ->
             val ownPlace = askedPlace.isNotBlank() && !style.otherPlace
-            val place = when {
-                ownPlace -> ""
-                !style.otherPlace && placeStyle == PlaceStyle.COUNTRY_ONLY && style.country.isNotBlank() -> style.country.trim()
-                else -> placeLabel(style.country, style.province)
-            }
-            val opening = when {
-                style.otherPlace && askedPlace.isNotBlank() && !saidNoReviews -> {
-                    saidNoReviews = true
-                    "I don't have reviews from $askedPlace, but some enthusiasts from $place say:"
+            // The place entities of the row, written as data: region and country, the country alone, or none for the wine's own place.
+            val entities = buildList {
+                if (!ownPlace) {
+                    val country = style.country.trim()
+                    val region = style.province.trim().takeUnless { it.isBlank() || it.equals(country, ignoreCase = true) || it.equals("$country Other", ignoreCase = true) }
+                    val countryOnly = !style.otherPlace && placeStyle == PlaceStyle.COUNTRY_ONLY
+                    if (region != null && !countryOnly) add("region: $region")
+                    if (country.isNotBlank()) add("country: $country")
                 }
-                place.isBlank() -> "Some enthusiasts say:"
-                else -> "Some enthusiasts from $place say:"
             }
-            val parts = buildList {
+            val facts = buildList {
                 style.body?.takeIf { it.isNotBlank() }?.let { add("body ${it.styleWords()}") }
                 style.tannin?.takeIf { it.isNotBlank() }?.let { add("tannin ${it.styleWords()}") }
                 style.acidity?.takeIf { it.isNotBlank() }?.let { add("acidity ${it.styleWords()}") }
                 if (style.flavorNotes.isNotEmpty()) add("flavours ${style.flavorNotes.joinToString(", ")}")
             }
-            appendLine("- $opening ${parts.joinToString("; ")}")
+            val line = (entities + facts).joinToString("; ")
+            if (style.otherPlace && askedPlace.isNotBlank() && !saidNoReviews) {
+                saidNoReviews = true
+                appendLine("- I don't have reviews from $askedPlace, but these are from another place. $line")
+            } else {
+                appendLine("- $line")
+            }
         }
     }.trimEnd()
 
