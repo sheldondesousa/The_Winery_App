@@ -95,7 +95,7 @@ class GrapeProfileInternalTest {
         assertEquals(listOf("Tuscany"), sent.map { it.province })
         assertTrue(sent.none { it.otherPlace })
         val block = WineFactsNote.kaggleExtractedBlock(sent, "Grape", askedPlace = "Tuscany, Italy")
-        assertTrue(block, block.contains("\n- body full; acidity medium") && !block.contains("I don't have reviews"))
+        assertTrue(block, block.contains("\n- region: Tuscany; country: Italy; body full; acidity medium") && !block.contains("I don't have information"))
         assertFalse(block, block.contains("Piedmont") || block.contains("Sicily"))
     }
 
@@ -104,13 +104,13 @@ class GrapeProfileInternalTest {
         val sent = WineFactsNote.rowsForAskedPlace(rows, "Tuscany")
         assertTrue(sent.all { it.otherPlace })
         val block = WineFactsNote.kaggleExtractedBlock(sent, "Grape", askedPlace = "Tuscany, Italy")
-        assertTrue(block, block.contains("- I don't have reviews from Tuscany, Italy, but these are from another place. region: Piedmont; country: Italy; body full") && block.contains("- region: Sicily & Sardinia; country: Italy; body full"))
+        assertTrue(block, block.contains("- I don't have information for Tuscany, Italy, but these are from another place. region: Piedmont; country: Italy; body full") && block.contains("- region: Sicily & Sardinia; country: Italy; body full"))
     }
 
     @Test fun theAppWritesTheReplyWhenTheWinesRegionHasNoRow() {
         val sent = WineFactsNote.rowsForAskedPlace(listOf(row("Tuscany", body = "light")), "Northeastern Italy")
         assertEquals(
-            "I don't have reviews from Northeastern Italy, Italy, but some enthusiasts from Tuscany, Italy say: body light; acidity medium.",
+            "I don't have information for Northeastern Italy, Italy, but some enthusiasts from Tuscany, Italy say: body light; acidity medium.",
             WineFactsNote.otherPlaceReply(sent, "Northeastern Italy, Italy"),
         )
         assertEquals(null, WineFactsNote.otherPlaceReply(WineFactsNote.rowsForAskedPlace(listOf(row("Tuscany")), "Tuscany"), "Tuscany, Italy"))
@@ -124,7 +124,7 @@ class GrapeProfileInternalTest {
         )
         val lookup = extras("Northeastern Italy").lookup("How tannic is Canaiolo?")
         assertEquals(
-            "I don't have reviews from Northeastern Italy, Italy, but some enthusiasts from Tuscany, Italy say: body light; acidity medium.",
+            "I don't have information for Northeastern Italy, Italy, but some enthusiasts from Tuscany, Italy say: body light; acidity medium.",
             lookup.refusal,
         )
         // The wine's own region has the row: Gemma answers, with the row's text as context.
@@ -133,7 +133,7 @@ class GrapeProfileInternalTest {
             loadKaggleExtracted = { _, _ -> WineFactsNote.rowsForAskedPlace(listOf(row("Tuscany")), "Tuscany") }, loadReviews = { _, _ -> null },
         ).lookup("How tannic is Canaiolo?")
         assertEquals(null, own.refusal)
-        assertTrue(own.context.orEmpty(), own.context.orEmpty().contains("\n- body full"))
+        assertTrue(own.context.orEmpty(), own.context.orEmpty().contains("\n- region: Tuscany; country: Italy; body full"))
     }
 
     @Test fun aWineWithNoKnownRegionKeepsTheCountrysRowsWithTheirPlaces() {
@@ -165,7 +165,7 @@ class GrapeProfileInternalTest {
         val without = WineFactsNote.build(wine, base.find("Zzyzx"), listOf(style))
         assertTrue(without.contains("Grape_Profile_Kaggle_Extracted: Begin answer with"))
         assertTrue(without.contains("Some enthusiasts from [region, country] say"))
-        assertTrue(without.contains("\n- body full (limited evidence); tannin medium to high; flavours black pepper, olive"))
+        assertTrue(without.contains("\n- region: Rhône Valley; country: France; body full (limited evidence); tannin medium to high; flavours black pepper, olive"))
         assertFalse(without.contains("*"))
         assertFalse(without.contains("acidity"))
     }

@@ -110,7 +110,7 @@ object WineFactsNote {
             appendLine()
             append(kaggleExtractedBlock(
                 regionStyles, wine.variety,
-                askedPlace = if (wine.province.isKnownPlace()) placeLabel(wine.country, wine.province) else "",
+                askedPlace = if (wine.country.isKnownPlace()) placeLabel(wine.country, wine.province.takeIf { it.isKnownPlace() }.orEmpty()) else "",
                 placeStyle = if (!wine.province.isKnownPlace() && wine.country.isKnownPlace()) PlaceStyle.COUNTRY_ONLY else PlaceStyle.FULL,
             ))
             appendLine()
@@ -188,7 +188,7 @@ object WineFactsNote {
             c.isBlank() && p.isBlank() -> ""
             c.isBlank() -> p
             p.isBlank() || p.equals(c, ignoreCase = true) -> c
-            p.equals("$c Other", ignoreCase = true) -> c
+            p.equals("$c Other", ignoreCase = true) || p.equals("Other", ignoreCase = true) -> c
             else -> "$p, $c"
         }
     }
@@ -210,16 +210,14 @@ object WineFactsNote {
         // have to follow a rule.
         var saidNoReviews = false
         rows.forEach { style ->
-            val ownPlace = askedPlace.isNotBlank() && !style.otherPlace
-            // The place entities of the row, written as data: region and country, the country alone, or none for the wine's own place.
+            // The place entities of the row, written as data and only what is known: region and country, or the country alone
+            // when the wine's region is unknown.
             val entities = buildList {
-                if (!ownPlace) {
-                    val country = style.country.trim()
-                    val region = style.province.trim().takeUnless { it.isBlank() || it.equals(country, ignoreCase = true) || it.equals("$country Other", ignoreCase = true) }
-                    val countryOnly = !style.otherPlace && placeStyle == PlaceStyle.COUNTRY_ONLY
-                    if (region != null && !countryOnly) add("region: $region")
-                    if (country.isNotBlank()) add("country: $country")
-                }
+                val country = style.country.trim()
+                val region = style.province.trim().takeUnless { it.isBlank() || it.equals(country, ignoreCase = true) || it.equals("$country Other", ignoreCase = true) || it.equals("Other", ignoreCase = true) }
+                val countryOnly = !style.otherPlace && placeStyle == PlaceStyle.COUNTRY_ONLY
+                if (region != null && !countryOnly) add("region: $region")
+                if (country.isNotBlank()) add("country: $country")
             }
             val facts = buildList {
                 style.body?.takeIf { it.isNotBlank() }?.let { add("body ${it.styleWords()}") }
@@ -230,7 +228,7 @@ object WineFactsNote {
             val line = (entities + facts).joinToString("; ")
             if (style.otherPlace && askedPlace.isNotBlank() && !saidNoReviews) {
                 saidNoReviews = true
-                appendLine("- I don't have reviews from $askedPlace, but these are from another place. $line")
+                appendLine("- I don't have information for $askedPlace, but these are from another place. $line")
             } else {
                 appendLine("- $line")
             }
@@ -238,7 +236,7 @@ object WineFactsNote {
     }.trimEnd()
 
     /**
-     * The app's own reply when the wine's region has no row but the country's other regions do: "I don't have reviews from
+     * The app's own reply when there is no exact match for the wine's region or country: "I don't have information for
      * <the wine's place>, but some enthusiasts from <region, country> say: ...". Null when no row is from another place.
      */
     fun otherPlaceReply(styles: List<KaggleExtractedProfile>, askedPlace: String): String? {
@@ -252,7 +250,7 @@ object WineFactsNote {
                 style.acidity?.takeIf { it.isNotBlank() }?.let { add("acidity ${it.styleWords()}") }
                 if (style.flavorNotes.isNotEmpty()) add("flavours ${style.flavorNotes.joinToString(", ")}")
             }.joinToString("; ")
-            if (i == 0) "I don't have reviews from $askedPlace, but some enthusiasts from $place say: $facts." else "Some enthusiasts from $place say: $facts."
+            if (i == 0) "I don't have information for $askedPlace, but some enthusiasts from $place say: $facts." else "Some enthusiasts from $place say: $facts."
         }.joinToString(" ")
     }
 

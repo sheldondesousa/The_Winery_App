@@ -200,7 +200,7 @@ internal fun GemmaEvalDebugScreen(onBack: () -> Unit,
                     }
                 }) { Text("Run ASK v7 prompt-review subset: 33 internal misses and control questions × 1 run") }
                 if (bottle != null) Button(onClick = {
-                    state = EvalRunState.Running(0, 50, "ASK9")
+                    state = EvalRunState.Running(0, 60, "ASK9")
                     stage1Job = scope.launch {
                         runCatching {
                             BottleAskEvalRunner.runOnce(context, bottle, "bottle_ask_place.json") { progress ->
@@ -209,7 +209,7 @@ internal fun GemmaEvalDebugScreen(onBack: () -> Unit,
                         }.onSuccess { file -> state = EvalRunState.Done(file) }
                             .onFailure { error -> state = EvalRunState.Failed(error.message ?: error.javaClass.simpleName) }
                     }
-                }) { Text("Run ASK place subset: 50 questions on the wine's country and region × 1 run") }
+                }) { Text("Run ASK place subset: 60 questions on the wine's country and region × 1 run") }
             }
 
             is EvalRunState.Running -> Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {

@@ -684,7 +684,8 @@ class WineAskExtras(
                 if (key in sentKaggleExtracted) { alreadySentHit = true; return@forEach }
                 sentKaggleExtracted += key
                 val styles = runCatching { loadKaggleExtracted(spellings, country) }.getOrNull().orEmpty()
-                val askedPlace = if (ownRegion.isNotBlank() && country.equals(ownCountry, ignoreCase = true)) WineFactsNote.placeLabel(ownCountry, ownRegion) else ""
+                // The place asked for: the wine's own region and country, or the country the user named.
+                val askedPlace = if (country.equals(ownCountry, ignoreCase = true)) WineFactsNote.placeLabel(ownCountry, ownRegion) else WineFactsNote.placeLabel(country, "")
                 if (styles.isEmpty()) {
                     blocks += WineFactsNote.noNotes("$grape in $country")
                 } else {

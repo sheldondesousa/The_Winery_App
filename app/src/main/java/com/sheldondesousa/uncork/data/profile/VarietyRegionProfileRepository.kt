@@ -32,6 +32,10 @@ class VarietyRegionProfileRepository(
     suspend fun stylesFor(country: String, varieties: List<String>, limit: Int = 12): List<VarietyRegionProfile> =
         if (varieties.isEmpty()) emptyList() else dao.findStyles(country, varieties, limit)
 
+    /** Region style rows for a grape in any country, used only when its own country has none. */
+    suspend fun stylesAnywhere(varieties: List<String>, limit: Int = 12): List<VarietyRegionProfile> =
+        if (varieties.isEmpty()) emptyList() else dao.findStylesAnywhere(varieties, limit)
+
     suspend fun getOrNull(country: String, province: String, variety: String): VarietyRegionProfile? =
         dao.find(country, province, variety)
 

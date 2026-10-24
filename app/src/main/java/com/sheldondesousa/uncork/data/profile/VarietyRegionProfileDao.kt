@@ -47,6 +47,18 @@ interface VarietyRegionProfileDao {
     )
     suspend fun findStyles(country: String, varieties: List<String>, limit: Int): List<VarietyRegionProfile>
 
+    /** The same, in any country, for when the wine's own country has none. */
+    @Query(
+        """
+        SELECT * FROM VarietyRegionProfile
+        WHERE variety COLLATE NOCASE IN (:varieties)
+          AND (body IS NOT NULL OR tannin IS NOT NULL OR acidity IS NOT NULL)
+        ORDER BY country ASC, province ASC
+        LIMIT :limit
+        """,
+    )
+    suspend fun findStylesAnywhere(varieties: List<String>, limit: Int): List<VarietyRegionProfile>
+
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun insert(profile: VarietyRegionProfile)
 
