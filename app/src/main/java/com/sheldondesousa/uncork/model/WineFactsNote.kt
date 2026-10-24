@@ -45,9 +45,7 @@ object WineFactsNote {
     /** Heading of the Kaggle section. The facts note (warm-up) and the per-turn context both get it from here. */
     const val KAGGLE_LABEL = "Grape_Profile_Kaggle_Extracted"
     const val KAGGLE_PROVENANCE =
-        "$KAGGLE_LABEL: what wine enthusiasts say, from reviews (not verified). When a fact comes from $KAGGLE_LABEL, start the reply with " +
-            "\"Some enthusiasts say...\". A row that names its place: start with \"Some enthusiasts from <region, country> say...\", " +
-            "for example \"Some enthusiasts from Vinho Verde, Portugal say...\". Never guess a place."
+        "$KAGGLE_LABEL: what wine enthusiasts say, from reviews (not verified). Open each fact with the words the row starts with, as written. Never guess a place."
 
     /** Added to a reply that used the Kaggle section but never credited enthusiasts. */
     const val ENTHUSIAST_FALLBACK = "These are enthusiast opinions, not verified facts."
@@ -197,23 +195,21 @@ object WineFactsNote {
     fun kaggleExtractedBlock(styles: List<KaggleExtractedProfile>, grape: String, askedPlace: String = ""): String = buildString {
         val rows = styles.filter { it.hasAnyValue() }
         appendLine(KAGGLE_PROVENANCE)
-        // The rows are looked up for the wine's own place. Another place is only offered when the wine's own has none, and
-        // Gemma has to say so first.
+        // The rows are looked up for the wine's own place. Another place is only offered when the wine's own has none, and the
+        // reply must start by saying so. The rules are written into the data, so Gemma copies words and does not follow a rule.
         if (askedPlace.isNotBlank() && rows.any { it.otherPlace }) {
-            appendLine("No enthusiast reviews were found for $askedPlace. The rows below are from other places: say first that you have no enthusiast reviews for $askedPlace, then use \"Some enthusiasts from <region, country> say...\".")
-        } else if (askedPlace.isNotBlank()) {
-            appendLine("These rows are for $askedPlace, the wine's own place: start with \"Some enthusiasts say...\" and name no other place.")
+            appendLine("Start your reply with exactly this sentence: \"I don't have enthusiast reviews for $askedPlace.\" Then use the rows below.")
         }
         rows.forEach { style ->
-            val label = if (askedPlace.isNotBlank() && !style.otherPlace) "" else placeLabel(style.country, style.province)
+            val place = if (askedPlace.isNotBlank() && !style.otherPlace) "" else placeLabel(style.country, style.province)
+            val opening = if (place.isBlank()) "Some enthusiasts say:" else "Some enthusiasts from $place say:"
             val parts = buildList {
                 style.body?.takeIf { it.isNotBlank() }?.let { add("body ${it.styleWords()}") }
                 style.tannin?.takeIf { it.isNotBlank() }?.let { add("tannin ${it.styleWords()}") }
                 style.acidity?.takeIf { it.isNotBlank() }?.let { add("acidity ${it.styleWords()}") }
                 if (style.flavorNotes.isNotEmpty()) add("flavours ${style.flavorNotes.joinToString(", ")}")
             }
-            // A row that names no place is written without a label, so Gemma says only "Some enthusiasts say..." and does not guess one.
-            appendLine(if (label.isBlank()) "- ${parts.joinToString("; ")}" else "- $label: ${parts.joinToString("; ")}")
+            appendLine("- $opening ${parts.joinToString("; ")}")
         }
     }.trimEnd()
 
