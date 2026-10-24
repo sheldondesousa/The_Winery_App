@@ -29,7 +29,7 @@ class WineAskContext(
         // the enthusiasts' summary; without one, Gemma is told to ask.
         val grapes = knowledge.find(wine.variety)
         val regionStyles = if (grapes.grapes.isNotEmpty() || wine.country.isUnknown()) emptyList() else {
-            kaggleExtractedFor(spellings, wine.country, preferredProvince = wine.province)
+            kaggleExtractedFor(spellings, wine.country, preferredProvince = wine.province.takeUnless { it.isUnknown() }.orEmpty())
         }
         val needsPlace = grapes.grapes.isEmpty() && !wine.variety.isUnknown() && wine.country.isUnknown()
         // The broader review sample is not part of the first message; see [extrasFor].
@@ -52,7 +52,9 @@ class WineAskContext(
             ownCountry = wine.country.takeUnless { it.isUnknown() }.orEmpty(),
             ownRegion = wine.province.takeUnless { it.isUnknown() }.orEmpty(),
             loadProduction = production?.let { provider -> { provider.get() } },
-            loadKaggleExtracted = { grapeSpellings, country -> kaggleExtractedFor(grapeSpellings, country, preferredProvince = "") },
+            loadKaggleExtracted = { grapeSpellings, country ->
+                kaggleExtractedFor(grapeSpellings, country, preferredProvince = if (country.equals(wine.country, ignoreCase = true)) wine.province.takeUnless { it.isUnknown() }.orEmpty() else "")
+            },
             loadWineries = wineries?.let { provider -> { provider.get() } },
             loadOtherCountries = { grapeSpellings, country -> otherCountriesFor(grapeSpellings, country) },
             loadGrapeWineries = { grapeSpellings, country, limit, exclude -> grapeWineries(grapeSpellings, country, limit, exclude) },
@@ -109,9 +111,8 @@ class WineAskContext(
         country: String,
         preferredProvince: String,
     ): List<KaggleExtractedProfile> = runCatching { profiles.stylesFor(country, spellings) }.getOrNull().orEmpty()
-        .sortedByDescending { it.province.equals(preferredProvince, ignoreCase = true) }
-        .take(MAX_REGION_ROWS)
         .map { KaggleExtractedProfile(it.body, it.tannin, it.acidity, it.flavorNotes, it.province, it.country) }
+        .let { WineFactsNote.rowsForAskedPlace(it, preferredProvince, MAX_REGION_ROWS) }
 
     private fun KaggleExtractedProfile.hasAnyValue() = !body.isNullOrBlank() || !tannin.isNullOrBlank() || !acidity.isNullOrBlank()
 

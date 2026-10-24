@@ -87,14 +87,55 @@ class GrapeProfileInternalTest {
 
     private val style = KaggleExtractedProfile("full*", "medium to high", null, listOf("black pepper", "olive"), "Rhône Valley", "France")
 
+    private fun row(province: String, country: String = "Italy", body: String = "full") = KaggleExtractedProfile(body, null, "medium", emptyList(), province, country)
+
+    @Test fun onlyTheWinesOwnRegionIsSentWhenItHasARow() {
+        val rows = listOf(row("Tuscany"), row("Piedmont"), row("Sicily & Sardinia"))
+        val sent = WineFactsNote.rowsForAskedPlace(rows, "Tuscany")
+        assertEquals(listOf("Tuscany"), sent.map { it.province })
+        assertTrue(sent.none { it.otherPlace })
+        val block = WineFactsNote.kaggleExtractedBlock(sent, "Grape", askedPlace = "Tuscany, Italy")
+        assertTrue(block, block.contains("These rows are for Tuscany, Italy, the wine's own place") && block.contains("\n- body full; acidity medium"))
+        assertFalse(block, block.contains("Piedmont") || block.contains("Sicily"))
+    }
+
+    @Test fun anotherPlaceIsOnlyOfferedWithADisclaimerWhenTheWinesOwnHasNoRow() {
+        val rows = listOf(row("Piedmont"), row("Sicily & Sardinia"))
+        val sent = WineFactsNote.rowsForAskedPlace(rows, "Tuscany")
+        assertTrue(sent.all { it.otherPlace })
+        val block = WineFactsNote.kaggleExtractedBlock(sent, "Grape", askedPlace = "Tuscany, Italy")
+        assertTrue(block, block.contains("No enthusiast reviews were found for Tuscany, Italy") && block.contains("- Piedmont, Italy: body full"))
+    }
+
+    @Test fun aWineWithNoKnownRegionKeepsTheCountrysRowsWithTheirPlaces() {
+        val rows = listOf(row("Piedmont"), row("Tuscany"), row("Veneto"), row("Lombardy"))
+        val sent = WineFactsNote.rowsForAskedPlace(rows, "")
+        assertEquals(3, sent.size)
+        assertTrue(sent.none { it.otherPlace })
+        val block = WineFactsNote.kaggleExtractedBlock(sent, "Grape")
+        assertTrue(block, block.contains("- Piedmont, Italy:") && !block.contains("No enthusiast reviews were found"))
+    }
+
+    @Test fun aRegionStyleRowNamesTheCountryAndTheRegion() {
+        assertEquals("Vinho Verde, Portugal", WineFactsNote.placeLabel("Portugal", "Vinho Verde"))
+        assertEquals("Sicily & Sardinia, Italy", WineFactsNote.placeLabel("Italy", "Sicily & Sardinia"))
+        assertEquals("Turkey", WineFactsNote.placeLabel("Turkey", "Turkey"))
+        assertEquals("France", WineFactsNote.placeLabel("France", "France Other"))
+        assertEquals("", WineFactsNote.placeLabel("", ""))
+        val noPlace = WineFactsNote.kaggleExtractedBlock(listOf(KaggleExtractedProfile("full", null, "medium", listOf("plum"))), "Grape")
+        assertTrue(noPlace, noPlace.contains("\n- body full; acidity medium; flavours plum") && !noPlace.contains("Overall"))
+        assertTrue(WineFactsNote.KAGGLE_PROVENANCE.contains("Some enthusiasts from Vinho Verde, Portugal say"))
+    }
+
     @Test fun regionStyleIsOnlyUsedWhenTheGrapeHasNoNotesAndIsCreditedToEnthusiasts() {
         val wine = WineSuggestion(name = "Estate", province = "Rhône Valley", country = "France", variety = "Zzyzx")
         val withNotes = WineFactsNote.build(wine.copy(variety = "Syrah"), base.find("Syrah"), listOf(style))
         assertFalse(withNotes.contains("Grape_Profile_Kaggle_Extracted"))
         val without = WineFactsNote.build(wine, base.find("Zzyzx"), listOf(style))
         assertTrue(without.contains("Grape_Profile_Kaggle_Extracted: what wine enthusiasts say, from reviews (not verified)"))
-        assertTrue(without.contains("start the reply with \"Some enthusiasts say...\""))
-        assertTrue(without.contains("- Rhône Valley: body full (limited evidence); tannin medium to high; flavours black pepper, olive"))
+        assertTrue(without.contains("start the reply with") && without.contains("Some enthusiasts say..."))
+        assertTrue(without.contains("These rows are for Rhône Valley, France, the wine's own place"))
+        assertTrue(without.contains("\n- body full (limited evidence); tannin medium to high; flavours black pepper, olive"))
         assertFalse(without.contains("*"))
         assertFalse(without.contains("acidity"))
     }

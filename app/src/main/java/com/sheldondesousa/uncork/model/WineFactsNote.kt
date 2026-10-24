@@ -24,6 +24,8 @@ data class KaggleExtractedProfile(
     val flavorNotes: List<String>,
     val province: String = "",
     val country: String = "",
+    /** The wine's own region has no row; this row is from another place and must be said so. */
+    val otherPlace: Boolean = false,
 )
 
 /**
@@ -43,7 +45,9 @@ object WineFactsNote {
     /** Heading of the Kaggle section. The facts note (warm-up) and the per-turn context both get it from here. */
     const val KAGGLE_LABEL = "Grape_Profile_Kaggle_Extracted"
     const val KAGGLE_PROVENANCE =
-        "$KAGGLE_LABEL: what wine enthusiasts say, from reviews (not verified). When a fact comes from $KAGGLE_LABEL, start the reply with \"Some enthusiasts say...\"."
+        "$KAGGLE_LABEL: what wine enthusiasts say, from reviews (not verified). When a fact comes from $KAGGLE_LABEL, start the reply with " +
+            "\"Some enthusiasts say...\". A row that names its place: start with \"Some enthusiasts from <region, country> say...\", " +
+            "for example \"Some enthusiasts from Vinho Verde, Portugal say...\". Never guess a place."
 
     /** Added to a reply that used the Kaggle section but never credited enthusiasts. */
     const val ENTHUSIAST_FALLBACK = "These are enthusiast opinions, not verified facts."
@@ -105,7 +109,7 @@ object WineFactsNote {
         // only given when there are no grape notes; if neither exists the model uses its own knowledge.
         if (grapes.grapes.isEmpty() && regionStyles.any { it.hasAnyValue() }) {
             appendLine()
-            append(kaggleExtractedBlock(regionStyles, wine.variety))
+            append(kaggleExtractedBlock(regionStyles, wine.variety, askedPlace = if (wine.province.isKnownPlace()) placeLabel(wine.country, wine.province) else ""))
             appendLine()
         }
 
@@ -162,21 +166,54 @@ object WineFactsNote {
         if (endsWith("*")) "${removeSuffix("*")} (limited evidence)" else this
 
     /**
+     * The rows to send for a wine's own place: only those for its region when it has any; otherwise rows from the country's
+     * other regions, each marked as another place. With no known region, up to [max] rows of the country, as before.
+     */
+    internal fun rowsForAskedPlace(rows: List<KaggleExtractedProfile>, askedProvince: String, max: Int = 3): List<KaggleExtractedProfile> {
+        if (askedProvince.isBlank()) return rows.take(max)
+        val own = rows.filter { it.province.equals(askedProvince, ignoreCase = true) }
+        return if (own.isNotEmpty()) own.take(max) else rows.take(max).map { it.copy(otherPlace = true) }
+    }
+
+    /** The region and country a row is about, written together ("Vinho Verde, Portugal"), so an answer can open "Some enthusiasts from Vinho Verde, Portugal say...". */
+    private fun String.isKnownPlace() = isNotBlank() && !equals("Unknown", ignoreCase = true)
+
+    internal fun placeLabel(country: String, province: String): String {
+        val c = country.trim()
+        val p = province.trim()
+        return when {
+            c.isBlank() && p.isBlank() -> ""
+            c.isBlank() -> p
+            p.isBlank() || p.equals(c, ignoreCase = true) -> c
+            p.equals("$c Other", ignoreCase = true) -> c
+            else -> "$p, $c"
+        }
+    }
+
+    /**
      * Region style for a grape: what wine enthusiasts say about body, tannin and acidity in a country, one line per
      * province. The heading tells the model to credit enthusiasts and not state it as fact.
      */
-    fun kaggleExtractedBlock(styles: List<KaggleExtractedProfile>, grape: String): String = buildString {
+    fun kaggleExtractedBlock(styles: List<KaggleExtractedProfile>, grape: String, askedPlace: String = ""): String = buildString {
         val rows = styles.filter { it.hasAnyValue() }
         appendLine(KAGGLE_PROVENANCE)
+        // The rows are looked up for the wine's own place. Another place is only offered when the wine's own has none, and
+        // Gemma has to say so first.
+        if (askedPlace.isNotBlank() && rows.any { it.otherPlace }) {
+            appendLine("No enthusiast reviews were found for $askedPlace. The rows below are from other places: say first that you have no enthusiast reviews for $askedPlace, then use \"Some enthusiasts from <region, country> say...\".")
+        } else if (askedPlace.isNotBlank()) {
+            appendLine("These rows are for $askedPlace, the wine's own place: start with \"Some enthusiasts say...\" and name no other place.")
+        }
         rows.forEach { style ->
-            val label = style.province.takeIf { it.isNotBlank() } ?: "Overall"
+            val label = if (askedPlace.isNotBlank() && !style.otherPlace) "" else placeLabel(style.country, style.province)
             val parts = buildList {
                 style.body?.takeIf { it.isNotBlank() }?.let { add("body ${it.styleWords()}") }
                 style.tannin?.takeIf { it.isNotBlank() }?.let { add("tannin ${it.styleWords()}") }
                 style.acidity?.takeIf { it.isNotBlank() }?.let { add("acidity ${it.styleWords()}") }
                 if (style.flavorNotes.isNotEmpty()) add("flavours ${style.flavorNotes.joinToString(", ")}")
             }
-            appendLine("- $label: ${parts.joinToString("; ")}")
+            // A row that names no place is written without a label, so Gemma says only "Some enthusiasts say..." and does not guess one.
+            appendLine(if (label.isBlank()) "- ${parts.joinToString("; ")}" else "- $label: ${parts.joinToString("; ")}")
         }
     }.trimEnd()
 

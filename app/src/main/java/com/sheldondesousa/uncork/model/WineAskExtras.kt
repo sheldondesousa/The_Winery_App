@@ -684,7 +684,8 @@ class WineAskExtras(
                 if (key in sentKaggleExtracted) { alreadySentHit = true; return@forEach }
                 sentKaggleExtracted += key
                 val styles = runCatching { loadKaggleExtracted(spellings, country) }.getOrNull().orEmpty()
-                blocks += if (styles.isNotEmpty()) WineFactsNote.kaggleExtractedBlock(styles, grape)
+                val askedPlace = if (ownRegion.isNotBlank() && country.equals(ownCountry, ignoreCase = true)) WineFactsNote.placeLabel(ownCountry, ownRegion) else ""
+                blocks += if (styles.isNotEmpty()) WineFactsNote.kaggleExtractedBlock(styles, grape, askedPlace)
                 else WineFactsNote.noNotes("$grape in $country")
             }
         }
