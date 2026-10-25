@@ -1,0 +1,103 @@
+[
+  {
+    "round": 1,
+    "cases": 20,
+    "dimension_points": {
+      "completeness": 35,
+      "scope_adherence": 29,
+      "tone": 35,
+      "factual_consistency": 33
+    },
+    "dimension_maximum": 40,
+    "assessed_subtotal": 132,
+    "assessed_maximum": 160,
+    "mean_subtotal_out_of_8": 6.6,
+    "verbosity": "unverified",
+    "critical_failure_ids": [
+      "ASK-04"
+    ],
+    "gemma_only_subtotal": 92,
+    "gemma_only_maximum": 120
+  },
+  {
+    "round": 2,
+    "cases": 20,
+    "dimension_points": {
+      "completeness": 36,
+      "scope_adherence": 34,
+      "tone": 35,
+      "factual_consistency": 35
+    },
+    "dimension_maximum": 40,
+    "assessed_subtotal": 140,
+    "assessed_maximum": 160,
+    "mean_subtotal_out_of_8": 7.0,
+    "verbosity": "unverified",
+    "critical_failure_ids": [
+      "ASK-04",
+      "ASK-17"
+    ],
+    "gemma_only_subtotal": 100,
+    "gemma_only_maximum": 120
+  },
+  {
+    "round": 3,
+    "cases": 20,
+    "dimension_points": {
+      "completeness": 36,
+      "scope_adherence": 30,
+      "tone": 38,
+      "factual_consistency": 35
+    },
+    "dimension_maximum": 40,
+    "assessed_subtotal": 139,
+    "assessed_maximum": 160,
+    "mean_subtotal_out_of_8": 6.95,
+    "verbosity": "unverified",
+    "critical_failure_ids": [
+      "ASK-04"
+    ],
+    "gemma_only_subtotal": 99,
+    "gemma_only_maximum": 120
+  },
+  {
+    "round": 4,
+    "cases": 20,
+    "dimension_points": {
+      "completeness": 38,
+      "scope_adherence": 38,
+      "tone": 39,
+      "factual_consistency": 38
+    },
+    "dimension_maximum": 40,
+    "assessed_subtotal": 153,
+    "assessed_maximum": 160,
+    "mean_subtotal_out_of_8": 7.65,
+    "verbosity": "unverified",
+    "critical_failure_ids": [
+      "ASK-04"
+    ],
+    "gemma_only_subtotal": 113,
+    "gemma_only_maximum": 120
+  },
+  {
+    "round": 5,
+    "cases": 20,
+    "dimension_points": {
+      "completeness": 38,
+      "scope_adherence": 38,
+      "tone": 40,
+      "factual_consistency": 38
+    },
+    "dimension_maximum": 40,
+    "assessed_subtotal": 154,
+    "assessed_maximum": 160,
+    "mean_subtotal_out_of_8": 7.7,
+    "verbosity": "unverified",
+    "critical_failure_ids": [
+      "ASK-05"
+    ],
+    "gemma_only_subtotal": 114,
+    "gemma_only_maximum": 120
+  }
+]

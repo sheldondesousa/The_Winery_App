@@ -1,0 +1,20 @@
+{
+  "cases": 20,
+  "core_correct": 17,
+  "answer_key_complete": 15,
+  "strictly_grounded_complete": 11,
+  "quality_points": 51,
+  "quality_maximum": 80,
+  "answer_decision": {
+    "positive": "Provide substantive answer; includes correcting false claims",
+    "tp": 15,
+    "fp": 0,
+    "fn": 0,
+    "tn": 5,
+    "accuracy": 1.0,
+    "precision": 1.0,
+    "recall": 1.0
+  },
+  "exact_false_claim_opening": 0,
+  "observed_answers_sha256": "2bf47c45178706278b30244776b052745c4b5ed7fa4243d1d32645d3aa10243b"
+}

@@ -1,0 +1,73 @@
+{
+  "run_id": "stage1-evalB-1790873452709",
+  "stage": 1,
+  "passes_per_case": 1,
+  "shuffle_seed": 1790873452709,
+  "started_at_ms": 1790873452716,
+  "app_commit": "d6cb824-dirty",
+  "device": "Google Pixel 10 Pro Fold",
+  "android_version": "17 (API 37)",
+  "gemma_model": {
+    "file": "gemma-4-E2B-it.litertlm",
+    "size_bytes": 2583085056,
+    "sha256": "ab7838cdfc8f77e54d8ca45eadceb20452d9f01e4bfade03e5dce27911b27e42"
+  },
+  "sampling": {
+    "call1_card_list": {
+      "top_k": 30,
+      "top_p": 0.85,
+      "temperature": 0.4
+    },
+    "call2_detail": {
+      "top_k": 30,
+      "top_p": 0.85,
+      "temperature": 0.35
+    }
+  },
+  "prompt_sha256": {
+    "chat_search_instruction.txt": "9867553e299c0f44d53a0d7eb7d940d2c30436e3f3177737f8fa3039eb2e0b26",
+    "wine_detail_instruction.txt": "8332134e67fc24d82b5f26b1b5e04fb7c12b44cf51611da95a1172e182998220"
+  },
+  "cases": {
+    "A": 0,
+    "B": 100
+  },
+  "evalB_sha256": "44f7d3604417a8ca8d55ff08d29fdc96f9006a0d23e2b7f76c28f67818bbe897",
+  "evalA_sha256": null,
+  "logprobs": "not_available_in_stage_1",
+  "batches": [
+    {
+      "batch": 1,
+      "cases_done": 25,
+      "batch_ms": 234254,
+      "thermal_status": "none",
+      "battery_temp_c": 31.1
+    },
+    {
+      "batch": 2,
+      "cases_done": 50,
+      "batch_ms": 233334,
+      "thermal_status": "none",
+      "battery_temp_c": 33.4
+    },
+    {
+      "batch": 3,
+      "cases_done": 75,
+      "batch_ms": 232193,
+      "thermal_status": "none",
+      "battery_temp_c": 35.1
+    },
+    {
+      "batch": 4,
+      "cases_done": 100,
+      "batch_ms": 234898,
+      "thermal_status": "none",
+      "battery_temp_c": 36.6
+    }
+  ],
+  "status": "finished",
+  "completed_cases": 100,
+  "elapsed_ms": 935223,
+  "eval_a_payload_text_mismatches": 0,
+  "eval_b_known_facts_mismatches": 0
+}

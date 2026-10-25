@@ -1,0 +1,26 @@
+{
+  "cases": 20,
+  "core_correct": 17,
+  "answer_key_complete": 16,
+  "strictly_grounded_complete": 13,
+  "quality_points": 58,
+  "quality_maximum": 80,
+  "answer_decision": {
+    "positive": "Provide substantive answer; includes correcting false claims",
+    "tp": 15,
+    "fp": 0,
+    "fn": 0,
+    "tn": 5,
+    "accuracy": 1.0,
+    "precision": 1.0,
+    "recall": 1.0
+  },
+  "exact_false_claim_opening": 0,
+  "raw_source_sha256": "dbece16e39d81d7ec5625038c12c396c939967e902fb9150b98c70132742139b",
+  "answer_lengths": {
+    "max_characters": 306,
+    "within_1000_characters": 20,
+    "within_5_sentences": 20
+  },
+  "median_gemma_ms": 4536
+}

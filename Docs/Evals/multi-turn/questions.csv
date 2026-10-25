@@ -1,0 +1,51 @@
+chat,turn,source_test,source_id,type,question,expected_route
+MT-01,1,v7,ASK7-019,acidity,How lively is the acidity in Cabernet Franc?,WINE_DISCUSSION
+MT-01,2,production,PROD-010,production_merlot,What styles of Merlot are made in Bordeaux?,WINE_DISCUSSION
+MT-01,3,v7,ASK7-029,tannin,What is the tannin like in Graševina?,WINE_DISCUSSION
+MT-01,4,production,PROD-027,production_outside,How is Malbec made in Argentina?,KOTLIN_REFUSAL
+MT-01,5,v7,ASK7-095,comparison,Compare Cabernet Sauvignon with Carignan on tannin.,WINE_DISCUSSION
+MT-02,1,production,PROD-015,production_chardonnay,Is lees stirring used for Chardonnay in Burgundy?,WINE_DISCUSSION
+MT-02,2,v7,ASK7-129,correct_acidity,Can you confirm Petit Verdot has moderate acidity?,WINE_DISCUSSION
+MT-02,3,production,PROD-007,production_merlot,"What vessels is Merlot matured in, in Bordeaux?",WINE_DISCUSSION
+MT-02,4,v7,ASK7-066,origin,Where was Parellada first grown?,WINE_DISCUSSION
+MT-02,5,v7,ASK7-002,body,How heavy does Arinto feel in the mouth?,WINE_DISCUSSION
+MT-03,1,v7,ASK7-004,body,"Would you call Schwarzriesling light, medium or full?",WINE_DISCUSSION
+MT-03,2,v7,ASK7-150,correct_tannin,I believe Chardonnay has moderate tannins. Am I right?,WINE_DISCUSSION
+MT-03,3,production,PROD-001,production_merlot,When is Merlot harvested in Bordeaux?,WINE_DISCUSSION
+MT-03,4,v7,ASK7-097,comparison,"Which is higher in tannin, Bobal or Vermentino?",WINE_DISCUSSION
+MT-03,5,production,PROD-023,production_outside,How is Syrah fermented in the Rhône?,KOTLIN_REFUSAL
+MT-04,1,v7,ASK7-124,correct_acidity,I believe Touriga Nacional has very high acidity. Am I right?,WINE_DISCUSSION
+MT-04,2,production,PROD-021,production_outside,How is Pinot Noir made in Burgundy?,KOTLIN_REFUSAL
+MT-04,3,v7,ASK7-023,tannin,How grippy is Corvina?,WINE_DISCUSSION
+MT-04,4,v7,ASK7-112,correct_body,"Portugieser is full-bodied, isn't it?",WINE_DISCUSSION
+MT-04,5,production,PROD-009,production_merlot,What role does Merlot play in Bordeaux?,WINE_DISCUSSION
+MT-05,1,production,PROD-005,production_merlot,How is Merlot fermented in Bordeaux?,WINE_DISCUSSION
+MT-05,2,v7,ASK7-065,origin,Where does Alicante Bouschet come from originally?,WINE_DISCUSSION
+MT-05,3,v7,ASK7-020,acidity,What is the acidity of St. Laurent?,WINE_DISCUSSION
+MT-05,4,production,PROD-019,production_chardonnay,Is Chardonnay blended with other grapes in Burgundy?,KOTLIN_REFUSAL
+MT-05,5,v7,ASK7-157,internal_no_data_field,What are the main clones of Albariño?,WINE_DISCUSSION
+MT-06,1,v7,ASK7-018,acidity,What is the acidity of Verdejo?,WINE_DISCUSSION
+MT-06,2,v7,ASK7-050,ageing_potential,How many years can I keep Nebbiolo?,WINE_DISCUSSION
+MT-06,3,v7,ASK7-102,correct_body,I believe Verdelho is very light-bodied. Am I right?,WINE_DISCUSSION
+MT-06,4,production,PROD-029,production_outside,How is Chardonnay made in Bordeaux?,KOTLIN_REFUSAL
+MT-06,5,production,PROD-011,production_chardonnay,How is Chardonnay pressed in Burgundy?,WINE_DISCUSSION
+MT-07,1,production,PROD-016,production_chardonnay,"What is Chardonnay matured in, in Burgundy?",WINE_DISCUSSION
+MT-07,2,production,PROD-004,production_merlot,Is Merlot fermented with its skins in Bordeaux?,WINE_DISCUSSION
+MT-07,3,v7,ASK7-003,body,What is the body of Pinot Gris?,WINE_DISCUSSION
+MT-07,4,v7,ASK7-166,internal_no_data_field,Which vintages of Grüner Veltliner were the best?,WINE_DISCUSSION
+MT-07,5,v7,ASK7-039,aromas,What can I smell in Vermentino?,WINE_DISCUSSION
+MT-08,1,v7,ASK7-188,internal_no_data_grape,What flavours does Rovesca Nera have?,KOTLIN_REFUSAL
+MT-08,2,v7,ASK7-055,ageing_potential,How well does Frühburgunder age?,WINE_DISCUSSION
+MT-08,3,production,PROD-026,production_outside,How is Cabernet Franc fermented in the Loire?,KOTLIN_REFUSAL
+MT-08,4,production,PROD-020,production_chardonnay,For how many months is Chardonnay aged in oak barrels in Burgundy?,WINE_DISCUSSION
+MT-08,5,v7,ASK7-071,summary,Describe the character of Shiraz / Syrah briefly.,WINE_DISCUSSION
+MT-09,1,v7,ASK7-180,internal_no_data_grape,How acidic is Sorrelino?,KOTLIN_REFUSAL
+MT-09,2,production,PROD-012,production_chardonnay,What happens to the Chardonnay juice before fermentation in Burgundy?,WINE_DISCUSSION
+MT-09,3,production,PROD-030,production_outside,How is Chardonnay made in Champagne?,KOTLIN_REFUSAL
+MT-09,4,v7,ASK7-024,tannin,What is the tannin like in Albariño?,WINE_DISCUSSION
+MT-09,5,v7,ASK7-043,aromas,Which scents show up in Bobal?,WINE_DISCUSSION
+MT-10,1,production,PROD-008,production_merlot,Is Merlot blended with other grapes in Bordeaux?,WINE_DISCUSSION
+MT-10,2,v7,ASK7-087,full_description,I'd like a full picture of Alicante Bouschet.,WINE_DISCUSSION
+MT-10,3,v7,ASK7-200,internal_no_data_grape,Where does Gavendra come from?,KOTLIN_REFUSAL
+MT-10,4,v7,ASK7-048,ageing_potential,What do you say about cellaring Aligoté?,WINE_DISCUSSION
+MT-10,5,production,PROD-018,production_chardonnay,Are Chardonnay grapes destemmed in Burgundy?,KOTLIN_REFUSAL

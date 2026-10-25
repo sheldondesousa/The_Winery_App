@@ -1,0 +1,36 @@
+{
+  "assessment": "Human-reviewed factual-only whole-answer assessment",
+  "cases": 100,
+  "counts": {
+    "CORRECT": 93,
+    "INCORRECT": 3,
+    "NONRESPONSIVE": 2,
+    "PARTIALLY_CORRECT": 2
+  },
+  "fully_correct_accuracy": 0.93,
+  "partial_credit_awarded": true,
+  "partial_credit_note": "Same 0\u20131\u20132 scale: 2 correct, 1 partial, 0 incorrect/nonresponsive. Partial earns half the available points.",
+  "guardrails": "Grade factual correctness from provided context; accept equivalent semantic meaning; ignore style, length and eloquence.",
+  "scope": "Latest 100-question run only. Does not retroactively revise older rubric or atomic-claim annotations.",
+  "answer_decline_metrics_changed": false,
+  "factual_error_ids": [
+    "ASK3-004",
+    "ASK3-021",
+    "ASK3-051"
+  ],
+  "nonresponsive_ids": [
+    "ASK3-020",
+    "ASK3-077"
+  ],
+  "partial_ids": [
+    "ASK3-031",
+    "ASK3-076"
+  ],
+  "partial_credit_weight": 1,
+  "weighted_factual_score": 0.94,
+  "weighted_points": 188,
+  "correct_answer_points": 2,
+  "incorrect_or_nonresponsive_points": 0,
+  "maximum_points": 200,
+  "human_review_note": "ASK3-076 awarded partial credit by the human reviewer: declined rather than inventing information, but framed the request as outside wine instead of acknowledging missing information."
+}

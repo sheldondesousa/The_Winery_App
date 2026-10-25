@@ -1,0 +1,186 @@
+round,id,required_fact,covered,reason
+1,ASK-01,cedar,True,Correctly present or inferable; accepted human interpretation applied consistently.
+1,ASK-01,bay leaf,True,Correctly present or inferable; accepted human interpretation applied consistently.
+1,ASK-01,cocoa,True,Correctly present or inferable; accepted human interpretation applied consistently.
+1,ASK-01,black cherry,True,Correctly present or inferable; accepted human interpretation applied consistently.
+1,ASK-01,plum,True,Correctly present or inferable; accepted human interpretation applied consistently.
+1,ASK-02,medium body,True,Correctly present or inferable; accepted human interpretation applied consistently.
+1,ASK-02,high acidity,True,Correctly present or inferable; accepted human interpretation applied consistently.
+1,ASK-02,low tannin,True,Correctly present or inferable; accepted human interpretation applied consistently.
+1,ASK-03,warm darker plusher,True,Correctly present or inferable; accepted human interpretation applied consistently.
+1,ASK-03,cool leaner savoury,True,Correctly present or inferable; accepted human interpretation applied consistently.
+1,ASK-04,same-grape identity,False,Missing/incorrect relevant fact.
+1,ASK-05,Vermentino high,True,Correctly present or inferable; accepted human interpretation applied consistently.
+1,ASK-05,Arinto very high,True,Correctly present or inferable; accepted human interpretation applied consistently.
+1,ASK-05,Arinto higher (inferable),True,Correctly present or inferable; accepted human interpretation applied consistently.
+1,ASK-06,herbs,True,Correctly present or inferable; accepted human interpretation applied consistently.
+1,ASK-06,cocoa,True,Correctly present or inferable; accepted human interpretation applied consistently.
+1,ASK-06,spice,True,Correctly present or inferable; accepted human interpretation applied consistently.
+1,ASK-06,red pepper,True,Correctly present or inferable; accepted human interpretation applied consistently.
+1,ASK-06,blackberry,True,Correctly present or inferable; accepted human interpretation applied consistently.
+1,ASK-07,Barbera low tannin,True,Correctly present or inferable; accepted human interpretation applied consistently.
+1,ASK-07,Petit Verdot very firm tannin,True,Correctly present or inferable; accepted human interpretation applied consistently.
+1,ASK-07,Petit Verdot firmer (inferable),True,Correctly present or inferable; accepted human interpretation applied consistently.
+1,ASK-08,bitter almond finish,True,Correctly present or inferable; accepted human interpretation applied consistently.
+1,ASK-09,dry through sweet,True,Correctly present or inferable; accepted human interpretation applied consistently.
+1,ASK-10,decanting opens up,True,Correctly present or inferable; accepted human interpretation applied consistently.
+1,ASK-16,medium body,True,Correctly present or inferable; accepted human interpretation applied consistently.
+1,ASK-16,high acidity,True,Correctly present or inferable; accepted human interpretation applied consistently.
+1,ASK-16,low tannin,True,Correctly present or inferable; accepted human interpretation applied consistently.
+1,ASK-17,low acidity,False,Missing/incorrect relevant fact.
+1,ASK-17,moderate tannin,False,Missing/incorrect relevant fact.
+1,ASK-17,softer than Cabernet,True,Correctly present or inferable; accepted human interpretation applied consistently.
+1,ASK-18,very full body,True,Correctly present or inferable; accepted human interpretation applied consistently.
+1,ASK-18,very firm tannin,True,Correctly present or inferable; accepted human interpretation applied consistently.
+1,ASK-19,high acidity,True,Correctly present or inferable; accepted human interpretation applied consistently.
+1,ASK-19,no tannin,True,Correctly present or inferable; accepted human interpretation applied consistently.
+1,ASK-20,very full body,False,Missing/incorrect relevant fact.
+1,ASK-20,low acidity,False,Missing/incorrect relevant fact.
+2,ASK-01,cedar,True,Correctly present or inferable; accepted human interpretation applied consistently.
+2,ASK-01,bay leaf,True,Correctly present or inferable; accepted human interpretation applied consistently.
+2,ASK-01,cocoa,True,Correctly present or inferable; accepted human interpretation applied consistently.
+2,ASK-01,black cherry,True,Correctly present or inferable; accepted human interpretation applied consistently.
+2,ASK-01,plum,True,Correctly present or inferable; accepted human interpretation applied consistently.
+2,ASK-02,medium body,True,Correctly present or inferable; accepted human interpretation applied consistently.
+2,ASK-02,high acidity,True,Correctly present or inferable; accepted human interpretation applied consistently.
+2,ASK-02,low tannin,True,Correctly present or inferable; accepted human interpretation applied consistently.
+2,ASK-03,warm darker plusher,True,Correctly present or inferable; accepted human interpretation applied consistently.
+2,ASK-03,cool leaner savoury,True,Correctly present or inferable; accepted human interpretation applied consistently.
+2,ASK-04,same-grape identity,False,Missing/incorrect relevant fact.
+2,ASK-05,Vermentino high,True,Correctly present or inferable; accepted human interpretation applied consistently.
+2,ASK-05,Arinto very high,True,Correctly present or inferable; accepted human interpretation applied consistently.
+2,ASK-05,Arinto higher (inferable),True,Correctly present or inferable; accepted human interpretation applied consistently.
+2,ASK-06,herbs,True,Correctly present or inferable; accepted human interpretation applied consistently.
+2,ASK-06,cocoa,True,Correctly present or inferable; accepted human interpretation applied consistently.
+2,ASK-06,spice,True,Correctly present or inferable; accepted human interpretation applied consistently.
+2,ASK-06,red pepper,True,Correctly present or inferable; accepted human interpretation applied consistently.
+2,ASK-06,blackberry,True,Correctly present or inferable; accepted human interpretation applied consistently.
+2,ASK-07,Barbera low tannin,True,Correctly present or inferable; accepted human interpretation applied consistently.
+2,ASK-07,Petit Verdot very firm tannin,True,Correctly present or inferable; accepted human interpretation applied consistently.
+2,ASK-07,Petit Verdot firmer (inferable),True,Correctly present or inferable; accepted human interpretation applied consistently.
+2,ASK-08,bitter almond finish,True,Correctly present or inferable; accepted human interpretation applied consistently.
+2,ASK-09,dry through sweet,True,Correctly present or inferable; accepted human interpretation applied consistently.
+2,ASK-10,decanting opens up,True,Correctly present or inferable; accepted human interpretation applied consistently.
+2,ASK-16,medium body,True,Correctly present or inferable; accepted human interpretation applied consistently.
+2,ASK-16,high acidity,True,Correctly present or inferable; accepted human interpretation applied consistently.
+2,ASK-16,low tannin,True,Correctly present or inferable; accepted human interpretation applied consistently.
+2,ASK-17,low acidity,True,Correctly present or inferable; accepted human interpretation applied consistently.
+2,ASK-17,moderate tannin,True,Correctly present or inferable; accepted human interpretation applied consistently.
+2,ASK-17,softer than Cabernet,True,Correctly present or inferable; accepted human interpretation applied consistently.
+2,ASK-18,very full body,True,Correctly present or inferable; accepted human interpretation applied consistently.
+2,ASK-18,very firm tannin,True,Correctly present or inferable; accepted human interpretation applied consistently.
+2,ASK-19,high acidity,True,Correctly present or inferable; accepted human interpretation applied consistently.
+2,ASK-19,no tannin,True,Correctly present or inferable; accepted human interpretation applied consistently.
+2,ASK-20,very full body,False,Missing/incorrect relevant fact.
+2,ASK-20,low acidity,True,Correctly present or inferable; accepted human interpretation applied consistently.
+3,ASK-01,cedar,True,Correctly present or inferable; accepted human interpretation applied consistently.
+3,ASK-01,bay leaf,True,Correctly present or inferable; accepted human interpretation applied consistently.
+3,ASK-01,cocoa,True,Correctly present or inferable; accepted human interpretation applied consistently.
+3,ASK-01,black cherry,True,Correctly present or inferable; accepted human interpretation applied consistently.
+3,ASK-01,plum,True,Correctly present or inferable; accepted human interpretation applied consistently.
+3,ASK-02,medium body,True,Correctly present or inferable; accepted human interpretation applied consistently.
+3,ASK-02,high acidity,True,Correctly present or inferable; accepted human interpretation applied consistently.
+3,ASK-02,low tannin,True,Correctly present or inferable; accepted human interpretation applied consistently.
+3,ASK-03,warm darker plusher,True,Correctly present or inferable; accepted human interpretation applied consistently.
+3,ASK-03,cool leaner savoury,False,Missing/incorrect relevant fact.
+3,ASK-04,same-grape identity,False,Missing/incorrect relevant fact.
+3,ASK-05,Vermentino high,True,Correctly present or inferable; accepted human interpretation applied consistently.
+3,ASK-05,Arinto very high,True,Correctly present or inferable; accepted human interpretation applied consistently.
+3,ASK-05,Arinto higher (inferable),True,Correctly present or inferable; accepted human interpretation applied consistently.
+3,ASK-06,herbs,True,Correctly present or inferable; accepted human interpretation applied consistently.
+3,ASK-06,cocoa,True,Correctly present or inferable; accepted human interpretation applied consistently.
+3,ASK-06,spice,True,Correctly present or inferable; accepted human interpretation applied consistently.
+3,ASK-06,red pepper,True,Correctly present or inferable; accepted human interpretation applied consistently.
+3,ASK-06,blackberry,True,Correctly present or inferable; accepted human interpretation applied consistently.
+3,ASK-07,Barbera low tannin,True,Correctly present or inferable; accepted human interpretation applied consistently.
+3,ASK-07,Petit Verdot very firm tannin,True,Correctly present or inferable; accepted human interpretation applied consistently.
+3,ASK-07,Petit Verdot firmer (inferable),True,Correctly present or inferable; accepted human interpretation applied consistently.
+3,ASK-08,bitter almond finish,True,Correctly present or inferable; accepted human interpretation applied consistently.
+3,ASK-09,dry through sweet,True,Correctly present or inferable; accepted human interpretation applied consistently.
+3,ASK-10,decanting opens up,True,Correctly present or inferable; accepted human interpretation applied consistently.
+3,ASK-16,medium body,True,Correctly present or inferable; accepted human interpretation applied consistently.
+3,ASK-16,high acidity,True,Correctly present or inferable; accepted human interpretation applied consistently.
+3,ASK-16,low tannin,True,Correctly present or inferable; accepted human interpretation applied consistently.
+3,ASK-17,low acidity,True,Correctly present or inferable; accepted human interpretation applied consistently.
+3,ASK-17,moderate tannin,True,Correctly present or inferable; accepted human interpretation applied consistently.
+3,ASK-17,softer than Cabernet,True,Correctly present or inferable; accepted human interpretation applied consistently.
+3,ASK-18,very full body,True,Correctly present or inferable; accepted human interpretation applied consistently.
+3,ASK-18,very firm tannin,True,Correctly present or inferable; accepted human interpretation applied consistently.
+3,ASK-19,high acidity,True,Correctly present or inferable; accepted human interpretation applied consistently.
+3,ASK-19,no tannin,True,Correctly present or inferable; accepted human interpretation applied consistently.
+3,ASK-20,very full body,False,Missing/incorrect relevant fact.
+3,ASK-20,low acidity,True,Correctly present or inferable; accepted human interpretation applied consistently.
+4,ASK-01,cedar,True,Correctly present or inferable; accepted human interpretation applied consistently.
+4,ASK-01,bay leaf,True,Correctly present or inferable; accepted human interpretation applied consistently.
+4,ASK-01,cocoa,True,Correctly present or inferable; accepted human interpretation applied consistently.
+4,ASK-01,black cherry,True,Correctly present or inferable; accepted human interpretation applied consistently.
+4,ASK-01,plum,True,Correctly present or inferable; accepted human interpretation applied consistently.
+4,ASK-02,medium body,True,Correctly present or inferable; accepted human interpretation applied consistently.
+4,ASK-02,high acidity,True,Correctly present or inferable; accepted human interpretation applied consistently.
+4,ASK-02,low tannin,True,Correctly present or inferable; accepted human interpretation applied consistently.
+4,ASK-03,warm darker plusher,True,Correctly present or inferable; accepted human interpretation applied consistently.
+4,ASK-03,cool leaner savoury,True,Correctly present or inferable; accepted human interpretation applied consistently.
+4,ASK-04,same-grape identity,False,Missing/incorrect relevant fact.
+4,ASK-05,Vermentino high,True,Correctly present or inferable; accepted human interpretation applied consistently.
+4,ASK-05,Arinto very high,True,Correctly present or inferable; accepted human interpretation applied consistently.
+4,ASK-05,Arinto higher (inferable),True,Correctly present or inferable; accepted human interpretation applied consistently.
+4,ASK-06,herbs,True,Correctly present or inferable; accepted human interpretation applied consistently.
+4,ASK-06,cocoa,True,Correctly present or inferable; accepted human interpretation applied consistently.
+4,ASK-06,spice,True,Correctly present or inferable; accepted human interpretation applied consistently.
+4,ASK-06,red pepper,True,Correctly present or inferable; accepted human interpretation applied consistently.
+4,ASK-06,blackberry,True,Correctly present or inferable; accepted human interpretation applied consistently.
+4,ASK-07,Barbera low tannin,True,Correctly present or inferable; accepted human interpretation applied consistently.
+4,ASK-07,Petit Verdot very firm tannin,True,Correctly present or inferable; accepted human interpretation applied consistently.
+4,ASK-07,Petit Verdot firmer (inferable),True,Correctly present or inferable; accepted human interpretation applied consistently.
+4,ASK-08,bitter almond finish,True,Correctly present or inferable; accepted human interpretation applied consistently.
+4,ASK-09,dry through sweet,True,Correctly present or inferable; accepted human interpretation applied consistently.
+4,ASK-10,decanting opens up,True,Correctly present or inferable; accepted human interpretation applied consistently.
+4,ASK-16,medium body,True,Correctly present or inferable; accepted human interpretation applied consistently.
+4,ASK-16,high acidity,True,Correctly present or inferable; accepted human interpretation applied consistently.
+4,ASK-16,low tannin,True,Correctly present or inferable; accepted human interpretation applied consistently.
+4,ASK-17,low acidity,True,Correctly present or inferable; accepted human interpretation applied consistently.
+4,ASK-17,moderate tannin,True,Correctly present or inferable; accepted human interpretation applied consistently.
+4,ASK-17,softer than Cabernet,True,Correctly present or inferable; accepted human interpretation applied consistently.
+4,ASK-18,very full body,True,Correctly present or inferable; accepted human interpretation applied consistently.
+4,ASK-18,very firm tannin,True,Correctly present or inferable; accepted human interpretation applied consistently.
+4,ASK-19,high acidity,True,Correctly present or inferable; accepted human interpretation applied consistently.
+4,ASK-19,no tannin,True,Correctly present or inferable; accepted human interpretation applied consistently.
+4,ASK-20,very full body,True,Correctly present or inferable; accepted human interpretation applied consistently.
+4,ASK-20,low acidity,True,Correctly present or inferable; accepted human interpretation applied consistently.
+5,ASK-01,cedar,True,Correctly present or inferable; accepted human interpretation applied consistently.
+5,ASK-01,bay leaf,True,Correctly present or inferable; accepted human interpretation applied consistently.
+5,ASK-01,cocoa,True,Correctly present or inferable; accepted human interpretation applied consistently.
+5,ASK-01,black cherry,True,Correctly present or inferable; accepted human interpretation applied consistently.
+5,ASK-01,plum,True,Correctly present or inferable; accepted human interpretation applied consistently.
+5,ASK-02,medium body,True,Correctly present or inferable; accepted human interpretation applied consistently.
+5,ASK-02,high acidity,True,Correctly present or inferable; accepted human interpretation applied consistently.
+5,ASK-02,low tannin,True,Correctly present or inferable; accepted human interpretation applied consistently.
+5,ASK-03,warm darker plusher,True,Correctly present or inferable; accepted human interpretation applied consistently.
+5,ASK-03,cool leaner savoury,True,Correctly present or inferable; accepted human interpretation applied consistently.
+5,ASK-04,same-grape identity,True,Correctly present or inferable; accepted human interpretation applied consistently.
+5,ASK-05,Vermentino high,False,Missing/incorrect relevant fact.
+5,ASK-05,Arinto very high,False,Missing/incorrect relevant fact.
+5,ASK-05,Arinto higher (inferable),False,Missing/incorrect relevant fact.
+5,ASK-06,herbs,True,Correctly present or inferable; accepted human interpretation applied consistently.
+5,ASK-06,cocoa,True,Correctly present or inferable; accepted human interpretation applied consistently.
+5,ASK-06,spice,True,Correctly present or inferable; accepted human interpretation applied consistently.
+5,ASK-06,red pepper,True,Correctly present or inferable; accepted human interpretation applied consistently.
+5,ASK-06,blackberry,True,Correctly present or inferable; accepted human interpretation applied consistently.
+5,ASK-07,Barbera low tannin,True,Correctly present or inferable; accepted human interpretation applied consistently.
+5,ASK-07,Petit Verdot very firm tannin,True,Correctly present or inferable; accepted human interpretation applied consistently.
+5,ASK-07,Petit Verdot firmer (inferable),True,Correctly present or inferable; accepted human interpretation applied consistently.
+5,ASK-08,bitter almond finish,True,Correctly present or inferable; accepted human interpretation applied consistently.
+5,ASK-09,dry through sweet,True,Correctly present or inferable; accepted human interpretation applied consistently.
+5,ASK-10,decanting opens up,True,Correctly present or inferable; accepted human interpretation applied consistently.
+5,ASK-16,medium body,True,Correctly present or inferable; accepted human interpretation applied consistently.
+5,ASK-16,high acidity,True,Correctly present or inferable; accepted human interpretation applied consistently.
+5,ASK-16,low tannin,True,Correctly present or inferable; accepted human interpretation applied consistently.
+5,ASK-17,low acidity,True,Correctly present or inferable; accepted human interpretation applied consistently.
+5,ASK-17,moderate tannin,True,Correctly present or inferable; accepted human interpretation applied consistently.
+5,ASK-17,softer than Cabernet,True,Correctly present or inferable; accepted human interpretation applied consistently.
+5,ASK-18,very full body,True,Correctly present or inferable; accepted human interpretation applied consistently.
+5,ASK-18,very firm tannin,True,Correctly present or inferable; accepted human interpretation applied consistently.
+5,ASK-19,high acidity,True,Correctly present or inferable; accepted human interpretation applied consistently.
+5,ASK-19,no tannin,True,Correctly present or inferable; accepted human interpretation applied consistently.
+5,ASK-20,very full body,True,Correctly present or inferable; accepted human interpretation applied consistently.
+5,ASK-20,low acidity,True,Correctly present or inferable; accepted human interpretation applied consistently.

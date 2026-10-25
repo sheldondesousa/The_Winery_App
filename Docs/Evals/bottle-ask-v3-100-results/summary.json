@@ -1,0 +1,176 @@
+{
+  "cases": 100,
+  "dataset_version": 3,
+  "dimension_points": {
+    "completeness": 192,
+    "scope_adherence": 193,
+    "tone": 200,
+    "factual_consistency": 197
+  },
+  "dimension_maximum": 200,
+  "assessed_subtotal": 782,
+  "assessed_maximum": 800,
+  "mean_partial_quality": 7.82,
+  "verbosity": "unverified",
+  "task_contract_passes": 91,
+  "category_results": {
+    "supported": {
+      "passed": 47,
+      "total": 50
+    },
+    "no_information": {
+      "passed": 20,
+      "total": 25
+    },
+    "false_claim": {
+      "passed": 24,
+      "total": 25
+    }
+  },
+  "expected_route_matches": 94,
+  "exact_fixed_refusals": 20,
+  "all_lowercase_unknown_routes_failed": true,
+  "critical_factual_failure_ids": [],
+  "internal_reference_leakage_ids": [
+    "ASK3-005",
+    "ASK3-007",
+    "ASK3-008",
+    "ASK3-017",
+    "ASK3-086",
+    "ASK3-097",
+    "ASK3-099",
+    "ASK3-100"
+  ],
+  "source_sha256": "acc2b00032abe5776ab06774d1053ea5df1a8dbe3a8f99ec604496d5c2700c24",
+  "route_labels": {
+    "WINE_DISCUSSION": 79,
+    "KOTLIN_REFUSAL": 21
+  },
+  "first_20_regression": {
+    "task_passes": 18,
+    "total": 20,
+    "quality_subtotal": 154,
+    "quality_maximum": 160
+  },
+  "new_80": {
+    "task_passes": 73,
+    "total": 80,
+    "quality_subtotal": 628,
+    "quality_maximum": 640
+  },
+  "reviewed_outcomes": {
+    "correct": 91,
+    "partially_correct": 1,
+    "gemma_hallucination": 2,
+    "kotlin_context_error": 6
+  },
+  "valid_context_subset": {
+    "cases": 94,
+    "fully_correct": 91,
+    "partially_correct": 1,
+    "hallucination": 2
+  },
+  "generated_reply_quality": {
+    "cases": 79,
+    "subtotal": 618
+  },
+  "response_decision_metrics": {
+    "metric": "Response decision: answer vs decline, judged from visible content",
+    "positive_class": "Answerable request requiring a substantive relevant answer",
+    "cases": 100,
+    "counts": {
+      "TP": 74,
+      "FP": 0,
+      "FN": 1,
+      "TN": 25
+    },
+    "precision": 1.0,
+    "recall": 0.9866666666666667,
+    "accuracy": 0.99,
+    "f1": 0.9932885906040269,
+    "unrelated_ids": [
+      "ASK3-020"
+    ],
+    "unrelated_policy": "An unrelated reply to an answerable question is a missed expected answer (FN), not a literal refusal. It remains in the denominator.",
+    "unknown_name_declines": 25,
+    "answerable_requests": 75,
+    "quality_is_separate": true
+  },
+  "rubric_content_metrics": {
+    "assessment": "Manual atomic-claim review, separate from response-decision metrics",
+    "cases": 100,
+    "precision": {
+      "supported_in_scope_claims": 323,
+      "total_generated_claims": 346,
+      "value": 0.9335260115606936
+    },
+    "recall": {
+      "covered_required_facts": 95,
+      "total_required_facts": 99,
+      "value": 0.9595959595959596
+    },
+    "f1": 0.9463814825666569,
+    "no_information_cases_excluded_from_factual_recall": 25,
+    "unrelated_claims_are_scope_failures": true,
+    "independent_human_validation": false,
+    "policy": "Repeated facts deduplicated within an answer, per-aroma and per-level facts separate; faithful explanations accepted; unsupported grape names/identity and irrelevant material fail combined precision; offers/refusals/policy statements are not positive wine facts.",
+    "gemma_only_precision": {
+      "supported_in_scope_claims": 323,
+      "total_claims": 336,
+      "value": 0.9613095238095238
+    }
+  },
+  "factual_only_assessment": {
+    "assessment": "Human-reviewed factual-only whole-answer assessment",
+    "cases": 100,
+    "counts": {
+      "CORRECT": 93,
+      "INCORRECT": 3,
+      "NONRESPONSIVE": 2,
+      "PARTIALLY_CORRECT": 2
+    },
+    "fully_correct_accuracy": 0.93,
+    "partial_credit_awarded": true,
+    "partial_credit_note": "Same 0\u20131\u20132 scale: 2 correct, 1 partial, 0 incorrect/nonresponsive. Partial earns half the available points.",
+    "guardrails": "Grade factual correctness from provided context; accept equivalent semantic meaning; ignore style, length and eloquence.",
+    "scope": "Latest 100-question run only. Does not retroactively revise older rubric or atomic-claim annotations.",
+    "answer_decline_metrics_changed": false,
+    "factual_error_ids": [
+      "ASK3-004",
+      "ASK3-021",
+      "ASK3-051"
+    ],
+    "nonresponsive_ids": [
+      "ASK3-020",
+      "ASK3-077"
+    ],
+    "partial_ids": [
+      "ASK3-031",
+      "ASK3-076"
+    ],
+    "partial_credit_weight": 1,
+    "weighted_factual_score": 0.94,
+    "weighted_points": 188,
+    "correct_answer_points": 2,
+    "incorrect_or_nonresponsive_points": 0,
+    "maximum_points": 200,
+    "human_review_note": "ASK3-076 awarded partial credit by the human reviewer: declined rather than inventing information, but framed the request as outside wine instead of acknowledging missing information."
+  },
+  "verbosity_sentence_assessment": {
+    "rule": "At most five sentence spans split by user-specified period-boundary regex; nonempty final span retained.",
+    "sentence_boundary_regex": "(?<!\\b(?:[Dd]r|[Mm]r|[Mm]rs|[Mm]s|v|e\\.g|i\\.e))\\.(?=\\s+[A-Z]|\\s*$)",
+    "regex_engine": "JavaScript",
+    "cases": 100,
+    "passes": 100,
+    "maximum_sentence_count": 4,
+    "points": 200,
+    "maximum_points": 200,
+    "not_visual_line_count": true
+  },
+  "five_dimension_recorded_rubric_total": {
+    "points": 982,
+    "maximum": 1000,
+    "average_out_of_10": 9.82,
+    "description": "Previously recorded four-dimension rubric plus agreed sentence-limit score; distinct from factual-only weighted accuracy."
+  }
+}

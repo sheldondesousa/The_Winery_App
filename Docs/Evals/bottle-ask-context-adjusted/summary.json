@@ -1,0 +1,86 @@
+[
+  {
+    "round": 1,
+    "included_cases": 18,
+    "excluded_ids": [
+      "ASK-04",
+      "ASK-18"
+    ],
+    "semantic_passes": 16,
+    "grounded_semantic_passes": 11,
+    "quality_points": 49,
+    "quality_max": 72,
+    "categories": {
+      "supported": {
+        "passed": 9,
+        "total": 9
+      },
+      "no_information": {
+        "passed": 5,
+        "total": 5
+      },
+      "false_claim": {
+        "passed": 2,
+        "total": 4
+      }
+    },
+    "gemma_only_semantic_passes": 11,
+    "gemma_only_cases": 13
+  },
+  {
+    "round": 2,
+    "included_cases": 18,
+    "excluded_ids": [
+      "ASK-04",
+      "ASK-18"
+    ],
+    "semantic_passes": 16,
+    "grounded_semantic_passes": 14,
+    "quality_points": 57,
+    "quality_max": 72,
+    "categories": {
+      "supported": {
+        "passed": 9,
+        "total": 9
+      },
+      "no_information": {
+        "passed": 5,
+        "total": 5
+      },
+      "false_claim": {
+        "passed": 2,
+        "total": 4
+      }
+    },
+    "gemma_only_semantic_passes": 11,
+    "gemma_only_cases": 13
+  },
+  {
+    "round": 3,
+    "included_cases": 18,
+    "excluded_ids": [
+      "ASK-04",
+      "ASK-18"
+    ],
+    "semantic_passes": 16,
+    "grounded_semantic_passes": 12,
+    "quality_points": 54,
+    "quality_max": 72,
+    "categories": {
+      "supported": {
+        "passed": 8,
+        "total": 9
+      },
+      "no_information": {
+        "passed": 5,
+        "total": 5
+      },
+      "false_claim": {
+        "passed": 3,
+        "total": 4
+      }
+    },
+    "gemma_only_semantic_passes": 11,
+    "gemma_only_cases": 13
+  }
+]

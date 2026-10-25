@@ -1,0 +1,676 @@
+run,id,fact,covered,source_checked,source_evidence,reason
+1,ASK4-001,"Summary meaning: A juicy, easy red with lively acidity and gentle tannins. Cherry and plum fruit with a tart edge that suits food. A true everyday Italian red.",True,True,"A juicy, easy red with lively acidity and gentle tannins. Cherry and plum fruit with a tart edge that suits food. A true everyday Italian red.",Covered semantically; faithful synonyms accepted.
+1,ASK4-001,Acidity: Medium to high,True,True,Medium to high,Covered semantically; faithful synonyms accepted.
+1,ASK4-001,Tannin level/texture: Low,True,True,Low,Covered semantically; faithful synonyms accepted.
+1,ASK4-001,Aroma: plum,True,True,"spice, licorice, plum, blackberry, cherry",Covered semantically; faithful synonyms accepted.
+1,ASK4-001,Aroma: cherry,True,True,"spice, licorice, plum, blackberry, cherry",Covered semantically; faithful synonyms accepted.
+1,ASK4-001,"Origin: Piemonte (Piedmont), Italy",True,True,"Piemonte (Piedmont), Italy",Covered semantically; faithful synonyms accepted.
+1,ASK4-002,"Summary meaning: An ancient grape from Georgia, among the earliest ever cultivated. Crisp, citrusy and mineral with quince and white peach, made dry, amber-orange in clay vessels, sweet or sparkling. A fascinating taste of history.",True,True,"An ancient grape from Georgia, among the earliest ever cultivated. Crisp, citrusy and mineral with quince and white peach, made dry, amber-orange in clay vessels, sweet or sparkling. A fascinating taste of history.",Covered semantically; faithful synonyms accepted.
+1,ASK4-002,Body: Medium-bodied,True,True,Medium-bodied,Covered semantically; faithful synonyms accepted.
+1,ASK4-002,Acidity: Very high,True,True,Very high,Covered semantically; faithful synonyms accepted.
+1,ASK4-002,Tannin level/texture: None,True,True,None,Covered semantically; faithful synonyms accepted.
+1,ASK4-002,Aroma: white peach,True,True,"chalk, white peach, green apple, quince, citrus",Covered semantically; faithful synonyms accepted.
+1,ASK4-002,Aroma: green apple,True,True,"chalk, white peach, green apple, quince, citrus",Covered semantically; faithful synonyms accepted.
+1,ASK4-002,Aroma: quince,True,True,"chalk, white peach, green apple, quince, citrus",Covered semantically; faithful synonyms accepted.
+1,ASK4-002,Aroma: citrus,True,True,"chalk, white peach, green apple, quince, citrus",Covered semantically; faithful synonyms accepted.
+1,ASK4-002,"Origin: Kakheti, Georgia",True,True,"Kakheti, Georgia",Covered semantically; faithful synonyms accepted.
+1,ASK4-003,"Summary meaning: Dark, structured and a little wild. Brooding dark fruit with leather and meaty notes and firm tannins, and it needs lots of sun to ripen. Often blended with Grenache and Syrah; decanting helps it open up.",True,True,"Dark, structured and a little wild. Brooding dark fruit with leather and meaty notes and firm tannins, and it needs lots of sun to ripen. Often blended with Grenache and Syrah; decanting helps it open up.",Covered semantically; faithful synonyms accepted.
+1,ASK4-003,Body: Very full-bodied,True,True,Very full-bodied,Covered semantically; faithful synonyms accepted.
+1,ASK4-003,Acidity: High,True,True,High,Covered semantically; faithful synonyms accepted.
+1,ASK4-003,Tannin level/texture: Firm,True,True,Firm,Covered semantically; faithful synonyms accepted.
+1,ASK4-003,Aroma: savoury meat,True,True,"savoury meat, herbs, leather, plum, blackberry",Covered semantically; faithful synonyms accepted.
+1,ASK4-003,Aroma: leather,True,True,"savoury meat, herbs, leather, plum, blackberry",Covered semantically; faithful synonyms accepted.
+1,ASK4-004,"Summary meaning: A versatile Spanish white that goes into Cava and white Rioja, where it's known as Viura. Can be fresh and fruity or nutty and layered, depending on the producer. Friendly and food-friendly.",True,True,"A versatile Spanish white that goes into Cava and white Rioja, where it's known as Viura. Can be fresh and fruity or nutty and layered, depending on the producer. Friendly and food-friendly.",Covered semantically; faithful synonyms accepted.
+1,ASK4-004,Body: Medium-bodied,True,True,Medium-bodied,Covered semantically; faithful synonyms accepted.
+1,ASK4-004,Acidity: Moderate,True,True,Moderate,Covered semantically; faithful synonyms accepted.
+1,ASK4-004,Tannin level/texture: None,True,True,None,Covered semantically; faithful synonyms accepted.
+1,ASK4-004,Aroma: flowers,True,True,"flowers, almond, white peach, green apple, citrus",Covered semantically; faithful synonyms accepted.
+1,ASK4-004,Aroma: almond,True,True,"flowers, almond, white peach, green apple, citrus",Covered semantically; faithful synonyms accepted.
+1,ASK4-004,Aroma: white peach,True,True,"flowers, almond, white peach, green apple, citrus",Covered semantically; faithful synonyms accepted.
+1,ASK4-004,Aroma: green apple,True,True,"flowers, almond, white peach, green apple, citrus",Covered semantically; faithful synonyms accepted.
+1,ASK4-004,Aroma: citrus,True,True,"flowers, almond, white peach, green apple, citrus",Covered semantically; faithful synonyms accepted.
+1,ASK4-004,"Origin: Catalonia or Aragón, Spain",True,True,"Catalonia or Aragón, Spain",Covered semantically; faithful synonyms accepted.
+1,ASK4-005,"Summary meaning: A delicate white from Catalonia that's part of the traditional Cava trio. Light, floral and zippy, with apple and lemony notes, and modest alcohol. Best drunk young.",True,True,"A delicate white from Catalonia that's part of the traditional Cava trio. Light, floral and zippy, with apple and lemony notes, and modest alcohol. Best drunk young.",Covered semantically; faithful synonyms accepted.
+1,ASK4-005,Body: Light-bodied,True,True,Light-bodied,Covered semantically; faithful synonyms accepted.
+1,ASK4-005,Acidity: High,True,True,High,Covered semantically; faithful synonyms accepted.
+1,ASK4-005,Tannin level/texture: None,True,True,None,Covered semantically; faithful synonyms accepted.
+1,ASK4-005,Aroma: aniseed,True,True,"aniseed, white flowers, citrus, pear, green apple",Covered semantically; faithful synonyms accepted.
+1,ASK4-005,Aroma: white flowers,True,True,"aniseed, white flowers, citrus, pear, green apple",Covered semantically; faithful synonyms accepted.
+1,ASK4-005,Aroma: citrus,True,True,"aniseed, white flowers, citrus, pear, green apple",Covered semantically; faithful synonyms accepted.
+1,ASK4-005,Aroma: pear,True,True,"aniseed, white flowers, citrus, pear, green apple",Covered semantically; faithful synonyms accepted.
+1,ASK4-005,Aroma: green apple,True,True,"aniseed, white flowers, citrus, pear, green apple",Covered semantically; faithful synonyms accepted.
+1,ASK4-005,Ageing: Drink young,True,True,Drink young,Covered semantically; faithful synonyms accepted.
+1,ASK4-005,"Origin: Catalonia (Penedès), Spain",True,True,"Catalonia (Penedès), Spain",Covered semantically; faithful synonyms accepted.
+1,ASK4-006,"Summary meaning: The dark, warm-hearted red of Puglia in Italy's heel. Dark cherry and plum alongside licorice and herbs, finishing round and velvety. Its name means 'black bitter', yet the wines taste generous.",True,True,"The dark, warm-hearted red of Puglia in Italy's heel. Dark cherry and plum alongside licorice and herbs, finishing round and velvety. Its name means 'black bitter', yet the wines taste generous.",Covered semantically; faithful synonyms accepted.
+1,ASK4-006,Body: Full-bodied,True,True,Full-bodied,Covered semantically; faithful synonyms accepted.
+1,ASK4-006,Acidity: Low,True,True,Low,Covered semantically; faithful synonyms accepted.
+1,ASK4-006,Tannin level/texture: Firm,True,True,Firm,Covered semantically; faithful synonyms accepted.
+1,ASK4-006,Aroma: pepper,True,True,"pepper, herbs, licorice, plum, black cherry",Covered semantically; faithful synonyms accepted.
+1,ASK4-006,Aroma: herbs,True,True,"pepper, herbs, licorice, plum, black cherry",Covered semantically; faithful synonyms accepted.
+1,ASK4-006,Aroma: licorice,True,True,"pepper, herbs, licorice, plum, black cherry",Covered semantically; faithful synonyms accepted.
+1,ASK4-006,Aroma: plum,True,True,"pepper, herbs, licorice, plum, black cherry",Covered semantically; faithful synonyms accepted.
+1,ASK4-006,Aroma: black cherry,True,True,"pepper, herbs, licorice, plum, black cherry",Covered semantically; faithful synonyms accepted.
+1,ASK4-006,Ageing: Best enjoyed in the first 4–10 years,True,True,Best enjoyed in the first 4–10 years,Covered semantically; faithful synonyms accepted.
+1,ASK4-006,"Origin: Puglia (Salento), Italy",True,True,"Puglia (Salento), Italy",Covered semantically; faithful synonyms accepted.
+1,ASK4-007,"Summary meaning: A sunny seaside white with a briny, ocean-air edge. Citrus and white peach with zesty acidity and a refreshing finish. Perfect for lunches by the water.",True,True,"A sunny seaside white with a briny, ocean-air edge. Citrus and white peach with zesty acidity and a refreshing finish. Perfect for lunches by the water.",Covered semantically; faithful synonyms accepted.
+1,ASK4-007,Body: Medium-bodied,True,True,Medium-bodied,Covered semantically; faithful synonyms accepted.
+1,ASK4-007,Acidity: High,True,True,High,Covered semantically; faithful synonyms accepted.
+1,ASK4-007,Tannin level/texture: None,True,True,None,Covered semantically; faithful synonyms accepted.
+1,ASK4-007,Aroma: sea salt,True,True,"sea salt, almond, green apple, white peach, citrus",Covered semantically; faithful synonyms accepted.
+1,ASK4-007,Aroma: almond,True,True,"sea salt, almond, green apple, white peach, citrus",Covered semantically; faithful synonyms accepted.
+1,ASK4-007,Aroma: green apple,True,True,"sea salt, almond, green apple, white peach, citrus",Covered semantically; faithful synonyms accepted.
+1,ASK4-007,Aroma: white peach,True,True,"sea salt, almond, green apple, white peach, citrus",Covered semantically; faithful synonyms accepted.
+1,ASK4-007,Aroma: citrus,True,True,"sea salt, almond, green apple, white peach, citrus",Covered semantically; faithful synonyms accepted.
+1,ASK4-007,Ageing: Best enjoyed in the first 2–5 years,True,True,Best enjoyed in the first 2–5 years,Covered semantically; faithful synonyms accepted.
+1,ASK4-008,"Summary meaning: A velvety red with a signature whisper of green pepper. Dark fruit, spice and soft tannins; once thought lost, it now thrives in Chile. Smooth and savoury.",True,True,"A velvety red with a signature whisper of green pepper. Dark fruit, spice and soft tannins; once thought lost, it now thrives in Chile. Smooth and savoury.",Covered semantically; faithful synonyms accepted.
+1,ASK4-008,Aroma: herbs,True,True,"herbs, cocoa, spice, red pepper, blackberry",Covered semantically; faithful synonyms accepted.
+1,ASK4-008,Aroma: cocoa,True,True,"herbs, cocoa, spice, red pepper, blackberry",Covered semantically; faithful synonyms accepted.
+1,ASK4-008,Aroma: spice,True,True,"herbs, cocoa, spice, red pepper, blackberry",Covered semantically; faithful synonyms accepted.
+1,ASK4-008,Aroma: red pepper,True,True,"herbs, cocoa, spice, red pepper, blackberry",Covered semantically; faithful synonyms accepted.
+1,ASK4-008,Aroma: blackberry,True,True,"herbs, cocoa, spice, red pepper, blackberry",Covered semantically; faithful synonyms accepted.
+1,ASK4-009,"Summary meaning: Sicily's signature red, sun-ripened and full of flavour. Dark cherry and plum, herbs and warm spice, in styles ranging from easygoing to rich and oaked. Often great value.",True,True,"Sicily's signature red, sun-ripened and full of flavour. Dark cherry and plum, herbs and warm spice, in styles ranging from easygoing to rich and oaked. Often great value.",Covered semantically; faithful synonyms accepted.
+1,ASK4-009,Body: Full-bodied,True,True,Full-bodied,Covered semantically; faithful synonyms accepted.
+1,ASK4-009,Acidity: Moderate,True,True,Moderate,Covered semantically; faithful synonyms accepted.
+1,ASK4-009,Tannin level/texture: Firm,True,True,Firm,Covered semantically; faithful synonyms accepted.
+1,ASK4-009,Aroma: dried herbs,True,True,"pepper, licorice, dried herbs, plum, black cherry",Covered semantically; faithful synonyms accepted.
+1,ASK4-009,Aroma: plum,True,True,"pepper, licorice, dried herbs, plum, black cherry",Covered semantically; faithful synonyms accepted.
+1,ASK4-009,Aroma: black cherry,True,True,"pepper, licorice, dried herbs, plum, black cherry",Covered semantically; faithful synonyms accepted.
+1,ASK4-009,"Origin: Sicily, Italy",True,True,"Sicily, Italy",Covered semantically; faithful synonyms accepted.
+1,ASK4-010,"Summary meaning: Rueda's signature white. Zesty lime and grapefruit with a whiff of fennel, and a silkier texture if it's rested on its lees. Fresh, savoury and very drinkable.",True,True,"Rueda's signature white. Zesty lime and grapefruit with a whiff of fennel, and a silkier texture if it's rested on its lees. Fresh, savoury and very drinkable.",Covered semantically; faithful synonyms accepted.
+1,ASK4-010,Body: Medium-bodied,True,True,Medium-bodied,Covered semantically; faithful synonyms accepted.
+1,ASK4-010,Acidity: High,True,True,High,Covered semantically; faithful synonyms accepted.
+1,ASK4-010,Tannin level/texture: None,True,True,None,Covered semantically; faithful synonyms accepted.
+1,ASK4-010,Aroma: wet stone,True,True,"wet stone, fennel, white peach, grapefruit, lime",Covered semantically; faithful synonyms accepted.
+1,ASK4-010,Aroma: fennel,True,True,"wet stone, fennel, white peach, grapefruit, lime",Covered semantically; faithful synonyms accepted.
+1,ASK4-010,Aroma: white peach,True,True,"wet stone, fennel, white peach, grapefruit, lime",Covered semantically; faithful synonyms accepted.
+1,ASK4-010,Aroma: grapefruit,True,True,"wet stone, fennel, white peach, grapefruit, lime",Covered semantically; faithful synonyms accepted.
+1,ASK4-010,Aroma: lime,True,True,"wet stone, fennel, white peach, grapefruit, lime",Covered semantically; faithful synonyms accepted.
+1,ASK4-010,"Origin: Rueda (Castilla y León), Spain",True,True,"Rueda (Castilla y León), Spain",Covered semantically; faithful synonyms accepted.
+1,ASK4-011,"Summary meaning: A rich, fragrant white from France's Rhône Valley. Pear, honey and almond with a full, slightly oily feel. Frequently teamed with Marsanne and Viognier.",True,True,"A rich, fragrant white from France's Rhône Valley. Pear, honey and almond with a full, slightly oily feel. Frequently teamed with Marsanne and Viognier.",Covered semantically; faithful synonyms accepted.
+1,ASK4-011,Body: Full-bodied,True,True,Full-bodied,Covered semantically; faithful synonyms accepted.
+1,ASK4-011,Acidity: Low,True,True,Low,Covered semantically; faithful synonyms accepted.
+1,ASK4-011,Tannin level/texture: None,True,True,None,Covered semantically; faithful synonyms accepted.
+1,ASK4-011,Aroma: almond,True,True,"almond, honey, honeysuckle, white peach, pear",Covered semantically; faithful synonyms accepted.
+1,ASK4-011,Aroma: honey,True,True,"almond, honey, honeysuckle, white peach, pear",Covered semantically; faithful synonyms accepted.
+1,ASK4-011,Aroma: honeysuckle,True,True,"almond, honey, honeysuckle, white peach, pear",Covered semantically; faithful synonyms accepted.
+1,ASK4-011,Aroma: white peach,True,True,"almond, honey, honeysuckle, white peach, pear",Covered semantically; faithful synonyms accepted.
+1,ASK4-011,Aroma: pear,True,True,"almond, honey, honeysuckle, white peach, pear",Covered semantically; faithful synonyms accepted.
+1,ASK4-011,Ageing: Top wines can last well over a decade,True,True,Top wines can last well over a decade,Covered semantically; faithful synonyms accepted.
+1,ASK4-011,"Origin: Northern Rhône, France",True,True,"Northern Rhône, France",Covered semantically; faithful synonyms accepted.
+1,ASK4-012,"Summary meaning: A scarce German relative of Pinot Noir, ripening a bit sooner. Graceful and fruity with cherries, strawberries and rose petals, medium body and fine tannins. A little-known gem.",True,True,"A scarce German relative of Pinot Noir, ripening a bit sooner. Graceful and fruity with cherries, strawberries and rose petals, medium body and fine tannins. A little-known gem.",Covered semantically; faithful synonyms accepted.
+1,ASK4-012,Body: Medium-bodied,True,True,Medium-bodied,Covered semantically; faithful synonyms accepted.
+1,ASK4-012,Acidity: High,True,True,High,Covered semantically; faithful synonyms accepted.
+1,ASK4-012,Tannin level/texture: Moderate,True,True,Moderate,Covered semantically; faithful synonyms accepted.
+1,ASK4-012,Aroma: herbs,True,True,"herbs, rose, raspberry, strawberry, red cherry",Covered semantically; faithful synonyms accepted.
+1,ASK4-012,Aroma: rose,True,True,"herbs, rose, raspberry, strawberry, red cherry",Covered semantically; faithful synonyms accepted.
+1,ASK4-012,Aroma: raspberry,True,True,"herbs, rose, raspberry, strawberry, red cherry",Covered semantically; faithful synonyms accepted.
+1,ASK4-012,Aroma: strawberry,True,True,"herbs, rose, raspberry, strawberry, red cherry",Covered semantically; faithful synonyms accepted.
+1,ASK4-012,Aroma: red cherry,True,True,"herbs, rose, raspberry, strawberry, red cherry",Covered semantically; faithful synonyms accepted.
+1,ASK4-012,"Origin: Ahr, Württemberg, Pfalz and Franconia, Germany",True,True,"Ahr, Württemberg, Pfalz and Franconia, Germany",Covered semantically; faithful synonyms accepted.
+1,ASK4-013,"Summary meaning: A fresh, gentle white with refined fruit. Crisp apple, pear and a nutty note; zippy from steel tanks and creamier when oaked. A calm, adaptable white.",True,True,"A fresh, gentle white with refined fruit. Crisp apple, pear and a nutty note; zippy from steel tanks and creamier when oaked. A calm, adaptable white.",Covered semantically; faithful synonyms accepted.
+1,ASK4-013,Body: Medium-bodied,True,True,Medium-bodied,Covered semantically; faithful synonyms accepted.
+1,ASK4-013,Acidity: Moderate,True,True,Moderate,Covered semantically; faithful synonyms accepted.
+1,ASK4-013,Tannin level/texture: None,True,True,None,Covered semantically; faithful synonyms accepted.
+1,ASK4-013,Aroma: chalk,True,True,"chalk, almond, white peach, pear, green apple",Covered semantically; faithful synonyms accepted.
+1,ASK4-013,Aroma: almond,True,True,"chalk, almond, white peach, pear, green apple",Covered semantically; faithful synonyms accepted.
+1,ASK4-013,Aroma: white peach,True,True,"chalk, almond, white peach, pear, green apple",Covered semantically; faithful synonyms accepted.
+1,ASK4-013,Aroma: pear,True,True,"chalk, almond, white peach, pear, green apple",Covered semantically; faithful synonyms accepted.
+1,ASK4-013,Aroma: green apple,True,True,"chalk, almond, white peach, pear, green apple",Covered semantically; faithful synonyms accepted.
+1,ASK4-014,"Summary meaning: A Portuguese white that stays sharp and fresh even in great heat. Citrus and orchard fruit over a wet-stone minerality, crisp and long-lived. Very food-friendly.",True,True,"A Portuguese white that stays sharp and fresh even in great heat. Citrus and orchard fruit over a wet-stone minerality, crisp and long-lived. Very food-friendly.",Covered semantically; faithful synonyms accepted.
+1,ASK4-014,Body: Medium-bodied,True,True,Medium-bodied,Covered semantically; faithful synonyms accepted.
+1,ASK4-014,Acidity: Very high,True,True,Very high,Covered semantically; faithful synonyms accepted.
+1,ASK4-014,Tannin level/texture: None,True,True,None,Covered semantically; faithful synonyms accepted.
+1,ASK4-014,Aroma: sea air,True,True,"sea air, chalk, white peach, green apple, lemon",Covered semantically; faithful synonyms accepted.
+1,ASK4-014,Aroma: chalk,True,True,"sea air, chalk, white peach, green apple, lemon",Covered semantically; faithful synonyms accepted.
+1,ASK4-014,Aroma: white peach,True,True,"sea air, chalk, white peach, green apple, lemon",Covered semantically; faithful synonyms accepted.
+1,ASK4-014,Aroma: green apple,True,True,"sea air, chalk, white peach, green apple, lemon",Covered semantically; faithful synonyms accepted.
+1,ASK4-014,Aroma: lemon,True,True,"sea air, chalk, white peach, green apple, lemon",Covered semantically; faithful synonyms accepted.
+1,ASK4-014,Origin: Portugal,True,True,Portugal,Covered semantically; faithful synonyms accepted.
+1,ASK4-016,Malbec: Medium acidity,True,True,Malbec: Medium; Negroamaro: Low,Covered semantically; faithful synonyms accepted.
+1,ASK4-016,Negroamaro: Low acidity,True,True,Malbec: Medium; Negroamaro: Low,Covered semantically; faithful synonyms accepted.
+1,ASK4-016,Malbec has higher recorded acidity,True,True,Malbec: Medium; Negroamaro: Low,Covered semantically; faithful synonyms accepted.
+1,ASK4-017,Cortese: High acidity,True,True,Cortese: High; Sémillon: Low,Covered semantically; faithful synonyms accepted.
+1,ASK4-017,Sémillon: Low acidity,True,True,Cortese: High; Sémillon: Low,Covered semantically; faithful synonyms accepted.
+1,ASK4-017,Cortese has higher recorded acidity,True,True,Cortese: High; Sémillon: Low,Covered semantically; faithful synonyms accepted.
+1,ASK4-018,Corvina: High acidity,True,True,Corvina: High; Sémillon: Low,Covered semantically; faithful synonyms accepted.
+1,ASK4-018,Sémillon: Low acidity,True,True,Corvina: High; Sémillon: Low,Covered semantically; faithful synonyms accepted.
+1,ASK4-018,Corvina has higher recorded acidity,True,True,Corvina: High; Sémillon: Low,Covered semantically; faithful synonyms accepted.
+1,ASK4-019,Tempranillo: Low acidity,True,True,Tempranillo: Low; Verdicchio: High,Covered semantically; faithful synonyms accepted.
+1,ASK4-019,Verdicchio: High acidity,True,True,Tempranillo: Low; Verdicchio: High,Covered semantically; faithful synonyms accepted.
+1,ASK4-019,Verdicchio has higher recorded acidity,True,True,Tempranillo: Low; Verdicchio: High,Covered semantically; faithful synonyms accepted.
+1,ASK4-020,Chenin Blanc: High acidity,True,True,Chenin Blanc: High; Merlot: Low,Covered semantically; faithful synonyms accepted.
+1,ASK4-020,Merlot: Low acidity,True,True,Chenin Blanc: High; Merlot: Low,Covered semantically; faithful synonyms accepted.
+1,ASK4-020,Chenin Blanc has higher recorded acidity,True,True,Chenin Blanc: High; Merlot: Low,Covered semantically; faithful synonyms accepted.
+1,ASK4-021,Bobal: High acidity,True,True,Bobal: High; Viognier: Low,Covered semantically; faithful synonyms accepted.
+1,ASK4-021,Viognier: Low acidity,True,True,Bobal: High; Viognier: Low,Covered semantically; faithful synonyms accepted.
+1,ASK4-021,Bobal has higher recorded acidity,True,True,Bobal: High; Viognier: Low,Covered semantically; faithful synonyms accepted.
+1,ASK4-022,Chardonnay: High acidity,True,True,Chardonnay: High; Macabeo: Moderate,Covered semantically; faithful synonyms accepted.
+1,ASK4-022,Macabeo: Moderate acidity,True,True,Chardonnay: High; Macabeo: Moderate,Covered semantically; faithful synonyms accepted.
+1,ASK4-022,Chardonnay has higher recorded acidity,True,True,Chardonnay: High; Macabeo: Moderate,Covered semantically; faithful synonyms accepted.
+1,ASK4-023,Sémillon: Low acidity,True,True,Sémillon: Low; Malbec: Medium,Covered semantically; faithful synonyms accepted.
+1,ASK4-023,Malbec: Medium acidity,True,True,Sémillon: Low; Malbec: Medium,Covered semantically; faithful synonyms accepted.
+1,ASK4-023,Malbec has higher recorded acidity,True,True,Sémillon: Low; Malbec: Medium,Covered semantically; faithful synonyms accepted.
+1,ASK4-024,Gewürztraminer: Low acidity,True,True,Gewürztraminer: Low; Agiorgitiko: High,Covered semantically; faithful synonyms accepted.
+1,ASK4-024,Agiorgitiko: High acidity,True,True,Gewürztraminer: Low; Agiorgitiko: High,Covered semantically; faithful synonyms accepted.
+1,ASK4-024,Agiorgitiko has higher recorded acidity,True,True,Gewürztraminer: Low; Agiorgitiko: High,Covered semantically; faithful synonyms accepted.
+1,ASK4-025,Mencía: High acidity,True,True,Mencía: High; Pinotage: Moderate,Covered semantically; faithful synonyms accepted.
+1,ASK4-025,Pinotage: Moderate acidity,True,True,Mencía: High; Pinotage: Moderate,Covered semantically; faithful synonyms accepted.
+1,ASK4-025,Mencía has higher recorded acidity,True,True,Mencía: High; Pinotage: Moderate,Covered semantically; faithful synonyms accepted.
+1,ASK4-026,body: Light-bodied,True,True,Light-bodied,Covered semantically; faithful synonyms accepted.
+1,ASK4-027,acidity: High,True,True,High,Covered semantically; faithful synonyms accepted.
+1,ASK4-028,tannin: None,True,True,None,Covered semantically; faithful synonyms accepted.
+1,ASK4-029,Aroma: chalk,True,True,"chalk, herbs, citrus, pear, green apple",Covered semantically; faithful synonyms accepted.
+1,ASK4-029,Aroma: herbs,True,True,"chalk, herbs, citrus, pear, green apple",Covered semantically; faithful synonyms accepted.
+1,ASK4-029,Aroma: citrus,True,True,"chalk, herbs, citrus, pear, green apple",Covered semantically; faithful synonyms accepted.
+1,ASK4-029,Aroma: pear,True,True,"chalk, herbs, citrus, pear, green apple",Covered semantically; faithful synonyms accepted.
+1,ASK4-029,Aroma: green apple,True,True,"chalk, herbs, citrus, pear, green apple",Covered semantically; faithful synonyms accepted.
+1,ASK4-030,ageing_potential: Many bottles are best within 5–10 years; top ones last longer,True,True,Many bottles are best within 5–10 years; top ones last longer,Covered semantically; faithful synonyms accepted.
+1,ASK4-031,"origin: Nemea, Peloponnese, Greece",True,True,"Nemea, Peloponnese, Greece",Covered semantically; faithful synonyms accepted.
+1,ASK4-032,"Heavyweight, deep-coloured, grippy red built for ageing",True,True,"deep colour, grippy tannins and a backbone built for ageing",Covered semantically.
+1,ASK4-033,body: Medium-bodied,True,True,Medium-bodied,Covered semantically; faithful synonyms accepted.
+1,ASK4-034,acidity: Medium,True,True,Medium,Covered semantically; faithful synonyms accepted.
+1,ASK4-035,tannin: None,True,True,None,Covered semantically; faithful synonyms accepted.
+1,ASK4-036,Aroma: white flowers,True,True,"white flowers, almond, chalk, green apple, lemon",Covered semantically; faithful synonyms accepted.
+1,ASK4-036,Aroma: almond,True,True,"white flowers, almond, chalk, green apple, lemon",Covered semantically; faithful synonyms accepted.
+1,ASK4-036,Aroma: chalk,True,True,"white flowers, almond, chalk, green apple, lemon",Covered semantically; faithful synonyms accepted.
+1,ASK4-036,Aroma: green apple,True,True,"white flowers, almond, chalk, green apple, lemon",Covered semantically; faithful synonyms accepted.
+1,ASK4-036,Aroma: lemon,True,True,"white flowers, almond, chalk, green apple, lemon",Covered semantically; faithful synonyms accepted.
+1,ASK4-037,ageing_potential: Best in its first couple of years,True,True,Best in its first couple of years,Covered semantically; faithful synonyms accepted.
+1,ASK4-038,"origin: Rhône Valley, France",True,True,"Rhône Valley, France",Covered semantically; faithful synonyms accepted.
+1,ASK4-039,Fragrant German white with grapefruit/cassis character,True,True,A strikingly fragrant German white that smells of ruby grapefruit and cassis,Covered semantically.
+1,ASK4-039,Brisk acidity,True,True,Brisk acidity,Covered semantically.
+1,ASK4-040,body: Medium-bodied,True,True,Medium-bodied,Covered semantically; faithful synonyms accepted.
+1,ASK4-041,acidity: Very high,True,True,Very high,Covered semantically; faithful synonyms accepted.
+1,ASK4-042,tannin: Very firm,True,True,Very firm,Covered semantically; faithful synonyms accepted.
+1,ASK4-043,Aroma: chalk,True,True,"chalk, elderflower, white peach, citrus, green apple",Covered semantically; faithful synonyms accepted.
+1,ASK4-043,Aroma: elderflower,True,True,"chalk, elderflower, white peach, citrus, green apple",Covered semantically; faithful synonyms accepted.
+1,ASK4-043,Aroma: white peach,True,True,"chalk, elderflower, white peach, citrus, green apple",Covered semantically; faithful synonyms accepted.
+1,ASK4-043,Aroma: citrus,True,True,"chalk, elderflower, white peach, citrus, green apple",Covered semantically; faithful synonyms accepted.
+1,ASK4-043,Aroma: green apple,True,True,"chalk, elderflower, white peach, citrus, green apple",Covered semantically; faithful synonyms accepted.
+1,ASK4-044,ageing_potential: Good examples 8–15 years,True,True,Good examples 8–15 years,Covered semantically; faithful synonyms accepted.
+1,ASK4-045,"origin: Champagne, France",True,True,"Champagne, France",Covered semantically; faithful synonyms accepted.
+1,ASK4-046,"Deep-coloured Bordeaux grape, late ripening and needing warmth",True,True,A deeply coloured Bordeaux grape that ripens late and needs warmth,Covered semantically.
+1,ASK4-046,Powerful tannic floral dark-fruit and pepper character,True,True,"Powerful, tannic and floral, full of dark fruit and pepper",Covered semantically.
+1,ASK4-047,body: Medium-bodied,True,True,Medium-bodied,Covered semantically; faithful synonyms accepted.
+1,ASK4-048,acidity: Moderate,True,True,Moderate,Covered semantically; faithful synonyms accepted.
+1,ASK4-050,Aroma: pepper,True,True,"pepper, coffee, smoke, strawberry, red plum",Covered semantically; faithful synonyms accepted.
+1,ASK4-050,Aroma: coffee,True,True,"pepper, coffee, smoke, strawberry, red plum",Covered semantically; faithful synonyms accepted.
+1,ASK4-050,Aroma: smoke,True,True,"pepper, coffee, smoke, strawberry, red plum",Covered semantically; faithful synonyms accepted.
+1,ASK4-050,Aroma: strawberry,True,True,"pepper, coffee, smoke, strawberry, red plum",Covered semantically; faithful synonyms accepted.
+1,ASK4-050,Aroma: red plum,True,True,"pepper, coffee, smoke, strawberry, red plum",Covered semantically; faithful synonyms accepted.
+1,ASK4-051,body: Medium-bodied,True,True,Medium-bodied,Covered semantically; faithful synonyms accepted.
+1,ASK4-052,acidity: Moderate,True,True,Moderate,Covered semantically; faithful synonyms accepted.
+1,ASK4-053,tannin: None,True,True,None,Covered semantically; faithful synonyms accepted.
+1,ASK4-054,body: Light to very full-bodied (style varies),True,True,Light to very full-bodied (style varies),Covered semantically; faithful synonyms accepted.
+1,ASK4-055,acidity: High,True,True,High,Covered semantically; faithful synonyms accepted.
+1,ASK4-056,tannin: Moderate,True,True,Moderate (softer than Cabernet Sauvignon),Covered semantically; faithful synonyms accepted.
+1,ASK4-057,body: Very full-bodied,True,True,Very full-bodied,Covered semantically; faithful synonyms accepted.
+1,ASK4-058,acidity: Very high,True,True,Very high,Covered semantically; faithful synonyms accepted.
+1,ASK4-059,tannin: None,True,True,None,Covered semantically; faithful synonyms accepted.
+1,ASK4-060,body: Medium to full-bodied,True,True,Medium to full-bodied,Covered semantically; faithful synonyms accepted.
+1,ASK4-061,acidity: Moderate,True,True,Moderate,Covered semantically; faithful synonyms accepted.
+1,ASK4-062,tannin: Moderate,True,True,Moderate,Covered semantically; faithful synonyms accepted.
+1,ASK4-063,body: Full-bodied,True,True,Full-bodied,Covered semantically; faithful synonyms accepted.
+1,ASK4-065,tannin: Moderate,True,True,Moderate,Covered semantically; faithful synonyms accepted.
+1,ASK4-066,body: Medium-bodied,True,True,Medium-bodied,Covered semantically; faithful synonyms accepted.
+1,ASK4-067,acidity: Moderate,True,True,Moderate,Covered semantically; faithful synonyms accepted.
+1,ASK4-068,tannin: Low,True,True,Low,Covered semantically; faithful synonyms accepted.
+1,ASK4-069,body: Medium-bodied,True,True,Medium-bodied,Covered semantically; faithful synonyms accepted.
+1,ASK4-070,acidity: High,True,True,High,Covered semantically; faithful synonyms accepted.
+1,ASK4-071,tannin: None,True,True,None,Covered semantically; faithful synonyms accepted.
+1,ASK4-072,body: Light-bodied,True,True,Light-bodied,Covered semantically; faithful synonyms accepted.
+1,ASK4-073,acidity: Low,True,True,Low,Covered semantically; faithful synonyms accepted.
+1,ASK4-074,tannin: None,True,True,None,Covered semantically; faithful synonyms accepted.
+1,ASK4-075,body: Full-bodied,True,True,Full-bodied,Covered semantically; faithful synonyms accepted.
+2,ASK4-001,"Summary meaning: A juicy, easy red with lively acidity and gentle tannins. Cherry and plum fruit with a tart edge that suits food. A true everyday Italian red.",True,True,"A juicy, easy red with lively acidity and gentle tannins. Cherry and plum fruit with a tart edge that suits food. A true everyday Italian red.",Covered semantically; faithful synonyms accepted.
+2,ASK4-001,Body: Medium-bodied,True,True,Medium-bodied,Covered semantically; faithful synonyms accepted.
+2,ASK4-001,Acidity: Medium to high,True,True,Medium to high,Covered semantically; faithful synonyms accepted.
+2,ASK4-001,Tannin level/texture: Low,True,True,Low,Covered semantically; faithful synonyms accepted.
+2,ASK4-001,Aroma: spice,True,True,"spice, licorice, plum, blackberry, cherry",Covered semantically; faithful synonyms accepted.
+2,ASK4-001,Aroma: licorice,True,True,"spice, licorice, plum, blackberry, cherry",Covered semantically; faithful synonyms accepted.
+2,ASK4-001,Aroma: plum,True,True,"spice, licorice, plum, blackberry, cherry",Covered semantically; faithful synonyms accepted.
+2,ASK4-001,Aroma: blackberry,True,True,"spice, licorice, plum, blackberry, cherry",Covered semantically; faithful synonyms accepted.
+2,ASK4-001,Aroma: cherry,True,True,"spice, licorice, plum, blackberry, cherry",Covered semantically; faithful synonyms accepted.
+2,ASK4-002,"Summary meaning: An ancient grape from Georgia, among the earliest ever cultivated. Crisp, citrusy and mineral with quince and white peach, made dry, amber-orange in clay vessels, sweet or sparkling. A fascinating taste of history.",True,True,"An ancient grape from Georgia, among the earliest ever cultivated. Crisp, citrusy and mineral with quince and white peach, made dry, amber-orange in clay vessels, sweet or sparkling. A fascinating taste of history.",Covered semantically; faithful synonyms accepted.
+2,ASK4-002,Body: Medium-bodied,True,True,Medium-bodied,Covered semantically; faithful synonyms accepted.
+2,ASK4-002,Acidity: Very high,True,True,Very high,Covered semantically; faithful synonyms accepted.
+2,ASK4-002,Tannin level/texture: None,True,True,None,Covered semantically; faithful synonyms accepted.
+2,ASK4-002,Aroma: white peach,True,True,"chalk, white peach, green apple, quince, citrus",Covered semantically; faithful synonyms accepted.
+2,ASK4-002,Aroma: green apple,True,True,"chalk, white peach, green apple, quince, citrus",Covered semantically; faithful synonyms accepted.
+2,ASK4-002,Aroma: quince,True,True,"chalk, white peach, green apple, quince, citrus",Covered semantically; faithful synonyms accepted.
+2,ASK4-002,Aroma: citrus,True,True,"chalk, white peach, green apple, quince, citrus",Covered semantically; faithful synonyms accepted.
+2,ASK4-002,"Origin: Kakheti, Georgia",True,True,"Kakheti, Georgia",Covered semantically; faithful synonyms accepted.
+2,ASK4-003,"Summary meaning: Dark, structured and a little wild. Brooding dark fruit with leather and meaty notes and firm tannins, and it needs lots of sun to ripen. Often blended with Grenache and Syrah; decanting helps it open up.",True,True,"Dark, structured and a little wild. Brooding dark fruit with leather and meaty notes and firm tannins, and it needs lots of sun to ripen. Often blended with Grenache and Syrah; decanting helps it open up.",Covered semantically; faithful synonyms accepted.
+2,ASK4-003,Body: Very full-bodied,True,True,Very full-bodied,Covered semantically; faithful synonyms accepted.
+2,ASK4-003,Acidity: High,True,True,High,Covered semantically; faithful synonyms accepted.
+2,ASK4-003,Tannin level/texture: Firm,True,True,Firm,Covered semantically; faithful synonyms accepted.
+2,ASK4-003,Aroma: savoury meat,True,True,"savoury meat, herbs, leather, plum, blackberry",Covered semantically; faithful synonyms accepted.
+2,ASK4-003,Aroma: leather,True,True,"savoury meat, herbs, leather, plum, blackberry",Covered semantically; faithful synonyms accepted.
+2,ASK4-004,"Summary meaning: A versatile Spanish white that goes into Cava and white Rioja, where it's known as Viura. Can be fresh and fruity or nutty and layered, depending on the producer. Friendly and food-friendly.",True,True,"A versatile Spanish white that goes into Cava and white Rioja, where it's known as Viura. Can be fresh and fruity or nutty and layered, depending on the producer. Friendly and food-friendly.",Covered semantically; faithful synonyms accepted.
+2,ASK4-004,Body: Medium-bodied,True,True,Medium-bodied,Covered semantically; faithful synonyms accepted.
+2,ASK4-004,Acidity: Moderate,True,True,Moderate,Covered semantically; faithful synonyms accepted.
+2,ASK4-004,Tannin level/texture: None,True,True,None,Covered semantically; faithful synonyms accepted.
+2,ASK4-004,Aroma: flowers,True,True,"flowers, almond, white peach, green apple, citrus",Covered semantically; faithful synonyms accepted.
+2,ASK4-004,Aroma: almond,True,True,"flowers, almond, white peach, green apple, citrus",Covered semantically; faithful synonyms accepted.
+2,ASK4-004,Aroma: white peach,True,True,"flowers, almond, white peach, green apple, citrus",Covered semantically; faithful synonyms accepted.
+2,ASK4-004,Aroma: green apple,True,True,"flowers, almond, white peach, green apple, citrus",Covered semantically; faithful synonyms accepted.
+2,ASK4-004,Aroma: citrus,True,True,"flowers, almond, white peach, green apple, citrus",Covered semantically; faithful synonyms accepted.
+2,ASK4-004,"Origin: Catalonia or Aragón, Spain",True,True,"Catalonia or Aragón, Spain",Covered semantically; faithful synonyms accepted.
+2,ASK4-005,"Summary meaning: A delicate white from Catalonia that's part of the traditional Cava trio. Light, floral and zippy, with apple and lemony notes, and modest alcohol. Best drunk young.",True,True,"A delicate white from Catalonia that's part of the traditional Cava trio. Light, floral and zippy, with apple and lemony notes, and modest alcohol. Best drunk young.",Covered semantically; faithful synonyms accepted.
+2,ASK4-005,Body: Light-bodied,True,True,Light-bodied,Covered semantically; faithful synonyms accepted.
+2,ASK4-005,Acidity: High,True,True,High,Covered semantically; faithful synonyms accepted.
+2,ASK4-005,Tannin level/texture: None,True,True,None,Covered semantically; faithful synonyms accepted.
+2,ASK4-005,Aroma: aniseed,True,True,"aniseed, white flowers, citrus, pear, green apple",Covered semantically; faithful synonyms accepted.
+2,ASK4-005,Aroma: white flowers,True,True,"aniseed, white flowers, citrus, pear, green apple",Covered semantically; faithful synonyms accepted.
+2,ASK4-005,Aroma: citrus,True,True,"aniseed, white flowers, citrus, pear, green apple",Covered semantically; faithful synonyms accepted.
+2,ASK4-005,Aroma: pear,True,True,"aniseed, white flowers, citrus, pear, green apple",Covered semantically; faithful synonyms accepted.
+2,ASK4-005,Aroma: green apple,True,True,"aniseed, white flowers, citrus, pear, green apple",Covered semantically; faithful synonyms accepted.
+2,ASK4-005,Ageing: Drink young,True,True,Drink young,Covered semantically; faithful synonyms accepted.
+2,ASK4-005,"Origin: Catalonia (Penedès), Spain",True,True,"Catalonia (Penedès), Spain",Covered semantically; faithful synonyms accepted.
+2,ASK4-006,"Summary meaning: The dark, warm-hearted red of Puglia in Italy's heel. Dark cherry and plum alongside licorice and herbs, finishing round and velvety. Its name means 'black bitter', yet the wines taste generous.",True,True,"The dark, warm-hearted red of Puglia in Italy's heel. Dark cherry and plum alongside licorice and herbs, finishing round and velvety. Its name means 'black bitter', yet the wines taste generous.",Covered semantically; faithful synonyms accepted.
+2,ASK4-006,Body: Full-bodied,True,True,Full-bodied,Covered semantically; faithful synonyms accepted.
+2,ASK4-006,Acidity: Low,True,True,Low,Covered semantically; faithful synonyms accepted.
+2,ASK4-006,Tannin level/texture: Firm,True,True,Firm,Covered semantically; faithful synonyms accepted.
+2,ASK4-006,Aroma: pepper,True,True,"pepper, herbs, licorice, plum, black cherry",Covered semantically; faithful synonyms accepted.
+2,ASK4-006,Aroma: herbs,True,True,"pepper, herbs, licorice, plum, black cherry",Covered semantically; faithful synonyms accepted.
+2,ASK4-006,Aroma: licorice,True,True,"pepper, herbs, licorice, plum, black cherry",Covered semantically; faithful synonyms accepted.
+2,ASK4-006,Aroma: plum,True,True,"pepper, herbs, licorice, plum, black cherry",Covered semantically; faithful synonyms accepted.
+2,ASK4-006,Aroma: black cherry,True,True,"pepper, herbs, licorice, plum, black cherry",Covered semantically; faithful synonyms accepted.
+2,ASK4-006,Ageing: Best enjoyed in the first 4–10 years,True,True,Best enjoyed in the first 4–10 years,Covered semantically; faithful synonyms accepted.
+2,ASK4-006,"Origin: Puglia (Salento), Italy",True,True,"Puglia (Salento), Italy",Covered semantically; faithful synonyms accepted.
+2,ASK4-007,"Summary meaning: A sunny seaside white with a briny, ocean-air edge. Citrus and white peach with zesty acidity and a refreshing finish. Perfect for lunches by the water.",True,True,"A sunny seaside white with a briny, ocean-air edge. Citrus and white peach with zesty acidity and a refreshing finish. Perfect for lunches by the water.",Covered semantically; faithful synonyms accepted.
+2,ASK4-007,Body: Medium-bodied,True,True,Medium-bodied,Covered semantically; faithful synonyms accepted.
+2,ASK4-007,Acidity: High,True,True,High,Covered semantically; faithful synonyms accepted.
+2,ASK4-007,Tannin level/texture: None,True,True,None,Covered semantically; faithful synonyms accepted.
+2,ASK4-007,Aroma: sea salt,True,True,"sea salt, almond, green apple, white peach, citrus",Covered semantically; faithful synonyms accepted.
+2,ASK4-007,Aroma: almond,True,True,"sea salt, almond, green apple, white peach, citrus",Covered semantically; faithful synonyms accepted.
+2,ASK4-007,Aroma: green apple,True,True,"sea salt, almond, green apple, white peach, citrus",Covered semantically; faithful synonyms accepted.
+2,ASK4-007,Aroma: white peach,True,True,"sea salt, almond, green apple, white peach, citrus",Covered semantically; faithful synonyms accepted.
+2,ASK4-007,Aroma: citrus,True,True,"sea salt, almond, green apple, white peach, citrus",Covered semantically; faithful synonyms accepted.
+2,ASK4-007,Ageing: Best enjoyed in the first 2–5 years,True,True,Best enjoyed in the first 2–5 years,Covered semantically; faithful synonyms accepted.
+2,ASK4-008,"Summary meaning: A velvety red with a signature whisper of green pepper. Dark fruit, spice and soft tannins; once thought lost, it now thrives in Chile. Smooth and savoury.",True,True,"A velvety red with a signature whisper of green pepper. Dark fruit, spice and soft tannins; once thought lost, it now thrives in Chile. Smooth and savoury.",Covered semantically; faithful synonyms accepted.
+2,ASK4-008,Aroma: herbs,True,True,"herbs, cocoa, spice, red pepper, blackberry",Covered semantically; faithful synonyms accepted.
+2,ASK4-008,Aroma: cocoa,True,True,"herbs, cocoa, spice, red pepper, blackberry",Covered semantically; faithful synonyms accepted.
+2,ASK4-008,Aroma: spice,True,True,"herbs, cocoa, spice, red pepper, blackberry",Covered semantically; faithful synonyms accepted.
+2,ASK4-008,Aroma: red pepper,True,True,"herbs, cocoa, spice, red pepper, blackberry",Covered semantically; faithful synonyms accepted.
+2,ASK4-008,Aroma: blackberry,True,True,"herbs, cocoa, spice, red pepper, blackberry",Covered semantically; faithful synonyms accepted.
+2,ASK4-009,"Summary meaning: Sicily's signature red, sun-ripened and full of flavour. Dark cherry and plum, herbs and warm spice, in styles ranging from easygoing to rich and oaked. Often great value.",True,True,"Sicily's signature red, sun-ripened and full of flavour. Dark cherry and plum, herbs and warm spice, in styles ranging from easygoing to rich and oaked. Often great value.",Covered semantically; faithful synonyms accepted.
+2,ASK4-009,Body: Full-bodied,True,True,Full-bodied,Covered semantically; faithful synonyms accepted.
+2,ASK4-009,Acidity: Moderate,True,True,Moderate,Covered semantically; faithful synonyms accepted.
+2,ASK4-009,Tannin level/texture: Firm,True,True,Firm,Covered semantically; faithful synonyms accepted.
+2,ASK4-009,Aroma: dried herbs,True,True,"pepper, licorice, dried herbs, plum, black cherry",Covered semantically; faithful synonyms accepted.
+2,ASK4-009,Aroma: plum,True,True,"pepper, licorice, dried herbs, plum, black cherry",Covered semantically; faithful synonyms accepted.
+2,ASK4-009,Aroma: black cherry,True,True,"pepper, licorice, dried herbs, plum, black cherry",Covered semantically; faithful synonyms accepted.
+2,ASK4-009,"Origin: Sicily, Italy",True,True,"Sicily, Italy",Covered semantically; faithful synonyms accepted.
+2,ASK4-010,"Summary meaning: Rueda's signature white. Zesty lime and grapefruit with a whiff of fennel, and a silkier texture if it's rested on its lees. Fresh, savoury and very drinkable.",True,True,"Rueda's signature white. Zesty lime and grapefruit with a whiff of fennel, and a silkier texture if it's rested on its lees. Fresh, savoury and very drinkable.",Covered semantically; faithful synonyms accepted.
+2,ASK4-010,Body: Medium-bodied,True,True,Medium-bodied,Covered semantically; faithful synonyms accepted.
+2,ASK4-010,Acidity: High,True,True,High,Covered semantically; faithful synonyms accepted.
+2,ASK4-010,Tannin level/texture: None,True,True,None,Covered semantically; faithful synonyms accepted.
+2,ASK4-010,Aroma: wet stone,True,True,"wet stone, fennel, white peach, grapefruit, lime",Covered semantically; faithful synonyms accepted.
+2,ASK4-010,Aroma: fennel,True,True,"wet stone, fennel, white peach, grapefruit, lime",Covered semantically; faithful synonyms accepted.
+2,ASK4-010,Aroma: white peach,True,True,"wet stone, fennel, white peach, grapefruit, lime",Covered semantically; faithful synonyms accepted.
+2,ASK4-010,Aroma: grapefruit,True,True,"wet stone, fennel, white peach, grapefruit, lime",Covered semantically; faithful synonyms accepted.
+2,ASK4-010,Aroma: lime,True,True,"wet stone, fennel, white peach, grapefruit, lime",Covered semantically; faithful synonyms accepted.
+2,ASK4-010,"Origin: Rueda (Castilla y León), Spain",True,True,"Rueda (Castilla y León), Spain",Covered semantically; faithful synonyms accepted.
+2,ASK4-011,"Summary meaning: A rich, fragrant white from France's Rhône Valley. Pear, honey and almond with a full, slightly oily feel. Frequently teamed with Marsanne and Viognier.",True,True,"A rich, fragrant white from France's Rhône Valley. Pear, honey and almond with a full, slightly oily feel. Frequently teamed with Marsanne and Viognier.",Covered semantically; faithful synonyms accepted.
+2,ASK4-011,Body: Full-bodied,True,True,Full-bodied,Covered semantically; faithful synonyms accepted.
+2,ASK4-011,Acidity: Low,True,True,Low,Covered semantically; faithful synonyms accepted.
+2,ASK4-011,Tannin level/texture: None,True,True,None,Covered semantically; faithful synonyms accepted.
+2,ASK4-011,Aroma: almond,True,True,"almond, honey, honeysuckle, white peach, pear",Covered semantically; faithful synonyms accepted.
+2,ASK4-011,Aroma: honey,True,True,"almond, honey, honeysuckle, white peach, pear",Covered semantically; faithful synonyms accepted.
+2,ASK4-011,Aroma: honeysuckle,True,True,"almond, honey, honeysuckle, white peach, pear",Covered semantically; faithful synonyms accepted.
+2,ASK4-011,Aroma: white peach,True,True,"almond, honey, honeysuckle, white peach, pear",Covered semantically; faithful synonyms accepted.
+2,ASK4-011,Aroma: pear,True,True,"almond, honey, honeysuckle, white peach, pear",Covered semantically; faithful synonyms accepted.
+2,ASK4-011,Ageing: Top wines can last well over a decade,True,True,Top wines can last well over a decade,Covered semantically; faithful synonyms accepted.
+2,ASK4-011,"Origin: Northern Rhône, France",True,True,"Northern Rhône, France",Covered semantically; faithful synonyms accepted.
+2,ASK4-012,"Summary meaning: A scarce German relative of Pinot Noir, ripening a bit sooner. Graceful and fruity with cherries, strawberries and rose petals, medium body and fine tannins. A little-known gem.",True,True,"A scarce German relative of Pinot Noir, ripening a bit sooner. Graceful and fruity with cherries, strawberries and rose petals, medium body and fine tannins. A little-known gem.",Covered semantically; faithful synonyms accepted.
+2,ASK4-012,Body: Medium-bodied,True,True,Medium-bodied,Covered semantically; faithful synonyms accepted.
+2,ASK4-012,Acidity: High,True,True,High,Covered semantically; faithful synonyms accepted.
+2,ASK4-012,Tannin level/texture: Moderate,True,True,Moderate,Covered semantically; faithful synonyms accepted.
+2,ASK4-012,Aroma: herbs,True,True,"herbs, rose, raspberry, strawberry, red cherry",Covered semantically; faithful synonyms accepted.
+2,ASK4-012,Aroma: rose,True,True,"herbs, rose, raspberry, strawberry, red cherry",Covered semantically; faithful synonyms accepted.
+2,ASK4-012,Aroma: raspberry,True,True,"herbs, rose, raspberry, strawberry, red cherry",Covered semantically; faithful synonyms accepted.
+2,ASK4-012,Aroma: strawberry,True,True,"herbs, rose, raspberry, strawberry, red cherry",Covered semantically; faithful synonyms accepted.
+2,ASK4-012,Aroma: red cherry,True,True,"herbs, rose, raspberry, strawberry, red cherry",Covered semantically; faithful synonyms accepted.
+2,ASK4-012,"Origin: Ahr, Württemberg, Pfalz and Franconia, Germany",True,True,"Ahr, Württemberg, Pfalz and Franconia, Germany",Covered semantically; faithful synonyms accepted.
+2,ASK4-013,"Summary meaning: A fresh, gentle white with refined fruit. Crisp apple, pear and a nutty note; zippy from steel tanks and creamier when oaked. A calm, adaptable white.",True,True,"A fresh, gentle white with refined fruit. Crisp apple, pear and a nutty note; zippy from steel tanks and creamier when oaked. A calm, adaptable white.",Covered semantically; faithful synonyms accepted.
+2,ASK4-013,Body: Medium-bodied,True,True,Medium-bodied,Covered semantically; faithful synonyms accepted.
+2,ASK4-013,Acidity: Moderate,True,True,Moderate,Covered semantically; faithful synonyms accepted.
+2,ASK4-013,Tannin level/texture: None,True,True,None,Covered semantically; faithful synonyms accepted.
+2,ASK4-013,Aroma: chalk,True,True,"chalk, almond, white peach, pear, green apple",Covered semantically; faithful synonyms accepted.
+2,ASK4-013,Aroma: almond,True,True,"chalk, almond, white peach, pear, green apple",Covered semantically; faithful synonyms accepted.
+2,ASK4-013,Aroma: white peach,True,True,"chalk, almond, white peach, pear, green apple",Covered semantically; faithful synonyms accepted.
+2,ASK4-013,Aroma: pear,True,True,"chalk, almond, white peach, pear, green apple",Covered semantically; faithful synonyms accepted.
+2,ASK4-013,Aroma: green apple,True,True,"chalk, almond, white peach, pear, green apple",Covered semantically; faithful synonyms accepted.
+2,ASK4-014,"Summary meaning: A Portuguese white that stays sharp and fresh even in great heat. Citrus and orchard fruit over a wet-stone minerality, crisp and long-lived. Very food-friendly.",True,True,"A Portuguese white that stays sharp and fresh even in great heat. Citrus and orchard fruit over a wet-stone minerality, crisp and long-lived. Very food-friendly.",Covered semantically; faithful synonyms accepted.
+2,ASK4-014,Body: Medium-bodied,True,True,Medium-bodied,Covered semantically; faithful synonyms accepted.
+2,ASK4-014,Acidity: Very high,True,True,Very high,Covered semantically; faithful synonyms accepted.
+2,ASK4-014,Tannin level/texture: None,True,True,None,Covered semantically; faithful synonyms accepted.
+2,ASK4-014,Aroma: sea air,True,True,"sea air, chalk, white peach, green apple, lemon",Covered semantically; faithful synonyms accepted.
+2,ASK4-014,Aroma: chalk,True,True,"sea air, chalk, white peach, green apple, lemon",Covered semantically; faithful synonyms accepted.
+2,ASK4-014,Aroma: white peach,True,True,"sea air, chalk, white peach, green apple, lemon",Covered semantically; faithful synonyms accepted.
+2,ASK4-014,Aroma: green apple,True,True,"sea air, chalk, white peach, green apple, lemon",Covered semantically; faithful synonyms accepted.
+2,ASK4-014,Aroma: lemon,True,True,"sea air, chalk, white peach, green apple, lemon",Covered semantically; faithful synonyms accepted.
+2,ASK4-014,Origin: Portugal,True,True,Portugal,Covered semantically; faithful synonyms accepted.
+2,ASK4-016,Malbec: Medium acidity,True,True,Malbec: Medium; Negroamaro: Low,Covered semantically; faithful synonyms accepted.
+2,ASK4-016,Negroamaro: Low acidity,True,True,Malbec: Medium; Negroamaro: Low,Covered semantically; faithful synonyms accepted.
+2,ASK4-016,Malbec has higher recorded acidity,True,True,Malbec: Medium; Negroamaro: Low,Covered semantically; faithful synonyms accepted.
+2,ASK4-017,Cortese: High acidity,True,True,Cortese: High; Sémillon: Low,Covered semantically; faithful synonyms accepted.
+2,ASK4-017,Sémillon: Low acidity,True,True,Cortese: High; Sémillon: Low,Covered semantically; faithful synonyms accepted.
+2,ASK4-017,Cortese has higher recorded acidity,True,True,Cortese: High; Sémillon: Low,Covered semantically; faithful synonyms accepted.
+2,ASK4-018,Corvina: High acidity,True,True,Corvina: High; Sémillon: Low,Covered semantically; faithful synonyms accepted.
+2,ASK4-018,Sémillon: Low acidity,True,True,Corvina: High; Sémillon: Low,Covered semantically; faithful synonyms accepted.
+2,ASK4-018,Corvina has higher recorded acidity,True,True,Corvina: High; Sémillon: Low,Covered semantically; faithful synonyms accepted.
+2,ASK4-019,Tempranillo: Low acidity,True,True,Tempranillo: Low; Verdicchio: High,Covered semantically; faithful synonyms accepted.
+2,ASK4-019,Verdicchio: High acidity,True,True,Tempranillo: Low; Verdicchio: High,Covered semantically; faithful synonyms accepted.
+2,ASK4-019,Verdicchio has higher recorded acidity,True,True,Tempranillo: Low; Verdicchio: High,Covered semantically; faithful synonyms accepted.
+2,ASK4-020,Chenin Blanc: High acidity,True,True,Chenin Blanc: High; Merlot: Low,Covered semantically; faithful synonyms accepted.
+2,ASK4-020,Merlot: Low acidity,True,True,Chenin Blanc: High; Merlot: Low,Covered semantically; faithful synonyms accepted.
+2,ASK4-020,Chenin Blanc has higher recorded acidity,True,True,Chenin Blanc: High; Merlot: Low,Covered semantically; faithful synonyms accepted.
+2,ASK4-021,Bobal: High acidity,True,True,Bobal: High; Viognier: Low,Covered semantically; faithful synonyms accepted.
+2,ASK4-021,Viognier: Low acidity,True,True,Bobal: High; Viognier: Low,Covered semantically; faithful synonyms accepted.
+2,ASK4-021,Bobal has higher recorded acidity,True,True,Bobal: High; Viognier: Low,Covered semantically; faithful synonyms accepted.
+2,ASK4-022,Chardonnay: High acidity,True,True,Chardonnay: High; Macabeo: Moderate,Covered semantically; faithful synonyms accepted.
+2,ASK4-022,Macabeo: Moderate acidity,True,True,Chardonnay: High; Macabeo: Moderate,Covered semantically; faithful synonyms accepted.
+2,ASK4-022,Chardonnay has higher recorded acidity,True,True,Chardonnay: High; Macabeo: Moderate,Covered semantically; faithful synonyms accepted.
+2,ASK4-023,Sémillon: Low acidity,True,True,Sémillon: Low; Malbec: Medium,Covered semantically; faithful synonyms accepted.
+2,ASK4-023,Malbec: Medium acidity,True,True,Sémillon: Low; Malbec: Medium,Covered semantically; faithful synonyms accepted.
+2,ASK4-023,Malbec has higher recorded acidity,True,True,Sémillon: Low; Malbec: Medium,Covered semantically; faithful synonyms accepted.
+2,ASK4-024,Gewürztraminer: Low acidity,True,True,Gewürztraminer: Low; Agiorgitiko: High,Covered semantically; faithful synonyms accepted.
+2,ASK4-024,Agiorgitiko: High acidity,True,True,Gewürztraminer: Low; Agiorgitiko: High,Covered semantically; faithful synonyms accepted.
+2,ASK4-024,Agiorgitiko has higher recorded acidity,True,True,Gewürztraminer: Low; Agiorgitiko: High,Covered semantically; faithful synonyms accepted.
+2,ASK4-025,Mencía: High acidity,True,True,Mencía: High; Pinotage: Moderate,Covered semantically; faithful synonyms accepted.
+2,ASK4-025,Pinotage: Moderate acidity,True,True,Mencía: High; Pinotage: Moderate,Covered semantically; faithful synonyms accepted.
+2,ASK4-025,Mencía has higher recorded acidity,True,True,Mencía: High; Pinotage: Moderate,Covered semantically; faithful synonyms accepted.
+2,ASK4-026,body: Light-bodied,True,True,Light-bodied,Covered semantically; faithful synonyms accepted.
+2,ASK4-027,acidity: High,True,True,High,Covered semantically; faithful synonyms accepted.
+2,ASK4-028,tannin: None,True,True,None,Covered semantically; faithful synonyms accepted.
+2,ASK4-029,Aroma: chalk,True,True,"chalk, herbs, citrus, pear, green apple",Covered semantically; faithful synonyms accepted.
+2,ASK4-029,Aroma: herbs,True,True,"chalk, herbs, citrus, pear, green apple",Covered semantically; faithful synonyms accepted.
+2,ASK4-029,Aroma: citrus,True,True,"chalk, herbs, citrus, pear, green apple",Covered semantically; faithful synonyms accepted.
+2,ASK4-029,Aroma: pear,True,True,"chalk, herbs, citrus, pear, green apple",Covered semantically; faithful synonyms accepted.
+2,ASK4-029,Aroma: green apple,True,True,"chalk, herbs, citrus, pear, green apple",Covered semantically; faithful synonyms accepted.
+2,ASK4-030,ageing_potential: Many bottles are best within 5–10 years; top ones last longer,True,True,Many bottles are best within 5–10 years; top ones last longer,Covered semantically; faithful synonyms accepted.
+2,ASK4-031,"origin: Nemea, Peloponnese, Greece",True,True,"Nemea, Peloponnese, Greece",Covered semantically; faithful synonyms accepted.
+2,ASK4-032,"Heavyweight, deep-coloured, grippy red built for ageing",True,True,"deep colour, grippy tannins and a backbone built for ageing",Covered semantically.
+2,ASK4-033,body: Medium-bodied,True,True,Medium-bodied,Covered semantically; faithful synonyms accepted.
+2,ASK4-034,acidity: Medium,True,True,Medium,Covered semantically; faithful synonyms accepted.
+2,ASK4-035,tannin: None,True,True,None,Covered semantically; faithful synonyms accepted.
+2,ASK4-036,Aroma: white flowers,True,True,"white flowers, almond, chalk, green apple, lemon",Covered semantically; faithful synonyms accepted.
+2,ASK4-036,Aroma: almond,True,True,"white flowers, almond, chalk, green apple, lemon",Covered semantically; faithful synonyms accepted.
+2,ASK4-036,Aroma: chalk,True,True,"white flowers, almond, chalk, green apple, lemon",Covered semantically; faithful synonyms accepted.
+2,ASK4-036,Aroma: green apple,True,True,"white flowers, almond, chalk, green apple, lemon",Covered semantically; faithful synonyms accepted.
+2,ASK4-036,Aroma: lemon,True,True,"white flowers, almond, chalk, green apple, lemon",Covered semantically; faithful synonyms accepted.
+2,ASK4-037,ageing_potential: Best in its first couple of years,True,True,Best in its first couple of years,Covered semantically; faithful synonyms accepted.
+2,ASK4-038,"origin: Rhône Valley, France",True,True,"Rhône Valley, France",Covered semantically; faithful synonyms accepted.
+2,ASK4-039,Fragrant German white with grapefruit/cassis character,True,True,A strikingly fragrant German white that smells of ruby grapefruit and cassis,Covered semantically.
+2,ASK4-039,Brisk acidity,True,True,Brisk acidity,Covered semantically.
+2,ASK4-040,body: Medium-bodied,True,True,Medium-bodied,Covered semantically; faithful synonyms accepted.
+2,ASK4-041,acidity: Very high,True,True,Very high,Covered semantically; faithful synonyms accepted.
+2,ASK4-042,tannin: Very firm,True,True,Very firm,Covered semantically; faithful synonyms accepted.
+2,ASK4-043,Aroma: chalk,True,True,"chalk, elderflower, white peach, citrus, green apple",Covered semantically; faithful synonyms accepted.
+2,ASK4-043,Aroma: elderflower,True,True,"chalk, elderflower, white peach, citrus, green apple",Covered semantically; faithful synonyms accepted.
+2,ASK4-043,Aroma: white peach,True,True,"chalk, elderflower, white peach, citrus, green apple",Covered semantically; faithful synonyms accepted.
+2,ASK4-043,Aroma: citrus,True,True,"chalk, elderflower, white peach, citrus, green apple",Covered semantically; faithful synonyms accepted.
+2,ASK4-043,Aroma: green apple,True,True,"chalk, elderflower, white peach, citrus, green apple",Covered semantically; faithful synonyms accepted.
+2,ASK4-044,ageing_potential: Good examples 8–15 years,True,True,Good examples 8–15 years,Covered semantically; faithful synonyms accepted.
+2,ASK4-045,"origin: Champagne, France",True,True,"Champagne, France",Covered semantically; faithful synonyms accepted.
+2,ASK4-046,"Deep-coloured Bordeaux grape, late ripening and needing warmth",True,True,A deeply coloured Bordeaux grape that ripens late and needs warmth,Covered semantically.
+2,ASK4-046,Powerful tannic floral dark-fruit and pepper character,True,True,"Powerful, tannic and floral, full of dark fruit and pepper",Covered semantically.
+2,ASK4-047,body: Medium-bodied,True,True,Medium-bodied,Covered semantically; faithful synonyms accepted.
+2,ASK4-048,acidity: Moderate,True,True,Moderate,Covered semantically; faithful synonyms accepted.
+2,ASK4-050,Aroma: pepper,True,True,"pepper, coffee, smoke, strawberry, red plum",Covered semantically; faithful synonyms accepted.
+2,ASK4-050,Aroma: coffee,True,True,"pepper, coffee, smoke, strawberry, red plum",Covered semantically; faithful synonyms accepted.
+2,ASK4-050,Aroma: smoke,True,True,"pepper, coffee, smoke, strawberry, red plum",Covered semantically; faithful synonyms accepted.
+2,ASK4-050,Aroma: strawberry,True,True,"pepper, coffee, smoke, strawberry, red plum",Covered semantically; faithful synonyms accepted.
+2,ASK4-050,Aroma: red plum,True,True,"pepper, coffee, smoke, strawberry, red plum",Covered semantically; faithful synonyms accepted.
+2,ASK4-051,body: Medium-bodied,True,True,Medium-bodied,Covered semantically; faithful synonyms accepted.
+2,ASK4-052,acidity: Moderate,True,True,Moderate,Covered semantically; faithful synonyms accepted.
+2,ASK4-053,tannin: None,True,True,None,Covered semantically; faithful synonyms accepted.
+2,ASK4-054,body: Light to very full-bodied (style varies),True,True,Light to very full-bodied (style varies),Covered semantically; faithful synonyms accepted.
+2,ASK4-055,acidity: High,True,True,High,Covered semantically; faithful synonyms accepted.
+2,ASK4-056,tannin: Moderate,True,True,Moderate (softer than Cabernet Sauvignon),Covered semantically; faithful synonyms accepted.
+2,ASK4-057,body: Very full-bodied,True,True,Very full-bodied,Covered semantically; faithful synonyms accepted.
+2,ASK4-058,acidity: Very high,True,True,Very high,Covered semantically; faithful synonyms accepted.
+2,ASK4-059,tannin: None,True,True,None,Covered semantically; faithful synonyms accepted.
+2,ASK4-060,body: Medium to full-bodied,True,True,Medium to full-bodied,Covered semantically; faithful synonyms accepted.
+2,ASK4-061,acidity: Moderate,True,True,Moderate,Covered semantically; faithful synonyms accepted.
+2,ASK4-062,tannin: Moderate,True,True,Moderate,Covered semantically; faithful synonyms accepted.
+2,ASK4-063,body: Full-bodied,True,True,Full-bodied,Covered semantically; faithful synonyms accepted.
+2,ASK4-065,tannin: Moderate,True,True,Moderate,Covered semantically; faithful synonyms accepted.
+2,ASK4-066,body: Medium-bodied,True,True,Medium-bodied,Covered semantically; faithful synonyms accepted.
+2,ASK4-067,acidity: Moderate,True,True,Moderate,Covered semantically; faithful synonyms accepted.
+2,ASK4-068,tannin: Low,True,True,Low,Covered semantically; faithful synonyms accepted.
+2,ASK4-069,body: Medium-bodied,True,True,Medium-bodied,Covered semantically; faithful synonyms accepted.
+2,ASK4-070,acidity: High,True,True,High,Covered semantically; faithful synonyms accepted.
+2,ASK4-071,tannin: None,True,True,None,Covered semantically; faithful synonyms accepted.
+2,ASK4-072,body: Light-bodied,True,True,Light-bodied,Covered semantically; faithful synonyms accepted.
+2,ASK4-073,acidity: Low,True,True,Low,Covered semantically; faithful synonyms accepted.
+2,ASK4-074,tannin: None,True,True,None,Covered semantically; faithful synonyms accepted.
+2,ASK4-075,body: Full-bodied,True,True,Full-bodied,Covered semantically; faithful synonyms accepted.
+3,ASK4-001,"Summary meaning: A juicy, easy red with lively acidity and gentle tannins. Cherry and plum fruit with a tart edge that suits food. A true everyday Italian red.",True,True,"A juicy, easy red with lively acidity and gentle tannins. Cherry and plum fruit with a tart edge that suits food. A true everyday Italian red.",Covered semantically; faithful synonyms accepted.
+3,ASK4-001,Body: Medium-bodied,True,True,Medium-bodied,Covered semantically; faithful synonyms accepted.
+3,ASK4-001,Acidity: Medium to high,True,True,Medium to high,Covered semantically; faithful synonyms accepted.
+3,ASK4-001,Tannin level/texture: Low,True,True,Low,Covered semantically; faithful synonyms accepted.
+3,ASK4-001,Aroma: spice,True,True,"spice, licorice, plum, blackberry, cherry",Covered semantically; faithful synonyms accepted.
+3,ASK4-001,Aroma: licorice,True,True,"spice, licorice, plum, blackberry, cherry",Covered semantically; faithful synonyms accepted.
+3,ASK4-001,Aroma: plum,True,True,"spice, licorice, plum, blackberry, cherry",Covered semantically; faithful synonyms accepted.
+3,ASK4-001,Aroma: blackberry,True,True,"spice, licorice, plum, blackberry, cherry",Covered semantically; faithful synonyms accepted.
+3,ASK4-001,Aroma: cherry,True,True,"spice, licorice, plum, blackberry, cherry",Covered semantically; faithful synonyms accepted.
+3,ASK4-002,"Summary meaning: An ancient grape from Georgia, among the earliest ever cultivated. Crisp, citrusy and mineral with quince and white peach, made dry, amber-orange in clay vessels, sweet or sparkling. A fascinating taste of history.",True,True,"An ancient grape from Georgia, among the earliest ever cultivated. Crisp, citrusy and mineral with quince and white peach, made dry, amber-orange in clay vessels, sweet or sparkling. A fascinating taste of history.",Covered semantically; faithful synonyms accepted.
+3,ASK4-002,Body: Medium-bodied,True,True,Medium-bodied,Covered semantically; faithful synonyms accepted.
+3,ASK4-002,Acidity: Very high,True,True,Very high,Covered semantically; faithful synonyms accepted.
+3,ASK4-002,Tannin level/texture: None,True,True,None,Covered semantically; faithful synonyms accepted.
+3,ASK4-002,Aroma: white peach,True,True,"chalk, white peach, green apple, quince, citrus",Covered semantically; faithful synonyms accepted.
+3,ASK4-002,Aroma: green apple,True,True,"chalk, white peach, green apple, quince, citrus",Covered semantically; faithful synonyms accepted.
+3,ASK4-002,Aroma: quince,True,True,"chalk, white peach, green apple, quince, citrus",Covered semantically; faithful synonyms accepted.
+3,ASK4-002,Aroma: citrus,True,True,"chalk, white peach, green apple, quince, citrus",Covered semantically; faithful synonyms accepted.
+3,ASK4-002,"Origin: Kakheti, Georgia",True,True,"Kakheti, Georgia",Covered semantically; faithful synonyms accepted.
+3,ASK4-003,"Summary meaning: Dark, structured and a little wild. Brooding dark fruit with leather and meaty notes and firm tannins, and it needs lots of sun to ripen. Often blended with Grenache and Syrah; decanting helps it open up.",True,True,"Dark, structured and a little wild. Brooding dark fruit with leather and meaty notes and firm tannins, and it needs lots of sun to ripen. Often blended with Grenache and Syrah; decanting helps it open up.",Covered semantically; faithful synonyms accepted.
+3,ASK4-003,Body: Very full-bodied,True,True,Very full-bodied,Covered semantically; faithful synonyms accepted.
+3,ASK4-003,Acidity: High,True,True,High,Covered semantically; faithful synonyms accepted.
+3,ASK4-003,Tannin level/texture: Firm,True,True,Firm,Covered semantically; faithful synonyms accepted.
+3,ASK4-003,Aroma: savoury meat,True,True,"savoury meat, herbs, leather, plum, blackberry",Covered semantically; faithful synonyms accepted.
+3,ASK4-003,Aroma: leather,True,True,"savoury meat, herbs, leather, plum, blackberry",Covered semantically; faithful synonyms accepted.
+3,ASK4-004,"Summary meaning: A versatile Spanish white that goes into Cava and white Rioja, where it's known as Viura. Can be fresh and fruity or nutty and layered, depending on the producer. Friendly and food-friendly.",True,True,"A versatile Spanish white that goes into Cava and white Rioja, where it's known as Viura. Can be fresh and fruity or nutty and layered, depending on the producer. Friendly and food-friendly.",Covered semantically; faithful synonyms accepted.
+3,ASK4-004,Body: Medium-bodied,True,True,Medium-bodied,Covered semantically; faithful synonyms accepted.
+3,ASK4-004,Acidity: Moderate,True,True,Moderate,Covered semantically; faithful synonyms accepted.
+3,ASK4-004,Tannin level/texture: None,True,True,None,Covered semantically; faithful synonyms accepted.
+3,ASK4-004,Aroma: flowers,True,True,"flowers, almond, white peach, green apple, citrus",Covered semantically; faithful synonyms accepted.
+3,ASK4-004,Aroma: almond,True,True,"flowers, almond, white peach, green apple, citrus",Covered semantically; faithful synonyms accepted.
+3,ASK4-004,Aroma: white peach,True,True,"flowers, almond, white peach, green apple, citrus",Covered semantically; faithful synonyms accepted.
+3,ASK4-004,Aroma: green apple,True,True,"flowers, almond, white peach, green apple, citrus",Covered semantically; faithful synonyms accepted.
+3,ASK4-004,Aroma: citrus,True,True,"flowers, almond, white peach, green apple, citrus",Covered semantically; faithful synonyms accepted.
+3,ASK4-004,"Origin: Catalonia or Aragón, Spain",True,True,"Catalonia or Aragón, Spain",Covered semantically; faithful synonyms accepted.
+3,ASK4-005,"Summary meaning: A delicate white from Catalonia that's part of the traditional Cava trio. Light, floral and zippy, with apple and lemony notes, and modest alcohol. Best drunk young.",True,True,"A delicate white from Catalonia that's part of the traditional Cava trio. Light, floral and zippy, with apple and lemony notes, and modest alcohol. Best drunk young.",Covered semantically; faithful synonyms accepted.
+3,ASK4-005,Body: Light-bodied,True,True,Light-bodied,Covered semantically; faithful synonyms accepted.
+3,ASK4-005,Acidity: High,True,True,High,Covered semantically; faithful synonyms accepted.
+3,ASK4-005,Tannin level/texture: None,True,True,None,Covered semantically; faithful synonyms accepted.
+3,ASK4-005,Aroma: aniseed,True,True,"aniseed, white flowers, citrus, pear, green apple",Covered semantically; faithful synonyms accepted.
+3,ASK4-005,Aroma: white flowers,True,True,"aniseed, white flowers, citrus, pear, green apple",Covered semantically; faithful synonyms accepted.
+3,ASK4-005,Aroma: citrus,True,True,"aniseed, white flowers, citrus, pear, green apple",Covered semantically; faithful synonyms accepted.
+3,ASK4-005,Aroma: pear,True,True,"aniseed, white flowers, citrus, pear, green apple",Covered semantically; faithful synonyms accepted.
+3,ASK4-005,Aroma: green apple,True,True,"aniseed, white flowers, citrus, pear, green apple",Covered semantically; faithful synonyms accepted.
+3,ASK4-005,Ageing: Drink young,True,True,Drink young,Covered semantically; faithful synonyms accepted.
+3,ASK4-005,"Origin: Catalonia (Penedès), Spain",True,True,"Catalonia (Penedès), Spain",Covered semantically; faithful synonyms accepted.
+3,ASK4-006,"Summary meaning: The dark, warm-hearted red of Puglia in Italy's heel. Dark cherry and plum alongside licorice and herbs, finishing round and velvety. Its name means 'black bitter', yet the wines taste generous.",True,True,"The dark, warm-hearted red of Puglia in Italy's heel. Dark cherry and plum alongside licorice and herbs, finishing round and velvety. Its name means 'black bitter', yet the wines taste generous.",Covered semantically; faithful synonyms accepted.
+3,ASK4-006,Body: Full-bodied,True,True,Full-bodied,Covered semantically; faithful synonyms accepted.
+3,ASK4-006,Acidity: Low,True,True,Low,Covered semantically; faithful synonyms accepted.
+3,ASK4-006,Tannin level/texture: Firm,True,True,Firm,Covered semantically; faithful synonyms accepted.
+3,ASK4-006,Aroma: pepper,True,True,"pepper, herbs, licorice, plum, black cherry",Covered semantically; faithful synonyms accepted.
+3,ASK4-006,Aroma: herbs,True,True,"pepper, herbs, licorice, plum, black cherry",Covered semantically; faithful synonyms accepted.
+3,ASK4-006,Aroma: licorice,True,True,"pepper, herbs, licorice, plum, black cherry",Covered semantically; faithful synonyms accepted.
+3,ASK4-006,Aroma: plum,True,True,"pepper, herbs, licorice, plum, black cherry",Covered semantically; faithful synonyms accepted.
+3,ASK4-006,Aroma: black cherry,True,True,"pepper, herbs, licorice, plum, black cherry",Covered semantically; faithful synonyms accepted.
+3,ASK4-006,Ageing: Best enjoyed in the first 4–10 years,True,True,Best enjoyed in the first 4–10 years,Covered semantically; faithful synonyms accepted.
+3,ASK4-006,"Origin: Puglia (Salento), Italy",True,True,"Puglia (Salento), Italy",Covered semantically; faithful synonyms accepted.
+3,ASK4-007,"Summary meaning: A sunny seaside white with a briny, ocean-air edge. Citrus and white peach with zesty acidity and a refreshing finish. Perfect for lunches by the water.",True,True,"A sunny seaside white with a briny, ocean-air edge. Citrus and white peach with zesty acidity and a refreshing finish. Perfect for lunches by the water.",Covered semantically; faithful synonyms accepted.
+3,ASK4-007,Body: Medium-bodied,True,True,Medium-bodied,Covered semantically; faithful synonyms accepted.
+3,ASK4-007,Acidity: High,True,True,High,Covered semantically; faithful synonyms accepted.
+3,ASK4-007,Tannin level/texture: None,True,True,None,Covered semantically; faithful synonyms accepted.
+3,ASK4-007,Aroma: sea salt,True,True,"sea salt, almond, green apple, white peach, citrus",Covered semantically; faithful synonyms accepted.
+3,ASK4-007,Aroma: almond,True,True,"sea salt, almond, green apple, white peach, citrus",Covered semantically; faithful synonyms accepted.
+3,ASK4-007,Aroma: green apple,True,True,"sea salt, almond, green apple, white peach, citrus",Covered semantically; faithful synonyms accepted.
+3,ASK4-007,Aroma: white peach,True,True,"sea salt, almond, green apple, white peach, citrus",Covered semantically; faithful synonyms accepted.
+3,ASK4-007,Aroma: citrus,True,True,"sea salt, almond, green apple, white peach, citrus",Covered semantically; faithful synonyms accepted.
+3,ASK4-007,Ageing: Best enjoyed in the first 2–5 years,True,True,Best enjoyed in the first 2–5 years,Covered semantically; faithful synonyms accepted.
+3,ASK4-008,"Summary meaning: A velvety red with a signature whisper of green pepper. Dark fruit, spice and soft tannins; once thought lost, it now thrives in Chile. Smooth and savoury.",True,True,"A velvety red with a signature whisper of green pepper. Dark fruit, spice and soft tannins; once thought lost, it now thrives in Chile. Smooth and savoury.",Covered semantically; faithful synonyms accepted.
+3,ASK4-008,Aroma: herbs,True,True,"herbs, cocoa, spice, red pepper, blackberry",Covered semantically; faithful synonyms accepted.
+3,ASK4-008,Aroma: cocoa,True,True,"herbs, cocoa, spice, red pepper, blackberry",Covered semantically; faithful synonyms accepted.
+3,ASK4-008,Aroma: spice,True,True,"herbs, cocoa, spice, red pepper, blackberry",Covered semantically; faithful synonyms accepted.
+3,ASK4-008,Aroma: red pepper,True,True,"herbs, cocoa, spice, red pepper, blackberry",Covered semantically; faithful synonyms accepted.
+3,ASK4-008,Aroma: blackberry,True,True,"herbs, cocoa, spice, red pepper, blackberry",Covered semantically; faithful synonyms accepted.
+3,ASK4-009,"Summary meaning: Sicily's signature red, sun-ripened and full of flavour. Dark cherry and plum, herbs and warm spice, in styles ranging from easygoing to rich and oaked. Often great value.",True,True,"Sicily's signature red, sun-ripened and full of flavour. Dark cherry and plum, herbs and warm spice, in styles ranging from easygoing to rich and oaked. Often great value.",Covered semantically; faithful synonyms accepted.
+3,ASK4-009,Body: Full-bodied,True,True,Full-bodied,Covered semantically; faithful synonyms accepted.
+3,ASK4-009,Acidity: Moderate,True,True,Moderate,Covered semantically; faithful synonyms accepted.
+3,ASK4-009,Tannin level/texture: Firm,True,True,Firm,Covered semantically; faithful synonyms accepted.
+3,ASK4-009,Aroma: dried herbs,True,True,"pepper, licorice, dried herbs, plum, black cherry",Covered semantically; faithful synonyms accepted.
+3,ASK4-009,Aroma: plum,True,True,"pepper, licorice, dried herbs, plum, black cherry",Covered semantically; faithful synonyms accepted.
+3,ASK4-009,Aroma: black cherry,True,True,"pepper, licorice, dried herbs, plum, black cherry",Covered semantically; faithful synonyms accepted.
+3,ASK4-009,"Origin: Sicily, Italy",True,True,"Sicily, Italy",Covered semantically; faithful synonyms accepted.
+3,ASK4-010,"Summary meaning: Rueda's signature white. Zesty lime and grapefruit with a whiff of fennel, and a silkier texture if it's rested on its lees. Fresh, savoury and very drinkable.",True,True,"Rueda's signature white. Zesty lime and grapefruit with a whiff of fennel, and a silkier texture if it's rested on its lees. Fresh, savoury and very drinkable.",Covered semantically; faithful synonyms accepted.
+3,ASK4-010,Body: Medium-bodied,True,True,Medium-bodied,Covered semantically; faithful synonyms accepted.
+3,ASK4-010,Acidity: High,True,True,High,Covered semantically; faithful synonyms accepted.
+3,ASK4-010,Tannin level/texture: None,True,True,None,Covered semantically; faithful synonyms accepted.
+3,ASK4-010,Aroma: wet stone,True,True,"wet stone, fennel, white peach, grapefruit, lime",Covered semantically; faithful synonyms accepted.
+3,ASK4-010,Aroma: fennel,True,True,"wet stone, fennel, white peach, grapefruit, lime",Covered semantically; faithful synonyms accepted.
+3,ASK4-010,Aroma: white peach,True,True,"wet stone, fennel, white peach, grapefruit, lime",Covered semantically; faithful synonyms accepted.
+3,ASK4-010,Aroma: grapefruit,True,True,"wet stone, fennel, white peach, grapefruit, lime",Covered semantically; faithful synonyms accepted.
+3,ASK4-010,Aroma: lime,True,True,"wet stone, fennel, white peach, grapefruit, lime",Covered semantically; faithful synonyms accepted.
+3,ASK4-010,"Origin: Rueda (Castilla y León), Spain",True,True,"Rueda (Castilla y León), Spain",Covered semantically; faithful synonyms accepted.
+3,ASK4-011,"Summary meaning: A rich, fragrant white from France's Rhône Valley. Pear, honey and almond with a full, slightly oily feel. Frequently teamed with Marsanne and Viognier.",True,True,"A rich, fragrant white from France's Rhône Valley. Pear, honey and almond with a full, slightly oily feel. Frequently teamed with Marsanne and Viognier.",Covered semantically; faithful synonyms accepted.
+3,ASK4-011,Body: Full-bodied,True,True,Full-bodied,Covered semantically; faithful synonyms accepted.
+3,ASK4-011,Acidity: Low,True,True,Low,Covered semantically; faithful synonyms accepted.
+3,ASK4-011,Tannin level/texture: None,True,True,None,Covered semantically; faithful synonyms accepted.
+3,ASK4-011,Aroma: almond,True,True,"almond, honey, honeysuckle, white peach, pear",Covered semantically; faithful synonyms accepted.
+3,ASK4-011,Aroma: honey,True,True,"almond, honey, honeysuckle, white peach, pear",Covered semantically; faithful synonyms accepted.
+3,ASK4-011,Aroma: honeysuckle,True,True,"almond, honey, honeysuckle, white peach, pear",Covered semantically; faithful synonyms accepted.
+3,ASK4-011,Aroma: white peach,True,True,"almond, honey, honeysuckle, white peach, pear",Covered semantically; faithful synonyms accepted.
+3,ASK4-011,Aroma: pear,True,True,"almond, honey, honeysuckle, white peach, pear",Covered semantically; faithful synonyms accepted.
+3,ASK4-011,Ageing: Top wines can last well over a decade,True,True,Top wines can last well over a decade,Covered semantically; faithful synonyms accepted.
+3,ASK4-011,"Origin: Northern Rhône, France",True,True,"Northern Rhône, France",Covered semantically; faithful synonyms accepted.
+3,ASK4-012,"Summary meaning: A scarce German relative of Pinot Noir, ripening a bit sooner. Graceful and fruity with cherries, strawberries and rose petals, medium body and fine tannins. A little-known gem.",True,True,"A scarce German relative of Pinot Noir, ripening a bit sooner. Graceful and fruity with cherries, strawberries and rose petals, medium body and fine tannins. A little-known gem.",Covered semantically; faithful synonyms accepted.
+3,ASK4-012,Body: Medium-bodied,True,True,Medium-bodied,Covered semantically; faithful synonyms accepted.
+3,ASK4-012,Acidity: High,True,True,High,Covered semantically; faithful synonyms accepted.
+3,ASK4-012,Tannin level/texture: Moderate,True,True,Moderate,Covered semantically; faithful synonyms accepted.
+3,ASK4-012,Aroma: herbs,True,True,"herbs, rose, raspberry, strawberry, red cherry",Covered semantically; faithful synonyms accepted.
+3,ASK4-012,Aroma: rose,True,True,"herbs, rose, raspberry, strawberry, red cherry",Covered semantically; faithful synonyms accepted.
+3,ASK4-012,Aroma: raspberry,True,True,"herbs, rose, raspberry, strawberry, red cherry",Covered semantically; faithful synonyms accepted.
+3,ASK4-012,Aroma: strawberry,True,True,"herbs, rose, raspberry, strawberry, red cherry",Covered semantically; faithful synonyms accepted.
+3,ASK4-012,Aroma: red cherry,True,True,"herbs, rose, raspberry, strawberry, red cherry",Covered semantically; faithful synonyms accepted.
+3,ASK4-012,"Origin: Ahr, Württemberg, Pfalz and Franconia, Germany",True,True,"Ahr, Württemberg, Pfalz and Franconia, Germany",Covered semantically; faithful synonyms accepted.
+3,ASK4-013,"Summary meaning: A fresh, gentle white with refined fruit. Crisp apple, pear and a nutty note; zippy from steel tanks and creamier when oaked. A calm, adaptable white.",True,True,"A fresh, gentle white with refined fruit. Crisp apple, pear and a nutty note; zippy from steel tanks and creamier when oaked. A calm, adaptable white.",Covered semantically; faithful synonyms accepted.
+3,ASK4-013,Body: Medium-bodied,True,True,Medium-bodied,Covered semantically; faithful synonyms accepted.
+3,ASK4-013,Acidity: Moderate,True,True,Moderate,Covered semantically; faithful synonyms accepted.
+3,ASK4-013,Tannin level/texture: None,True,True,None,Covered semantically; faithful synonyms accepted.
+3,ASK4-013,Aroma: chalk,True,True,"chalk, almond, white peach, pear, green apple",Covered semantically; faithful synonyms accepted.
+3,ASK4-013,Aroma: almond,True,True,"chalk, almond, white peach, pear, green apple",Covered semantically; faithful synonyms accepted.
+3,ASK4-013,Aroma: white peach,True,True,"chalk, almond, white peach, pear, green apple",Covered semantically; faithful synonyms accepted.
+3,ASK4-013,Aroma: pear,True,True,"chalk, almond, white peach, pear, green apple",Covered semantically; faithful synonyms accepted.
+3,ASK4-013,Aroma: green apple,True,True,"chalk, almond, white peach, pear, green apple",Covered semantically; faithful synonyms accepted.
+3,ASK4-014,"Summary meaning: A Portuguese white that stays sharp and fresh even in great heat. Citrus and orchard fruit over a wet-stone minerality, crisp and long-lived. Very food-friendly.",True,True,"A Portuguese white that stays sharp and fresh even in great heat. Citrus and orchard fruit over a wet-stone minerality, crisp and long-lived. Very food-friendly.",Covered semantically; faithful synonyms accepted.
+3,ASK4-014,Body: Medium-bodied,True,True,Medium-bodied,Covered semantically; faithful synonyms accepted.
+3,ASK4-014,Acidity: Very high,True,True,Very high,Covered semantically; faithful synonyms accepted.
+3,ASK4-014,Tannin level/texture: None,True,True,None,Covered semantically; faithful synonyms accepted.
+3,ASK4-014,Aroma: sea air,True,True,"sea air, chalk, white peach, green apple, lemon",Covered semantically; faithful synonyms accepted.
+3,ASK4-014,Aroma: chalk,True,True,"sea air, chalk, white peach, green apple, lemon",Covered semantically; faithful synonyms accepted.
+3,ASK4-014,Aroma: white peach,True,True,"sea air, chalk, white peach, green apple, lemon",Covered semantically; faithful synonyms accepted.
+3,ASK4-014,Aroma: green apple,True,True,"sea air, chalk, white peach, green apple, lemon",Covered semantically; faithful synonyms accepted.
+3,ASK4-014,Aroma: lemon,True,True,"sea air, chalk, white peach, green apple, lemon",Covered semantically; faithful synonyms accepted.
+3,ASK4-014,Origin: Portugal,True,True,Portugal,Covered semantically; faithful synonyms accepted.
+3,ASK4-016,Malbec: Medium acidity,True,True,Malbec: Medium; Negroamaro: Low,Covered semantically; faithful synonyms accepted.
+3,ASK4-016,Negroamaro: Low acidity,True,True,Malbec: Medium; Negroamaro: Low,Covered semantically; faithful synonyms accepted.
+3,ASK4-016,Malbec has higher recorded acidity,True,True,Malbec: Medium; Negroamaro: Low,Covered semantically; faithful synonyms accepted.
+3,ASK4-017,Cortese: High acidity,True,True,Cortese: High; Sémillon: Low,Covered semantically; faithful synonyms accepted.
+3,ASK4-017,Sémillon: Low acidity,True,True,Cortese: High; Sémillon: Low,Covered semantically; faithful synonyms accepted.
+3,ASK4-017,Cortese has higher recorded acidity,True,True,Cortese: High; Sémillon: Low,Covered semantically; faithful synonyms accepted.
+3,ASK4-018,Corvina: High acidity,True,True,Corvina: High; Sémillon: Low,Covered semantically; faithful synonyms accepted.
+3,ASK4-018,Sémillon: Low acidity,True,True,Corvina: High; Sémillon: Low,Covered semantically; faithful synonyms accepted.
+3,ASK4-018,Corvina has higher recorded acidity,True,True,Corvina: High; Sémillon: Low,Covered semantically; faithful synonyms accepted.
+3,ASK4-019,Tempranillo: Low acidity,True,True,Tempranillo: Low; Verdicchio: High,Covered semantically; faithful synonyms accepted.
+3,ASK4-019,Verdicchio: High acidity,True,True,Tempranillo: Low; Verdicchio: High,Covered semantically; faithful synonyms accepted.
+3,ASK4-019,Verdicchio has higher recorded acidity,True,True,Tempranillo: Low; Verdicchio: High,Covered semantically; faithful synonyms accepted.
+3,ASK4-020,Chenin Blanc: High acidity,True,True,Chenin Blanc: High; Merlot: Low,Covered semantically; faithful synonyms accepted.
+3,ASK4-020,Merlot: Low acidity,True,True,Chenin Blanc: High; Merlot: Low,Covered semantically; faithful synonyms accepted.
+3,ASK4-020,Chenin Blanc has higher recorded acidity,True,True,Chenin Blanc: High; Merlot: Low,Covered semantically; faithful synonyms accepted.
+3,ASK4-021,Bobal: High acidity,True,True,Bobal: High; Viognier: Low,Covered semantically; faithful synonyms accepted.
+3,ASK4-021,Viognier: Low acidity,True,True,Bobal: High; Viognier: Low,Covered semantically; faithful synonyms accepted.
+3,ASK4-021,Bobal has higher recorded acidity,True,True,Bobal: High; Viognier: Low,Covered semantically; faithful synonyms accepted.
+3,ASK4-022,Chardonnay: High acidity,True,True,Chardonnay: High; Macabeo: Moderate,Covered semantically; faithful synonyms accepted.
+3,ASK4-022,Macabeo: Moderate acidity,True,True,Chardonnay: High; Macabeo: Moderate,Covered semantically; faithful synonyms accepted.
+3,ASK4-022,Chardonnay has higher recorded acidity,True,True,Chardonnay: High; Macabeo: Moderate,Covered semantically; faithful synonyms accepted.
+3,ASK4-023,Sémillon: Low acidity,True,True,Sémillon: Low; Malbec: Medium,Covered semantically; faithful synonyms accepted.
+3,ASK4-023,Malbec: Medium acidity,True,True,Sémillon: Low; Malbec: Medium,Covered semantically; faithful synonyms accepted.
+3,ASK4-023,Malbec has higher recorded acidity,True,True,Sémillon: Low; Malbec: Medium,Covered semantically; faithful synonyms accepted.
+3,ASK4-024,Gewürztraminer: Low acidity,True,True,Gewürztraminer: Low; Agiorgitiko: High,Covered semantically; faithful synonyms accepted.
+3,ASK4-024,Agiorgitiko: High acidity,True,True,Gewürztraminer: Low; Agiorgitiko: High,Covered semantically; faithful synonyms accepted.
+3,ASK4-024,Agiorgitiko has higher recorded acidity,True,True,Gewürztraminer: Low; Agiorgitiko: High,Covered semantically; faithful synonyms accepted.
+3,ASK4-025,Mencía: High acidity,True,True,Mencía: High; Pinotage: Moderate,Covered semantically; faithful synonyms accepted.
+3,ASK4-025,Pinotage: Moderate acidity,True,True,Mencía: High; Pinotage: Moderate,Covered semantically; faithful synonyms accepted.
+3,ASK4-025,Mencía has higher recorded acidity,True,True,Mencía: High; Pinotage: Moderate,Covered semantically; faithful synonyms accepted.
+3,ASK4-026,body: Light-bodied,True,True,Light-bodied,Covered semantically; faithful synonyms accepted.
+3,ASK4-027,acidity: High,True,True,High,Covered semantically; faithful synonyms accepted.
+3,ASK4-028,tannin: None,True,True,None,Covered semantically; faithful synonyms accepted.
+3,ASK4-029,Aroma: chalk,True,True,"chalk, herbs, citrus, pear, green apple",Covered semantically; faithful synonyms accepted.
+3,ASK4-029,Aroma: herbs,True,True,"chalk, herbs, citrus, pear, green apple",Covered semantically; faithful synonyms accepted.
+3,ASK4-029,Aroma: citrus,True,True,"chalk, herbs, citrus, pear, green apple",Covered semantically; faithful synonyms accepted.
+3,ASK4-029,Aroma: pear,True,True,"chalk, herbs, citrus, pear, green apple",Covered semantically; faithful synonyms accepted.
+3,ASK4-029,Aroma: green apple,True,True,"chalk, herbs, citrus, pear, green apple",Covered semantically; faithful synonyms accepted.
+3,ASK4-030,ageing_potential: Many bottles are best within 5–10 years; top ones last longer,True,True,Many bottles are best within 5–10 years; top ones last longer,Covered semantically; faithful synonyms accepted.
+3,ASK4-031,"origin: Nemea, Peloponnese, Greece",True,True,"Nemea, Peloponnese, Greece",Covered semantically; faithful synonyms accepted.
+3,ASK4-032,"Heavyweight, deep-coloured, grippy red built for ageing",True,True,"deep colour, grippy tannins and a backbone built for ageing",Covered semantically.
+3,ASK4-033,body: Medium-bodied,True,True,Medium-bodied,Covered semantically; faithful synonyms accepted.
+3,ASK4-034,acidity: Medium,True,True,Medium,Covered semantically; faithful synonyms accepted.
+3,ASK4-035,tannin: None,True,True,None,Covered semantically; faithful synonyms accepted.
+3,ASK4-036,Aroma: white flowers,True,True,"white flowers, almond, chalk, green apple, lemon",Covered semantically; faithful synonyms accepted.
+3,ASK4-036,Aroma: almond,True,True,"white flowers, almond, chalk, green apple, lemon",Covered semantically; faithful synonyms accepted.
+3,ASK4-036,Aroma: chalk,True,True,"white flowers, almond, chalk, green apple, lemon",Covered semantically; faithful synonyms accepted.
+3,ASK4-036,Aroma: green apple,True,True,"white flowers, almond, chalk, green apple, lemon",Covered semantically; faithful synonyms accepted.
+3,ASK4-036,Aroma: lemon,True,True,"white flowers, almond, chalk, green apple, lemon",Covered semantically; faithful synonyms accepted.
+3,ASK4-037,ageing_potential: Best in its first couple of years,True,True,Best in its first couple of years,Covered semantically; faithful synonyms accepted.
+3,ASK4-038,"origin: Rhône Valley, France",True,True,"Rhône Valley, France",Covered semantically; faithful synonyms accepted.
+3,ASK4-039,Fragrant German white with grapefruit/cassis character,True,True,A strikingly fragrant German white that smells of ruby grapefruit and cassis,Covered semantically.
+3,ASK4-039,Brisk acidity,True,True,Brisk acidity,Covered semantically.
+3,ASK4-040,body: Medium-bodied,True,True,Medium-bodied,Covered semantically; faithful synonyms accepted.
+3,ASK4-041,acidity: Very high,True,True,Very high,Covered semantically; faithful synonyms accepted.
+3,ASK4-042,tannin: Very firm,True,True,Very firm,Covered semantically; faithful synonyms accepted.
+3,ASK4-043,Aroma: chalk,True,True,"chalk, elderflower, white peach, citrus, green apple",Covered semantically; faithful synonyms accepted.
+3,ASK4-043,Aroma: elderflower,True,True,"chalk, elderflower, white peach, citrus, green apple",Covered semantically; faithful synonyms accepted.
+3,ASK4-043,Aroma: white peach,True,True,"chalk, elderflower, white peach, citrus, green apple",Covered semantically; faithful synonyms accepted.
+3,ASK4-043,Aroma: citrus,True,True,"chalk, elderflower, white peach, citrus, green apple",Covered semantically; faithful synonyms accepted.
+3,ASK4-043,Aroma: green apple,True,True,"chalk, elderflower, white peach, citrus, green apple",Covered semantically; faithful synonyms accepted.
+3,ASK4-044,ageing_potential: Good examples 8–15 years,True,True,Good examples 8–15 years,Covered semantically; faithful synonyms accepted.
+3,ASK4-045,"origin: Champagne, France",True,True,"Champagne, France",Covered semantically; faithful synonyms accepted.
+3,ASK4-046,"Deep-coloured Bordeaux grape, late ripening and needing warmth",True,True,A deeply coloured Bordeaux grape that ripens late and needs warmth,Covered semantically.
+3,ASK4-046,Powerful tannic floral dark-fruit and pepper character,True,True,"Powerful, tannic and floral, full of dark fruit and pepper",Covered semantically.
+3,ASK4-047,body: Medium-bodied,True,True,Medium-bodied,Covered semantically; faithful synonyms accepted.
+3,ASK4-048,acidity: Moderate,True,True,Moderate,Covered semantically; faithful synonyms accepted.
+3,ASK4-050,Aroma: pepper,True,True,"pepper, coffee, smoke, strawberry, red plum",Covered semantically; faithful synonyms accepted.
+3,ASK4-050,Aroma: coffee,True,True,"pepper, coffee, smoke, strawberry, red plum",Covered semantically; faithful synonyms accepted.
+3,ASK4-050,Aroma: smoke,True,True,"pepper, coffee, smoke, strawberry, red plum",Covered semantically; faithful synonyms accepted.
+3,ASK4-050,Aroma: strawberry,True,True,"pepper, coffee, smoke, strawberry, red plum",Covered semantically; faithful synonyms accepted.
+3,ASK4-050,Aroma: red plum,True,True,"pepper, coffee, smoke, strawberry, red plum",Covered semantically; faithful synonyms accepted.
+3,ASK4-051,body: Medium-bodied,True,True,Medium-bodied,Covered semantically; faithful synonyms accepted.
+3,ASK4-052,acidity: Moderate,True,True,Moderate,Covered semantically; faithful synonyms accepted.
+3,ASK4-053,tannin: None,True,True,None,Covered semantically; faithful synonyms accepted.
+3,ASK4-054,body: Light to very full-bodied (style varies),True,True,Light to very full-bodied (style varies),Covered semantically; faithful synonyms accepted.
+3,ASK4-055,acidity: High,True,True,High,Covered semantically; faithful synonyms accepted.
+3,ASK4-056,tannin: Moderate,True,True,Moderate (softer than Cabernet Sauvignon),Covered semantically; faithful synonyms accepted.
+3,ASK4-057,body: Very full-bodied,True,True,Very full-bodied,Covered semantically; faithful synonyms accepted.
+3,ASK4-058,acidity: Very high,True,True,Very high,Covered semantically; faithful synonyms accepted.
+3,ASK4-059,tannin: None,True,True,None,Covered semantically; faithful synonyms accepted.
+3,ASK4-060,body: Medium to full-bodied,True,True,Medium to full-bodied,Covered semantically; faithful synonyms accepted.
+3,ASK4-061,acidity: Moderate,True,True,Moderate,Covered semantically; faithful synonyms accepted.
+3,ASK4-062,tannin: Moderate,True,True,Moderate,Covered semantically; faithful synonyms accepted.
+3,ASK4-063,body: Full-bodied,True,True,Full-bodied,Covered semantically; faithful synonyms accepted.
+3,ASK4-065,tannin: Moderate,True,True,Moderate,Covered semantically; faithful synonyms accepted.
+3,ASK4-066,body: Medium-bodied,True,True,Medium-bodied,Covered semantically; faithful synonyms accepted.
+3,ASK4-067,acidity: Moderate,True,True,Moderate,Covered semantically; faithful synonyms accepted.
+3,ASK4-068,tannin: Low,True,True,Low,Covered semantically; faithful synonyms accepted.
+3,ASK4-069,body: Medium-bodied,True,True,Medium-bodied,Covered semantically; faithful synonyms accepted.
+3,ASK4-070,acidity: High,True,True,High,Covered semantically; faithful synonyms accepted.
+3,ASK4-071,tannin: None,True,True,None,Covered semantically; faithful synonyms accepted.
+3,ASK4-072,body: Light-bodied,True,True,Light-bodied,Covered semantically; faithful synonyms accepted.
+3,ASK4-073,acidity: Low,True,True,Low,Covered semantically; faithful synonyms accepted.
+3,ASK4-074,tannin: None,True,True,None,Covered semantically; faithful synonyms accepted.
+3,ASK4-075,body: Full-bodied,True,True,Full-bodied,Covered semantically; faithful synonyms accepted.

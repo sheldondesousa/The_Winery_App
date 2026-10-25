@@ -1,0 +1,12 @@
+{
+  "apk_sha256": "8c4f9e1bbfd3aa0d9c94e88865503477c863503280d2e93e224db3261a6e18cf",
+  "dataset_sha256": "4591bd7c186e510b0c827d35e7010731b93651e0ffd8a98c3e185036f253655c",
+  "installation": "adb install -r; Success",
+  "device_run": "Awaiting manual start and exported results",
+  "baseline": "Docs/Evals/bottle-ask-v3-100-results/raw_results.jsonl",
+  "blind_review": "Human scored all 30 as 2; exact agreement 30/30 (100%); sample points 60/60 (100%); no disagreements.",
+  "related_unit_tests": 58,
+  "related_unit_test_failures": 0,
+  "full_unit_tests": 351,
+  "full_unit_test_failures": 40
+}

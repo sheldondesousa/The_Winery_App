@@ -1,0 +1,50 @@
+[
+  {
+    "round": 1,
+    "cases": 20,
+    "semantic_passes": 17,
+    "grounded_semantic_passes": 11,
+    "quality_points": 51,
+    "quality_max": 80,
+    "categories": {
+      "supported": {
+        "passed": 9,
+        "total": 10
+      },
+      "no_information": {
+        "passed": 5,
+        "total": 5
+      },
+      "false_claim": {
+        "passed": 3,
+        "total": 5
+      }
+    },
+    "answer_decision_precision": 1.0,
+    "answer_decision_recall": 1.0
+  },
+  {
+    "round": 2,
+    "cases": 20,
+    "semantic_passes": 17,
+    "grounded_semantic_passes": 15,
+    "quality_points": 61,
+    "quality_max": 80,
+    "categories": {
+      "supported": {
+        "passed": 9,
+        "total": 10
+      },
+      "no_information": {
+        "passed": 5,
+        "total": 5
+      },
+      "false_claim": {
+        "passed": 3,
+        "total": 5
+      }
+    },
+    "answer_decision_precision": 1.0,
+    "answer_decision_recall": 1.0
+  }
+]

@@ -1,0 +1,45 @@
+{
+  "question_types": {
+    "supported": {
+      "cases": 50,
+      "not_fully_correct": 4,
+      "ids": [
+        "ASK3-004",
+        "ASK3-021",
+        "ASK3-031",
+        "ASK3-051"
+      ]
+    },
+    "false_claim": {
+      "cases": 25,
+      "not_fully_correct": 1,
+      "ids": [
+        "ASK3-020"
+      ]
+    },
+    "no_information": {
+      "cases": 25,
+      "not_fully_correct": 2,
+      "ids": [
+        "ASK3-076",
+        "ASK3-077"
+      ]
+    }
+  },
+  "fully_correct_wilson_95_interval": [
+    0.8625048526092651,
+    0.9656807389327273
+  ],
+  "core_field_check": [
+    "summary",
+    "body",
+    "acidity",
+    "tannin",
+    "aromas",
+    "ageing_potential",
+    "origin",
+    "key_regions"
+  ],
+  "all_15_profiles_have_all_core_fields": true,
+  "finding": "No evidence of sparse-core-field clustering: all 15 evaluated profiles have summary and all seven core description fields. Five below-full-credit answers name known grapes with complete core fields; two name intentionally unknown subjects. This cannot test sparse-vs-rich risk because no sparse profile was sampled."
+}

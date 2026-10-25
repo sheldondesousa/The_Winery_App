@@ -1,0 +1,95 @@
+{
+  "run_id": "stage1-evalAB-1790923258659",
+  "stage": 1,
+  "label": "prompt=V2",
+  "passes_per_case": 1,
+  "shuffle_seed": 1790923258659,
+  "started_at_ms": 1790923258663,
+  "app_commit": "12640aa-dirty",
+  "device": "Google Pixel 10 Pro Fold",
+  "android_version": "17 (API 37)",
+  "gemma_model": {
+    "file": "gemma-4-E2B-it.litertlm",
+    "size_bytes": 2583085056,
+    "sha256": "ab7838cdfc8f77e54d8ca45eadceb20452d9f01e4bfade03e5dce27911b27e42"
+  },
+  "sampling": {
+    "call1_card_list": {
+      "top_k": 30,
+      "top_p": 0.85,
+      "temperature": 0.4
+    },
+    "call2_detail": {
+      "top_k": 30,
+      "top_p": 0.85,
+      "temperature": 0.35
+    }
+  },
+  "prompt_sha256": {
+    "chat_search_instruction.txt": "2dcfa4baa03bbe143d17d359f21a7b0f5a778459309948f71ff4e8bcbbefbf74",
+    "wine_detail_instruction.txt": "edb78ece27e524bdff902fa2cddc7716929b232fddc008a7a70136e5c00e1d86"
+  },
+  "cases": {
+    "A": 67,
+    "B": 100
+  },
+  "evalB_sha256": "44f7d3604417a8ca8d55ff08d29fdc96f9006a0d23e2b7f76c28f67818bbe897",
+  "evalA_sha256": "a5496b0cb21b767c83b1b017f2190c2acbed22264ab394b8b2c5130a7e30ccd6",
+  "logprobs": "not_available_in_stage_1",
+  "batches": [
+    {
+      "batch": 1,
+      "cases_done": 25,
+      "batch_ms": 188713,
+      "thermal_status": "none",
+      "battery_temp_c": 26.5
+    },
+    {
+      "batch": 2,
+      "cases_done": 50,
+      "batch_ms": 227275,
+      "thermal_status": "none",
+      "battery_temp_c": 29.8
+    },
+    {
+      "batch": 3,
+      "cases_done": 75,
+      "batch_ms": 187092,
+      "thermal_status": "none",
+      "battery_temp_c": 31.9
+    },
+    {
+      "batch": 4,
+      "cases_done": 100,
+      "batch_ms": 186943,
+      "thermal_status": "none",
+      "battery_temp_c": 33.3
+    },
+    {
+      "batch": 5,
+      "cases_done": 125,
+      "batch_ms": 184557,
+      "thermal_status": "none",
+      "battery_temp_c": 36.1
+    },
+    {
+      "batch": 6,
+      "cases_done": 150,
+      "batch_ms": 209353,
+      "thermal_status": "light",
+      "battery_temp_c": 37.1
+    },
+    {
+      "batch": 7,
+      "cases_done": 167,
+      "batch_ms": 147171,
+      "thermal_status": "light",
+      "battery_temp_c": 37.6
+    }
+  ],
+  "status": "finished",
+  "completed_cases": 167,
+  "elapsed_ms": 1331909,
+  "eval_a_payload_text_mismatches": 0,
+  "eval_b_known_facts_mismatches": 0
+}

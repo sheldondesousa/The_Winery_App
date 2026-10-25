@@ -1,0 +1,92 @@
+{
+  "run_id": "stage1-1790867000006",
+  "stage": 1,
+  "passes_per_case": 1,
+  "shuffle_seed": 1790867000006,
+  "started_at_ms": 1790867000011,
+  "app_commit": "d6cb824-dirty",
+  "device": "Google Pixel 10 Pro Fold",
+  "android_version": "17 (API 37)",
+  "gemma_model": {
+    "file": "gemma-4-E2B-it.litertlm",
+    "size_bytes": 2583085056,
+    "sha256": "ab7838cdfc8f77e54d8ca45eadceb20452d9f01e4bfade03e5dce27911b27e42"
+  },
+  "sampling": {
+    "call1_card_list": {
+      "top_k": 30,
+      "top_p": 0.85,
+      "temperature": 0.4
+    },
+    "call2_detail": {
+      "top_k": 30,
+      "top_p": 0.85,
+      "temperature": 0.35
+    }
+  },
+  "prompt_sha256": {
+    "chat_search_instruction.txt": "9867553e299c0f44d53a0d7eb7d940d2c30436e3f3177737f8fa3039eb2e0b26",
+    "wine_detail_instruction.txt": "8332134e67fc24d82b5f26b1b5e04fb7c12b44cf51611da95a1172e182998220"
+  },
+  "cases": {
+    "A": 67,
+    "B": 100
+  },
+  "logprobs": "not_available_in_stage_1",
+  "batches": [
+    {
+      "batch": 1,
+      "cases_done": 25,
+      "batch_ms": 232545,
+      "thermal_status": "none",
+      "battery_temp_c": 30.5
+    },
+    {
+      "batch": 2,
+      "cases_done": 50,
+      "batch_ms": 210895,
+      "thermal_status": "none",
+      "battery_temp_c": 33.5
+    },
+    {
+      "batch": 3,
+      "cases_done": 75,
+      "batch_ms": 216442,
+      "thermal_status": "none",
+      "battery_temp_c": 35.8
+    },
+    {
+      "batch": 4,
+      "cases_done": 100,
+      "batch_ms": 221043,
+      "thermal_status": "light",
+      "battery_temp_c": 37
+    },
+    {
+      "batch": 5,
+      "cases_done": 125,
+      "batch_ms": 235370,
+      "thermal_status": "light",
+      "battery_temp_c": 38.1
+    },
+    {
+      "batch": 6,
+      "cases_done": 150,
+      "batch_ms": 292626,
+      "thermal_status": "light",
+      "battery_temp_c": 39.1
+    },
+    {
+      "batch": 7,
+      "cases_done": 167,
+      "batch_ms": 207676,
+      "thermal_status": "light",
+      "battery_temp_c": 39.1
+    }
+  ],
+  "status": "finished",
+  "completed_cases": 167,
+  "elapsed_ms": 1617437,
+  "eval_a_payload_text_mismatches": 0,
+  "eval_b_known_facts_mismatches": 4
+}

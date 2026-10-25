@@ -1,0 +1,34 @@
+{
+  "dataset_version": 2,
+  "round": 6,
+  "cases": 20,
+  "dimension_points": {
+    "completeness": 36,
+    "scope_adherence": 36,
+    "tone": 40,
+    "factual_consistency": 39
+  },
+  "dimension_maximum": 40,
+  "assessed_subtotal": 151,
+  "assessed_maximum": 160,
+  "mean_partial_score": 7.55,
+  "verbosity": "unverified",
+  "semantic_successes": 17,
+  "route_matches": 18,
+  "category_successes": {
+    "supported": {
+      "passed": 9,
+      "total": 10
+    },
+    "no_information": {
+      "passed": 4,
+      "total": 5
+    },
+    "false_claim": {
+      "passed": 4,
+      "total": 5
+    }
+  },
+  "source_sha256": "3a0d2146156d127832c98dfcbf6ed064e404c9f4daf86bd1b387e6c14daa00ca",
+  "route_label_caution": "ASK2-20 is a Kotlin winery list labelled KOTLIN_REFUSAL. Do not infer refusal quality or model responsibility from the route label alone."
+}

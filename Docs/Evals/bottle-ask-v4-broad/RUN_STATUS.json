@@ -1,0 +1,37 @@
+{
+  "state": "COMPLETE",
+  "completed_runs": 3,
+  "planned_runs": 3,
+  "cases_per_run": 100,
+  "category_counts": {
+    "supported": 50,
+    "false_claim": 25,
+    "no_information": 25
+  },
+  "data_backed_cases": 75,
+  "known_varieties": 67,
+  "dataset_sha256": "2e7b5d29e2d968f63bfb2aee79db458b4d7d8c8194a6e8136d0ef3827c1cd707",
+  "prompt_sha256": "487e2e25daa165234c9e33d2a55b3c4f05f03850c578749cdde5f73f396e9906",
+  "validation": {
+    "tests": 24,
+    "failures": 0,
+    "errors": 0,
+    "debug_build": "SUCCESS",
+    "install": "adb install -r SUCCESS"
+  },
+  "blocker": null,
+  "execution": "Use debug screen: Run ASK v4: 100 questions \u00d7 3 runs. Three separate run files plus combined JSONL and manifest. Same production ASK path; fresh conversation per case; no instrumentation on physical phone.",
+  "timing": "first_word_ms recorded at first nonblank Gemma text update containing a letter/digit; elapsed_ms is total response time. Direct Kotlin responses have null first_word_ms.",
+  "knowledge_sha256": "e7b07adb40ee2003240412bf0a4b8f488effe9f5a0ef5fd2f2a5c85f89151a9d",
+  "data_change": "Syrah and Shiraz are the exact same grape variety. Added to summary and retrieval text before any v4 run.",
+  "batch": "bottle-ask-v4-batch-1792351768224",
+  "started": true,
+  "diagnostic_partial_excluded": [
+    "bottle-ask-v4-batch-1792351439401",
+    "bottle-ask-v4-batch-1792351667112"
+  ],
+  "attribution_logging": true,
+  "apk_sha256": "969c2cc06c0438891d6548cae28e995150bce9909aa5c883fd32f1ef45d3c089",
+  "total_responses": 300,
+  "semantic_grading": "ASSISTANT_REVIEW_COMPLETE_HUMAN_PENDING"
+}

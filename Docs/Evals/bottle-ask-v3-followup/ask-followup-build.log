@@ -1,0 +1,179 @@
+> Task :app:preBuild UP-TO-DATE
+> Task :app:preDebugBuild UP-TO-DATE
+> Task :app:generateDebugBuildConfig UP-TO-DATE
+> Task :app:generateDebugResources UP-TO-DATE
+> Task :app:packageDebugResources UP-TO-DATE
+> Task :app:processDebugNavigationResources UP-TO-DATE
+> Task :app:parseDebugLocalResources UP-TO-DATE
+> Task :app:generateDebugRFile UP-TO-DATE
+> Task :app:kspDebugKotlin UP-TO-DATE
+> Task :app:compileDebugKotlin UP-TO-DATE
+> Task :app:javaPreCompileDebug UP-TO-DATE
+> Task :app:compileDebugJavaWithJavac UP-TO-DATE
+> Task :app:checkDebugAarMetadata UP-TO-DATE
+> Task :app:mapDebugSourceSetPaths UP-TO-DATE
+> Task :app:compileDebugNavigationResources UP-TO-DATE
+> Task :app:mergeDebugResources UP-TO-DATE
+> Task :app:createDebugCompatibleScreenManifests UP-TO-DATE
+> Task :app:extractDeepLinksDebug UP-TO-DATE
+> Task :app:processDebugMainManifest UP-TO-DATE
+> Task :app:processDebugManifest UP-TO-DATE
+> Task :app:processDebugManifestForPackage UP-TO-DATE
+> Task :app:processDebugResources UP-TO-DATE
+> Task :app:bundleDebugClassesToRuntimeJar UP-TO-DATE
+> Task :app:bundleDebugClassesToCompileJar UP-TO-DATE
+> Task :app:kspDebugUnitTestKotlin UP-TO-DATE
+> Task :app:preDebugUnitTestBuild UP-TO-DATE
+> Task :app:compileDebugUnitTestKotlin UP-TO-DATE
+> Task :app:javaPreCompileDebugUnitTest UP-TO-DATE
+> Task :app:compileDebugUnitTestJavaWithJavac NO-SOURCE
+> Task :app:processDebugJavaRes UP-TO-DATE
+> Task :app:processDebugUnitTestJavaRes UP-TO-DATE
+
+> Task :app:testDebugUnitTest
+
+NoFixtureLeakTest > noBottleSelectedMeansNoBottleBlockInTheEvalBottleChat FAILED
+    java.lang.AssertionError at GrapeProfileInternalTest.kt:878
+
+WineReminderTest > reminderNamesTheWineAndRepeatsTheHonestyRuleInAFewLines FAILED
+    java.lang.AssertionError at GrapeProfileInternalTest.kt:200
+
+KaggleConversationResponderTest > kaggleMissPrefersCachedResultOverConcurrentLiveWeb FAILED
+    java.lang.RuntimeException at KaggleConversationResponderTest.kt:990
+
+KaggleConversationResponderTest > sharedCountryIsTheOnlyStructuredKaggleCriterion FAILED
+    java.lang.RuntimeException at KaggleConversationResponderTest.kt:534
+
+KaggleConversationResponderTest > naturalPositiveConfirmationsOpenTheEnthusiastDatabase FAILED
+    java.lang.RuntimeException at KaggleConversationResponderTest.kt:916
+
+KaggleConversationResponderTest > clarificationAnswersCarryIntoUpToThreeEnthusiastSuggestions FAILED
+    java.lang.RuntimeException at KaggleConversationResponderTest.kt:706
+
+KaggleConversationResponderTest > gemmaStaysListedAsLoadingWhenTheWebSearchQuestionIsPublishedMidTurn FAILED
+    java.lang.RuntimeException at SystemClock.java:-1
+        Caused by: java.lang.RuntimeException at KaggleConversationResponderTest.kt:217
+
+KaggleConversationResponderTest > enthusiastRequestUsesEveryCompleteCountryProvinceVarietyProfile FAILED
+    java.lang.RuntimeException at KaggleConversationResponderTest.kt:508
+
+KaggleConversationResponderTest > preferencesDrivenCacheHitKeepsDatabaseFirstPriorityOverGemma FAILED
+    java.lang.RuntimeException at SystemClock.java:-1
+        Caused by: java.lang.RuntimeException at KaggleConversationResponderTest.kt:114
+
+KaggleConversationResponderTest > threeGemmaCardsOfferKaggleThenKaggleCardsOfferBroaderWebSearch FAILED
+    java.lang.RuntimeException at KaggleConversationResponderTest.kt:674
+
+KaggleConversationResponderTest > roseClarificationThenEnthusiastRequestReturnsKaggleCards FAILED
+    java.lang.RuntimeException at KaggleConversationResponderTest.kt:610
+
+KaggleConversationResponderTest > yesQueriesKaggleForTheOriginalGemmaProfiles FAILED
+    java.lang.RuntimeException at KaggleConversationResponderTest.kt:484
+
+KaggleConversationResponderTest > webResultAlreadyCoveredByKaggleIsNotCachedAgain FAILED
+    java.lang.RuntimeException at KaggleConversationResponderTest.kt:1090
+
+KaggleConversationResponderTest > webSearchIsOnlyOfferedAsAFollowUpNotRunAutomatically FAILED
+    java.lang.RuntimeException at SystemClock.java:-1
+        Caused by: java.lang.RuntimeException at KaggleConversationResponderTest.kt:179
+
+KaggleConversationResponderTest > attributeFilteredKaggleMissStopsBeforeCacheAndWeb FAILED
+    java.lang.RuntimeException at KaggleConversationResponderTest.kt:352
+
+KaggleConversationResponderTest > preferencesDrivenCompletionQueriesKaggleFromRecordedPreferencesNotGemmaCandidates FAILED
+    java.lang.RuntimeException at SystemClock.java:-1
+        Caused by: java.lang.RuntimeException at KaggleConversationResponderTest.kt:80
+
+KaggleConversationResponderTest > exactKaggleMissTriesTheOriginalRequestBeforeExpandedGemmaCriteria FAILED
+    java.lang.RuntimeException at KaggleConversationResponderTest.kt:972
+
+KaggleConversationResponderTest > incompleteGemmaOutputUsesItsTwoSharedStructuredCriteria FAILED
+    java.lang.RuntimeException at KaggleConversationResponderTest.kt:952
+
+KaggleConversationResponderTest > sharedCountryAndProvinceAreBothUsedWithoutRequiringVariety FAILED
+    java.lang.RuntimeException at KaggleConversationResponderTest.kt:563
+
+KaggleConversationResponderTest > shortAffirmativeRepliesToTheWebSearchQuestionAllRunTheSearch FAILED
+    java.lang.RuntimeException at SystemClock.java:-1
+        Caused by: java.lang.RuntimeException at KaggleConversationResponderTest.kt:283
+
+KaggleConversationResponderTest > kaggleMissUsesTheSameCriteriaForWebSearch FAILED
+    java.lang.RuntimeException at KaggleConversationResponderTest.kt:648
+
+KaggleConversationResponderTest > webResultMatchesViaPhraseEvidenceWhenTheStructuredFieldIsUnresolved FAILED
+    java.lang.RuntimeException at SystemClock.java:-1
+        Caused by: java.lang.RuntimeException at KaggleConversationResponderTest.kt:1170
+
+KaggleConversationResponderTest > webResultNotMatchingTheRecordedContextIsNotCachedEvenIfFullyResolved FAILED
+    java.lang.RuntimeException at SystemClock.java:-1
+        Caused by: java.lang.RuntimeException at KaggleConversationResponderTest.kt:1134
+
+KaggleConversationResponderTest > gemmaAlwaysRunsAlongsideKaggleRegardlessOfOutcome FAILED
+    java.lang.RuntimeException at SystemClock.java:-1
+        Caused by: java.lang.RuntimeException at KaggleConversationResponderTest.kt:333
+
+KaggleConversationResponderTest > shortNegativeRepliesToTheWebSearchQuestionAllDeclineIt FAILED
+    java.lang.RuntimeException at SystemClock.java:-1
+        Caused by: java.lang.RuntimeException at KaggleConversationResponderTest.kt:309
+
+KaggleConversationResponderTest > completedCoverageImmediatelyStartsKaggleLookup FAILED
+    java.lang.RuntimeException at KaggleConversationResponderTest.kt:26
+
+KaggleConversationResponderTest > keywordFallbackResultsThatDontMatchTheRequestedCountryGetCloseAlternativesCopy FAILED
+    java.lang.RuntimeException at KaggleConversationResponderTest.kt:43
+
+KaggleConversationResponderTest > fullBodiedRedReachesKaggleKeywordsAfterStructuredProfilesMiss FAILED
+    java.lang.RuntimeException at KaggleConversationResponderTest.kt:585
+
+KaggleConversationResponderTest > webSearchFailureShowsARetryInsteadOfFallingThroughToTheModeChoiceApology FAILED
+    java.lang.RuntimeException at SystemClock.java:-1
+        Caused by: java.lang.RuntimeException at KaggleConversationResponderTest.kt:245
+
+KaggleConversationResponderTest > redAndBoldDefineKaggleCandidatePoolWhenGemmaHasNoUsableCards FAILED
+    java.lang.RuntimeException at KaggleConversationResponderTest.kt:855
+
+KaggleConversationResponderTest > fullerKaggleResultReplacesAValidSingleGemmaCard FAILED
+    java.lang.RuntimeException at KaggleConversationResponderTest.kt:1036
+
+KaggleConversationResponderTest > kaggleAndCacheMissQueryWebLast FAILED
+    java.lang.RuntimeException at KaggleConversationResponderTest.kt:1049
+
+GuidedSelectionStateTest > webSearchOnlyRunsWhenRequestedAndUsesTheSubmittedSelections FAILED
+    java.lang.RuntimeException at GuidedSelectionStateTest.kt:197
+
+GuidedSelectionStateTest > obsoleteResponseCannotReplaceNewResults FAILED
+    java.lang.RuntimeException at GuidedSelectionStateTest.kt:173
+
+GuidedSelectionStateTest > databaseFailureLooksEmptyAndDoesNotCancelExtendedDb FAILED
+    java.lang.RuntimeException at GuidedSelectionStateTest.kt:155
+
+GuidedSelectionStateTest > searchLoadsBothScoreTabsAndOpensOnTheTopTabWithTheSameSeedAndCriteria FAILED
+    java.lang.RuntimeException at GuidedSelectionStateTest.kt:70
+
+GuidedSelectionStateTest > moreLoadsTheNextTenAndKeepsTheFallbackRule FAILED
+    java.lang.RuntimeException at GuidedSelectionStateTest.kt:109
+
+GuidedSelectionStateTest > webSearchFailureShowsErrorAndANewSearchClearsIt FAILED
+    java.lang.RuntimeException at GuidedSelectionStateTest.kt:212
+
+GuidedSelectionStateTest > reviewsShowASkeletonStateWhileLoadingAndASecondSearchWaits FAILED
+    java.lang.RuntimeException at GuidedSelectionStateTest.kt:90
+
+GuidedSelectionStateTest > sortReordersLoadedReviewsByCountryOrVarietyAndKeepsRankingByDefault FAILED
+    java.lang.RuntimeException at GuidedSelectionStateTest.kt:135
+
+351 tests completed, 40 failed
+
+> Task :app:testDebugUnitTest FAILED
+
+FAILURE: Build failed with an exception.
+
+* What went wrong:
+Execution failed for task ':app:testDebugUnitTest'.
+> There were failing tests. See the report at: file:///Users/sheldondesousa/Projects/The_Winery_App/app/build/reports/tests/testDebugUnitTest/index.html
+
+* Try:
+> Run with --scan to get full insights from a Build Scan (powered by Develocity).
+
+BUILD FAILED in 11s
+28 actionable tasks: 1 executed, 27 up-to-date

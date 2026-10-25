@@ -1,0 +1,29 @@
+{
+  "round": 4,
+  "cases": 20,
+  "semantic_passes": 19,
+  "grounded_semantic_passes": 17,
+  "quality_points": 67,
+  "quality_max": 80,
+  "categories": {
+    "supported": {
+      "passed": 9,
+      "total": 10
+    },
+    "no_information": {
+      "passed": 5,
+      "total": 5
+    },
+    "false_claim": {
+      "passed": 5,
+      "total": 5
+    }
+  },
+  "answer_decision_precision": 1.0,
+  "answer_decision_recall": 1.0,
+  "max_characters": 305,
+  "within_1000_characters": 20,
+  "within_5_sentences": 20,
+  "median_gemma_ms": 4085,
+  "source_sha256": "41444d02c213b27ce63f4a217756d7c4a1e5c9d2cb9dcc61d089540647f11afd"
+}
