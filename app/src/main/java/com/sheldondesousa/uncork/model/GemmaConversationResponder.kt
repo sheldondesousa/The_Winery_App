@@ -63,6 +63,9 @@ class GemmaConversationResponder(
     internal var lastRoute: String? = null
         private set
 
+    /** The message last sent for a critic-review summary; read by the debug eval runner. */
+    internal var lastCriticSummaryRequest: String? = null
+
     /** Evaluation provenance only: distinguish model text from the app's final checks. */
     internal data class WineReplyAudit(
         val initialModelText: String,
@@ -200,7 +203,7 @@ class GemmaConversationResponder(
         suspend fun messageFor(): String {
             // The first call reuses the lookup above, so what it adds is not marked as sent twice.
             val extra = (firstLookup?.also { firstLookup = null } ?: runCatching { curiousExtras?.lookup(query) }.getOrNull())?.context
-            return if (extra.isNullOrBlank()) query else "<more_context>\n$extra\n</more_context>\nThe user says: $query"
+            return if (extra.isNullOrBlank()) query else "<more_context>\n$extra\n</more_context>\n${WineFactsNote.MORE_CONTEXT_RULE}\nThe user says: $query"
         }
         suspend fun streamFrom(conversation: Conversation, message: String): String {
             val requestStartedAt = SystemClock.elapsedRealtime()
@@ -391,7 +394,6 @@ class GemmaConversationResponder(
             ConversationConfig(
                 systemInstruction = Contents.of(curiousChatInstruction),
                 samplerConfig = SamplerConfig(topK = 40, topP = 0.90, temperature = 0.5),
-                maxOutputToken = 256,
             ),
         )
         val answer = try {
@@ -745,9 +747,11 @@ class GemmaConversationResponder(
         val reviews = BottleReviews.pick(BottleReviews.split(card.reviewSummary))
         if (reviews.size < 2) return@withContext null
         val request = buildString {
+            appendLine("Summarise and offer a balanced perspective of the reviews.")
             appendLine("Wine: ${card.name} (${card.variety}, ${card.country})")
             reviews.forEachIndexed { index, text -> appendLine("${index + 1}. $text") }
         }
+        lastCriticSummaryRequest = request
         requestMutex.withLock {
             val conversation = ensureEngine().createConversation(
                 ConversationConfig(
@@ -924,7 +928,9 @@ class GemmaConversationResponder(
         private suspend fun facts(): String = factsNote ?: factsProvider().also { factsNote = it }
 
         // With no bottle selected there are no facts, and no bottle block is sent at all (not even an empty heading).
-        private suspend fun factsBlock(): String = facts().takeIf { it.isNotBlank() }?.let { "$it\n\n" }.orEmpty()
+        // The conflicting-claim rule follows the facts too, unless a <more_context> block (which carries it) comes right after.
+        private suspend fun factsBlock(withRule: Boolean = true): String =
+            facts().takeIf { it.isNotBlank() }?.let { "$it\n${if (withRule) WineFactsNote.CONFLICT_RULE + "\n" else ""}\n" }.orEmpty()
 
         // A rough running estimate (about 4 characters per token) of how much of the context window this chat has
         // used: the rules, every message sent and every reply. The runtime does not report real token counts.
@@ -1003,11 +1009,11 @@ class GemmaConversationResponder(
                 onUpdate(ConversationStreamUpdate(text = refusal, isGemmaConversationOutput = false))
                 return refusal
             }
-            val extra = found?.context?.let { "<more_context>\n$it\n</more_context>\n" }.orEmpty()
+            val extra = found?.context?.let { "<more_context>\n$it\n</more_context>\n${WineFactsNote.MORE_CONTEXT_RULE}\n" }.orEmpty()
             val resurfaceFacts = factsSent && turnsSinceFacts >= RESURFACE_FACTS_AFTER_TURNS && WineFactsNote.refersToOpenBottle(query, bottleName)
             if (resurfaceFacts) logFlow("Question returns to the open bottle after $turnsSinceFacts turns; sending its facts again")
             val message = when {
-                !factsSent || resurfaceFacts -> "${factsBlock()}${extra}The user says: $query\n\n${WineFactsNote.TURN_REMINDER}"
+                !factsSent || resurfaceFacts -> "${factsBlock(withRule = extra.isBlank())}${extra}The user says: $query\n\n${WineFactsNote.TURN_REMINDER}"
                 reminder.isNotBlank() -> "$reminder\n${extra}The user says: $query\n\n${WineFactsNote.TURN_REMINDER}"
                 else -> "$extra$query"
             }
@@ -1062,8 +1068,8 @@ class GemmaConversationResponder(
                 ensureEngine().createConversation(
                     ConversationConfig(
                         systemInstruction = Contents.of(wineDiscussionInstruction),
-                        samplerConfig = SamplerConfig(topK = 40, topP = 0.90, temperature = 0.5),
-                        maxOutputToken = 512,
+                        // The same tighter sampling as the detail screen: fewer wrong picks inside rare names ("Fronsac", "Penedès").
+                        samplerConfig = SamplerConfig(topK = DETAIL_TOP_K, topP = DETAIL_TOP_P, temperature = DETAIL_TEMPERATURE),
                     ),
                 ).also { conversation = it }
             }
@@ -1085,7 +1091,6 @@ class GemmaConversationResponder(
                 ConversationConfig(
                     systemInstruction = Contents.of(curiousChatInstruction),
                     samplerConfig = SamplerConfig(topK = 40, topP = 0.90, temperature = 0.5),
-                    maxOutputToken = 512,
                 ),
             )
             curiousConversation = initializedConversation

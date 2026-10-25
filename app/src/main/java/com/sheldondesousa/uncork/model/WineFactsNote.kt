@@ -138,6 +138,22 @@ object WineFactsNote {
         return "Bottle: $about"
     }
 
+    /**
+     * Whenever the app supplies context and does not decline itself: correct a claim that conflicts with the facts. Only a claim
+     * ("isn't it", "am I right", "I believe", "someone told me") counts; an open question such as "how grippy is it" is just answered.
+     */
+    const val CONFLICT_RULE =
+        "Unless you are declining because the information is not there: only when the user states a claim (for example \"isn't it\", \"am I right\", " +
+            "\"I believe\", \"someone told me\") that conflicts with the facts given, start with \"Not quite,\" then give the relevant facts. " +
+            "An open question with no claim is just answered from the facts, without \"Not quite,\"."
+
+    /** Sent right after every <more_context> block: stick to what the app gave, and correct a conflicting claim. */
+    const val MORE_CONTEXT_RULE =
+        "Use only the information inside <more_context>. Do not invent facts beyond these. " +
+            "Unless you are declining because the information is not there: only when the user states a claim (for example \"isn't it\", \"am I right\", " +
+            "\"I believe\", \"someone told me\") that conflicts with the facts in <more_context>, start with \"Not quite,\" then give the relevant facts. " +
+            "An open question with no claim is just answered from the facts, without \"Not quite,\"."
+
     /** The rules that matter most, sent after every question so they are the last thing Gemma reads. */
     const val TURN_REMINDER =
         "[Reminder: Your source of truth is the bottle details and <more_context>. If a question asks for something not present, politely say " +
@@ -353,7 +369,8 @@ object WineFactsNote {
         }
         appendLine(
             "Wine_Production (how $grape is made in $where, from the app's French wine production notes; these are the only " +
-                "production facts available, so for a step not listed say it is not recorded rather than guessing; \"Varies by producer\" means producers differ)",
+                "production facts available, so for a step not listed say it is not recorded rather than guessing. The [bracketed tags] are for reference only: " +
+                "do not repeat them, and do not say a step is common or varies by producer unless the fact itself says so)",
         )
         resolved.facts.forEach { fact ->
             val origin = if (fact.inherited) " (general to ${fact.from})" else ""

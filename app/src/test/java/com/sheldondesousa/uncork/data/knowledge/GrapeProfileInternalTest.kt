@@ -1062,17 +1062,17 @@ class ProductionInKotlinTest {
 
     @Test fun aGrapeWithNoProductionNotesGetsTheAppsOwnSorry() = kotlinx.coroutines.runBlocking {
         val found = extras().lookup("How is Pinot Noir made in Burgundy?")
-        assertEquals("I'm sorry, I do not have information on how Pinot Noir is made in Burgundy.", found.refusal)
+        assertEquals("I'm sorry, I do not have production information for Pinot Noir. My knowledge is restricted to Merlot in Bordeaux and Chardonnay in Burgundy.", found.refusal)
         assertNull(found.context)
-        assertEquals("I'm sorry, I do not have information on how Syrah is made.", extras().lookup("How is Syrah made?").refusal)
+        assertEquals("I'm sorry, I do not have production information for Syrah. My knowledge is restricted to Merlot in Bordeaux and Chardonnay in Burgundy.", extras().lookup("How is Syrah made?").refusal)
     }
 
     @Test fun notesForAnotherPlaceAreOfferedFromTheData() = kotlinx.coroutines.runBlocking {
         val merlot = extras().lookup("How is Merlot made in Burgundy?")
-        assertEquals("I only have production notes for Merlot in Bordeaux, not Burgundy. Would you like to hear about Merlot in Bordeaux?", merlot.refusal)
+        assertEquals("I'm sorry, I do not have production information for Merlot. My knowledge is restricted to Merlot in Bordeaux and Chardonnay in Burgundy.", merlot.refusal)
         val chardonnay = extras().lookup("How is Chardonnay made in Bordeaux?")
-        assertEquals("I only have production notes for Chardonnay in Burgundy, not Bordeaux. Would you like to hear about Chardonnay in Burgundy?", chardonnay.refusal)
-        assertTrue(extras().lookup("How is Chardonnay made in Champagne?").refusal!!.contains("not Champagne"))
+        assertEquals("I'm sorry, I do not have production information for Chardonnay. My knowledge is restricted to Merlot in Bordeaux and Chardonnay in Burgundy.", chardonnay.refusal)
+        assertEquals("I'm sorry, I do not have production information for Chardonnay. My knowledge is restricted to Merlot in Bordeaux and Chardonnay in Burgundy.", extras().lookup("How is Chardonnay made in Champagne?").refusal)
     }
 
     @Test fun noPlaceNamedStillAsksWhichRegion() = kotlinx.coroutines.runBlocking {
@@ -1382,6 +1382,29 @@ class OpinionWordCheckTest {
         assertTrue(context.contains(fallback.substringBefore('.')))
     }
 
+    @Test fun aProductionQuestionGetsOnlyTheNotesForTheStepItNames() = kotlinx.coroutines.runBlocking {
+        suspend fun steps(question: String) = extras().lookup(question).context!!.lines().filter { it.startsWith("- ") && "]: " in it }.map { it.substringBefore(" [").removePrefix("- ") }
+        assertEquals(listOf("Sorting"), steps("Are Merlot grapes sorted before fermentation in Bordeaux?"))
+        assertEquals(listOf("Clarification"), steps("What happens to the Chardonnay juice before fermentation in Burgundy?"))
+        assertEquals(listOf("Fermentation"), steps("How is Merlot fermented in Bordeaux?"))
+        assertEquals(listOf("Maceration"), steps("Is Merlot fermented with its skins in Bordeaux?").filter { it == "Maceration" })
+        assertEquals(listOf("Malolactic fermentation"), steps("Is malolactic fermentation used for Merlot in Bordeaux?"))
+        assertEquals(listOf("Lees"), steps("Is lees stirring used for Chardonnay in Burgundy?"))
+        assertEquals(listOf("Destemming and crushing"), steps("Are Merlot grapes destemmed in Bordeaux?"))
+        assertEquals(listOf("Role of the grape"), steps("What role does Merlot play in Bordeaux?"))
+        assertEquals(listOf("Style"), steps("What styles of Merlot are made in Bordeaux?"))
+    }
+
+    @Test fun aProductionQuestionNamingNoStepGetsTheWholeNote() = kotlinx.coroutines.runBlocking {
+        val lines = extras().lookup("How is Merlot made in Bordeaux?").context!!.lines().filter { it.startsWith("- ") && "]: " in it }
+        assertEquals(10, lines.size)
+    }
+
+    @Test fun theProductionBlockSaysTheTagsAreForReferenceOnly() = kotlinx.coroutines.runBlocking {
+        val context = extras().lookup("Is lees stirring used for Chardonnay in Burgundy?").context!!
+        assertTrue(context.contains("The [bracketed tags] are for reference only"))
+    }
+
     @Test fun pr07FallsBackToExactlyWhatTheNotesSay() = kotlinx.coroutines.runBlocking {
         val context = extras().lookup("What does lees stirring mean in Chardonnay making?").context!!
         val fallback = ReplyCheck.factsFallback(context)!!
@@ -1395,5 +1418,50 @@ class OpinionWordCheckTest {
             assertTrue(name, text.contains("You may rephrase them in simple words, but do not add where something is used, how it is done, how famous or good it is, or any comparison"))
             assertTrue(name, text.contains("If the context gives one short fact, give one short sentence."))
         }
+    }
+}
+
+
+/** The words that bring in the production notes must not also bring in another context block. */
+class ProductionAliasOverlapTest {
+    private val productionWords: Set<String> =
+        (ProductionIntent.HOW_VERBS + ProductionIntent.TERMS + ProductionIntent.ROLE_OR_STYLE_WORDS + com.sheldondesousa.uncork.model.WineAskExtras.STEP_WORDS.keys).toSet()
+
+    @Test fun noProductionWordBringsInAnotherBlock() {
+        productionWords.forEach { w ->
+            listOf(w, "it $w").forEach { probe ->
+                assertFalse("$probe -> ageing field", com.sheldondesousa.uncork.model.AgeingIntent.asksAboutAgeing(probe))
+                assertFalse("$probe -> wineries", com.sheldondesousa.uncork.model.WineryIntent.asksAboutWineries(probe))
+                assertFalse("$probe -> a winery's wines", com.sheldondesousa.uncork.model.WineryWinesIntent.asksAboutWines(probe))
+                assertFalse("$probe -> reviews", ReviewIntent.asksForReviews(probe))
+                assertFalse("$probe -> grape description", com.sheldondesousa.uncork.model.GrapeIntent.asksToDescribe(probe))
+                assertNull("$probe -> unanswerable", com.sheldondesousa.uncork.model.UnanswerableIntent.missingData(probe))
+            }
+        }
+    }
+
+    @Test fun theWordsAnotherBlockOwnsStayOutOfProduction() {
+        // "make" and "produce" are production only after "how" (HOW_ONLY_VERBS), never on their own.
+        listOf("make", "makes", "produce", "produces", "aged", "ageing", "aging", "age").forEach { w ->
+            assertFalse(w, w in productionWords)
+        }
+        assertFalse(ProductionIntent.asksHowMade("How is Merlot aged?"))
+        assertTrue(ProductionIntent.asksHowMade("How do they make Merlot?"))
+        assertFalse(com.sheldondesousa.uncork.model.WineryWinesIntent.asksAboutWines("How do they make Merlot?"))
+        assertTrue(ProductionIntent.asksHowMade("How is Merlot made?"))
+    }
+
+    @Test fun howIsAndWhatIsWithMadeOrProducedAreProduction() {
+        listOf("How do they make Merlot?", "How does a winery produce Chardonnay?", "How is Merlot made?", "How is Chardonnay produced in Burgundy?", "What is Merlot made from?", "What is Chardonnay produced from in Burgundy?")
+            .forEach { assertTrue(it, ProductionIntent.asksHowMade(it)) }
+    }
+
+    @Test fun whereIsTheyAndAWineryNameBelongToTheWinery() {
+        listOf("Where is Merlot made?", "What wines do they make?", "What other wines does Château Margaux produce?", "How is the wine made by this winery?")
+            .forEach { assertFalse(it, ProductionIntent.asksHowMade(it)) }
+        assertTrue(com.sheldondesousa.uncork.model.WineryWinesIntent.asksAboutWines("What wines do they make?"))
+        assertFalse(ProductionIntent.asksHowMade("What is made by Château Margaux?", namesWinery = true))
+        // A production term still counts beside a winery.
+        assertTrue(ProductionIntent.asksHowMade("Does Château Margaux use oak?", namesWinery = true))
     }
 }
