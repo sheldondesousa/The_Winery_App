@@ -15,7 +15,8 @@ class ChatFlowTest {
         assertEquals("France", canonicalCountry("French"))
         assertEquals("Bordeaux", canonicalProvince("bordeaux"))
         assertEquals("Full-Bodied", canonicalBody("rich"))
-        assertEquals("Smooth", canonicalTannin("silky"))
+        assertNull(canonicalTannin("silky"))
+        assertEquals("High", canonicalTannin("very firm"))
         assertEquals("Crisp", canonicalAcidity("fresh acid"))
         assertEquals("Off-Dry", canonicalSweetness("semi sweet"))
     }

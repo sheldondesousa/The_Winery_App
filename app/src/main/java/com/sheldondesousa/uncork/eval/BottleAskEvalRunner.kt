@@ -34,22 +34,26 @@ internal object BottleAskEvalRunner {
         runIndex: Int = 1,
         outputDirectory: File? = null,
         resumeFile: File? = null,
+        sampler: GemmaConversationResponder.Companion.SamplerOverride? = null,
+        tag: String = "",
         onProgress: (EvalProgress) -> Unit,
     ): File {
         check(BuildConfig.DEBUG) { "Evaluation is available only in debug builds." }
-        require(assetName in setOf("bottle_ask_v3.json", "bottle_ask_v4.json", "bottle_ask_v5.json", "bottle_ask_v6.json", "bottle_ask_v7.json", "bottle_ask_v8.json", "bottle_ask_v7_hedge.json", "bottle_ask_v7_review.json", "bottle_ask_place.json", "bottle_ask_production.json"))
+        require(assetName in setOf("bottle_ask_v3.json", "bottle_ask_v4.json", "bottle_ask_v5.json", "bottle_ask_v6.json", "bottle_ask_v7.json", "bottle_ask_v8.json", "bottle_ask_v7_hedge.json", "bottle_ask_v7_review.json", "bottle_ask_v7_200.json", "bottle_ask_place.json", "bottle_ask_production.json"))
         val datasetBytes = context.assets.open("eval/$assetName").use { it.readBytes() }
         val set = JSONObject(datasetBytes.toString(Charsets.UTF_8))
         val cases = set.getJSONArray("cases")
         val manager = ModelFileManager(context.applicationContext)
         check(manager.isModelReady()) { "The on-device model isn't downloaded yet." }
         val directory = (outputDirectory ?: File(context.getExternalFilesDir(null), "eval")).apply { mkdirs() }
-        val prefix = assetName.removeSuffix(".json").replace('_', '-')
+        val prefix = assetName.removeSuffix(".json").replace('_', '-') + tag
         // A run that was cut short (the phone's native engine crashed, the app was closed) is continued in its own file:
         // questions already saved are skipped, so the answers of the finished questions are never asked or written twice.
         val output = resumeFile ?: File(directory, "$prefix-run$runIndex-${System.currentTimeMillis()}.jsonl")
         val alreadyDone = completedIds(output)
         val promptHash = sha256(context.assets.open("prompts/wine_discussion_instruction.txt").use { it.readBytes() })
+        GemmaConversationResponder.askSamplerOverride = sampler
+        try {
         GemmaConversationResponder(context.applicationContext, manager.modelFile).use { responder ->
             responder.prepare()
             for (index in 0 until cases.length()) {
@@ -107,6 +111,10 @@ internal object BottleAskEvalRunner {
                         .put("gemma_initial_answer", audit?.initialModelText ?: JSONObject.NULL)
                         .put("gemma_answer", audit?.lastModelText ?: JSONObject.NULL)
                         .put("output_source", outputSource)
+                        .put("sampler", JSONObject()
+                            .put("top_k", sampler?.topK ?: GemmaConversationResponder.DETAIL_TOP_K)
+                            .put("top_p", sampler?.topP ?: GemmaConversationResponder.DETAIL_TOP_P)
+                            .put("temperature", sampler?.temperature ?: GemmaConversationResponder.DETAIL_TEMPERATURE))
                         .put("reply_check_retried", audit?.retryAttempted ?: false)
                         .put("reply_check_context", audit?.checkContext ?: JSONObject.NULL)
                         .put("elapsed_ms", SystemClock.elapsedRealtime() - start)
@@ -116,6 +124,9 @@ internal object BottleAskEvalRunner {
                 }
                 onProgress(EvalProgress(index + 1, cases.length(), case.getString("id")))
             }
+        }
+        } finally {
+            GemmaConversationResponder.askSamplerOverride = null
         }
         return output
     }
@@ -153,14 +164,21 @@ internal object BottleAskEvalRunner {
      * One pass over a held-out set: v5 (300 questions in equal thirds) or v6 (300 grape-knowledge questions, half on the
      * extracted table). v4 gave near-identical output on repeat runs, so one pass is enough.
      */
-    suspend fun runOnce(context: Context, bottle: BottleFactory, assetName: String, onProgress: (EvalProgress) -> Unit): File {
+    suspend fun runOnce(
+        context: Context,
+        bottle: BottleFactory,
+        assetName: String,
+        sampler: GemmaConversationResponder.Companion.SamplerOverride? = null,
+        tag: String = "",
+        onProgress: (EvalProgress) -> Unit,
+    ): File {
         check(BuildConfig.DEBUG) { "Evaluation is available only in debug builds." }
-        require(assetName in setOf("bottle_ask_v5.json", "bottle_ask_v6.json", "bottle_ask_v7.json", "bottle_ask_v8.json", "bottle_ask_v7_hedge.json", "bottle_ask_v7_review.json", "bottle_ask_place.json", "bottle_ask_production.json"))
-        val prefix = assetName.removeSuffix(".json").replace('_', '-')
+        require(assetName in setOf("bottle_ask_v5.json", "bottle_ask_v6.json", "bottle_ask_v7.json", "bottle_ask_v8.json", "bottle_ask_v7_hedge.json", "bottle_ask_v7_review.json", "bottle_ask_v7_200.json", "bottle_ask_place.json", "bottle_ask_production.json"))
+        val prefix = assetName.removeSuffix(".json").replace('_', '-') + tag
         val unfinished = unfinishedRun(context, assetName, prefix)
         val directory = unfinished?.parentFile
             ?: File(context.getExternalFilesDir(null), "eval/$prefix-${System.currentTimeMillis()}").apply { mkdirs() }
-        return run(context, bottle, assetName, 1, directory, unfinished, onProgress)
+        return run(context, bottle, assetName, 1, directory, unfinished, sampler, tag, onProgress)
     }
 
     /**

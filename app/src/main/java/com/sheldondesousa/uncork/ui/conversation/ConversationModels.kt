@@ -1,5 +1,7 @@
 package com.sheldondesousa.uncork.ui.conversation
 
+import com.sheldondesousa.uncork.data.knowledge.TanninLevels
+import com.sheldondesousa.uncork.data.knowledge.MissingData
 import com.sheldondesousa.uncork.model.WinePreferences
 import kotlinx.coroutines.delay
 
@@ -143,3 +145,14 @@ class DemoConversationResponder : ConversationResponder {
         )
     }
 }
+
+/** Canonical factual values for saved wines and the bottle-detail view. Numeric absence stays typed. */
+fun WineSuggestion.withStandardData(): WineSuggestion = copy(
+    name = MissingData.text(name), country = MissingData.text(country), province = MissingData.text(province),
+    wineType = MissingData.text(wineType), winery = MissingData.text(winery), variety = MissingData.text(variety),
+    sweetness = MissingData.text(sweetness), body = MissingData.text(body), tannin = TanninLevels.normalize(tannin),
+    acidity = MissingData.text(acidity), flavorNotes = MissingData.text(flavorNotes),
+    preferenceFlavor = MissingData.text(preferenceFlavor), occasion = MissingData.text(occasion),
+    suggestedPairing = MissingData.text(suggestedPairing), summary = MissingData.text(summary),
+    reviewSummary = MissingData.text(reviewSummary), webSummary = MissingData.text(webSummary),
+)

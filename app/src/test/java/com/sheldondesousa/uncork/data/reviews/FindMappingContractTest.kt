@@ -23,7 +23,7 @@ class FindMappingContractTest {
     }
 
     @Test fun unknownLabelsFailInsteadOfSilentlyDroppingASelectedFilter() {
-        listOf(GuidedCriteria(), GuidedCriteria(tannin = "High"),
+        listOf(GuidedCriteria(), GuidedCriteria(tannin = "Unsupported"),
             GuidedCriteria(body = "Full"), GuidedCriteria(wineType = "Missing")).forEach {
             assertTrue(runCatching { GuidedReviewQuery.from(it) }.isFailure)
         }
@@ -47,9 +47,9 @@ class FindMappingContractTest {
     }
 
     @Test fun oneSelectedLevelMatchesThatColumnWithoutAddingUnselectedFields() {
-        val query = GuidedReviewQuery.from(GuidedCriteria(tannin = "Smooth"))
+        val query = GuidedReviewQuery.from(GuidedCriteria(tannin = "Low"))
         assertTrue(query.sql.contains("tannin=?"))
-        assertTrue(query.arguments.toList().contains("Smooth"))
+        assertTrue(query.arguments.toList().contains("Low"))
         assertFalse(query.sql.contains("country="))
         assertFalse(query.sql.contains("variety "))
         assertFalse(query.sql.contains("description"))

@@ -40,6 +40,7 @@ import com.sheldondesousa.uncork.ui.theme.Ink
 import com.sheldondesousa.uncork.ui.theme.InkSubtle
 import com.sheldondesousa.uncork.ui.theme.Parchment
 import com.sheldondesousa.uncork.ui.theme.Wine
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.async
 import kotlinx.coroutines.coroutineScope
@@ -49,6 +50,7 @@ private sealed interface SplashUiState {
     data object Checking : SplashUiState
     data object TokenRequired : SplashUiState
     data class Downloading(val progress: Float) : SplashUiState
+    data class ChatPreparing(val progress: Float?) : SplashUiState
     data object Verifying : SplashUiState
     data class Preparing(val progress: Float) : SplashUiState
     data class Error(val message: String) : SplashUiState
@@ -60,12 +62,15 @@ fun SplashRoute(
     prepareApp: suspend () -> Unit,
     onReady: () -> Unit,
     modifier: Modifier = Modifier,
+    prepareChat: suspend ((Float?) -> Unit) -> Unit = {},
 ) {
     var state by remember { mutableStateOf<SplashUiState>(SplashUiState.Checking) }
     var accessToken by remember { mutableStateOf("") }
     val scope = rememberCoroutineScope()
 
     suspend fun prepareAndContinue() = coroutineScope {
+        state = SplashUiState.ChatPreparing(null)
+        prepareChat { state = SplashUiState.ChatPreparing(it) }
         val startedAt = SystemClock.elapsedRealtime()
         state = SplashUiState.Preparing(0f)
         val preparation = async { prepareApp() }
@@ -91,35 +96,40 @@ fun SplashRoute(
         onReady()
     }
 
-    LaunchedEffect(modelFileManager) {
-        if (modelFileManager.isModelReady()) {
-            prepareAndContinue()
-        } else {
-            state = SplashUiState.TokenRequired
-        }
-    }
-
-    fun startDownload() {
-        if (accessToken.isBlank()) return
-        scope.launch {
-            var lastError = "The model could not be downloaded."
-            repeat(MAX_AUTOMATIC_ATTEMPTS) { attempt ->
-                state = SplashUiState.Downloading(0f)
-                val result = runCatching {
+    suspend fun setup() {
+        var lastError = "The models could not be prepared."
+        repeat(MAX_AUTOMATIC_ATTEMPTS) { attempt ->
+            try {
+                if (!modelFileManager.isModelReady()) {
+                    if (accessToken.isBlank()) {
+                        state = SplashUiState.TokenRequired
+                        return
+                    }
+                    state = SplashUiState.Downloading(0f)
                     modelFileManager.download(accessToken).collect { event ->
                         when (event) {
                             is ModelDownloadEvent.Progress -> state = SplashUiState.Downloading(event.fraction)
                             ModelDownloadEvent.Verifying -> state = SplashUiState.Verifying
-                            ModelDownloadEvent.Ready -> prepareAndContinue()
+                            ModelDownloadEvent.Ready -> Unit
                         }
                     }
                 }
-                if (result.isSuccess) return@launch
-                lastError = result.exceptionOrNull()?.message ?: lastError
+                prepareAndContinue()
+                return
+            } catch (cancelled: CancellationException) {
+                throw cancelled
+            } catch (error: Exception) {
+                lastError = error.message ?: lastError
                 if (attempt < MAX_AUTOMATIC_ATTEMPTS - 1) delay(RETRY_DELAY_MILLIS)
             }
-            state = SplashUiState.Error(lastError)
         }
+        state = SplashUiState.Error(lastError)
+    }
+
+    LaunchedEffect(modelFileManager) { setup() }
+
+    fun startDownload() {
+        scope.launch { setup() }
     }
 
     SplashScreen(
@@ -182,6 +192,10 @@ private fun SplashScreen(
                 progress = state.progress,
                 label = "Downloading Gemma 4 E2B",
             )
+            is SplashUiState.ChatPreparing -> LoadingState(
+                state.progress,
+                if (state.progress == null) "Loading Chat model and search database…" else "Downloading Chat matching (165 MB)…",
+            )
             SplashUiState.Verifying -> LoadingState(null, "Verifying model…")
             is SplashUiState.Preparing -> LoadingState(
                 progress = state.progress,
@@ -207,7 +221,7 @@ private fun TokenEntryState(
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
         Text(
-            text = "Download the on-device model once, then use Uncork fully offline.",
+            text = "Download the on-device models once, then use Uncork fully offline.",
             color = InkSubtle,
             fontSize = 16.sp,
             lineHeight = 23.sp,

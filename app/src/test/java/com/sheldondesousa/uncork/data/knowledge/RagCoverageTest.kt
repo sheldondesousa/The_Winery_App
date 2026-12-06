@@ -21,7 +21,7 @@ import org.junit.Test
 class RagCoverageTest {
     private fun asset(name: String) = File("src/main/assets/$name")
 
-    private val grapeRows = asset("knowledge/grape_profile_internal.jsonl").readLines().filter { it.isNotBlank() }.map(::JSONObject)
+    private val grapeRows = asset("knowledge/grape_profile_internal.jsonl").readLines().filter { MissingData.isKnown(it) }.map(::JSONObject)
     private val internal = GrapeProfileInternal.fromJsonLines(asset("knowledge/grape_profile_internal.jsonl").readText())
     private val directory = WineriesDirectory.fromCsv(asset("knowledge/wineries_directory.csv").readText())
     private val production = WineProduction.fromJson(asset("knowledge/french_wine_production.json").readText())
@@ -47,7 +47,7 @@ class RagCoverageTest {
         grapeRows.forEach { row ->
             val grape = row.getString("grape")
             row.optString("also_known_as").split(";", ",")
-                .map { it.replace(Regex("\\(.*?\\)"), "").trim() }.filter { it.isNotBlank() }
+                .map { it.replace(Regex("\\(.*?\\)"), "").trim() }.filter { MissingData.isKnown(it) }
                 .forEach { alias ->
                     val hit = internal.find(alias).grapes.firstOrNull()?.grape
                     // Some grapes are listed under two names (Garnacha / Grenache Noir); an alias may land on the twin's row.

@@ -123,8 +123,11 @@ data class WineReviewCriteria(
         get() = !country.isNullOrBlank() || !province.isNullOrBlank() || !variety.isNullOrBlank()
 }
 
-class WineReviewRepository(context: Context) : WineReviewDataSource {
-    private val installer = WineReviewDatabaseInstaller(context)
+class WineReviewRepository(
+    context: Context,
+    dataset: WineReviewDataset = WineReviewDataset.Original,
+) : WineReviewDataSource {
+    private val installer = WineReviewDatabaseInstaller(context, dataset)
 
     suspend fun prepare() {
         installer.ensureInstalled()

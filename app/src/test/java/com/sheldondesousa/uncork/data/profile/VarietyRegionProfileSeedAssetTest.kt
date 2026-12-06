@@ -28,7 +28,8 @@ class VarietyRegionProfileSeedAssetTest {
                 it.variety == "Nebbiolo"
         }
         assertEquals("light to full", nebbiolo?.body)
-        assertEquals("medium", nebbiolo?.tannin)
+        assertEquals("Medium", nebbiolo?.tannin)
+        assertEquals("medium", nebbiolo?.tanninOriginal)
         assertEquals("medium to high", nebbiolo?.acidity)
         assertEquals(listOf("cherry", "spice", "licorice", "herbal"), nebbiolo?.flavorNotes)
         assertEquals("2026-09-15", nebbiolo?.generatedAt)

@@ -1,5 +1,9 @@
 package com.sheldondesousa.uncork
 
+import com.sheldondesousa.uncork.model.ChatEmbeddingModel
+import com.sheldondesousa.uncork.model.ChatEmbeddingSearch
+import com.sheldondesousa.uncork.model.ChatSemanticExtras
+import com.sheldondesousa.uncork.ui.conversation.ChatEmbeddingRoute
 import android.os.Bundle
 import android.util.Log
 import androidx.activity.ComponentActivity
@@ -88,6 +92,8 @@ class MainActivity : ComponentActivity() {
         val favoritesRepository = FavoritesRepository(applicationContext)
         val varietyRegionDatabase = VarietyRegionDatabase.getInstance(applicationContext)
         val wineReviewRepository = WineReviewRepository(applicationContext)
+        val chatWineReviews = WineReviewRepository(applicationContext,
+            com.sheldondesousa.uncork.data.reviews.WineReviewDataset.ChatBalanced)
         val wineOptionCache = VarietyRegionProfileRepository(
             varietyRegionDatabase.varietyRegionProfileDao(),
         )
@@ -99,6 +105,11 @@ class MainActivity : ComponentActivity() {
                 .onFailure { error ->
                     Log.w("WineReviewDatabase", "Kaggle review database could not be prepared.", error)
                 }
+        }
+        val chatReviewDatabaseJob = lifecycleScope.launch {
+            runCatching { chatWineReviews.prepare() }.onFailure { error ->
+                Log.w("ChatWineReviewDatabase", "Balanced Chat review database could not be prepared.", error)
+            }
         }
         gemmaResponder = GemmaConversationResponder(applicationContext, modelFileManager.modelFile)
         val webSearch = if (BuildConfig.BRAVE_SEARCH_API_KEY.isBlank()) {
@@ -117,11 +128,19 @@ class MainActivity : ComponentActivity() {
             GrapeProfileInternal.load(applicationContext), wineOptionCache, wineReviewRepository,
             wineriesDirectory, wineProduction,
         )
-        // Chat's open conversation gets the same on-demand lookups as Ask.
-        gemmaResponder.attachCuriousExtras(askContext.extrasForChat())
+        val chatContext = WineAskContext(
+            GrapeProfileInternal.load(applicationContext), wineOptionCache, chatWineReviews,
+            wineriesDirectory, wineProduction,
+        )
+        // Only Chat adds semantic matching after the existing on-demand lookups.
+        val chatEmbeddingModel = ChatEmbeddingModel(applicationContext)
+        val chatEmbeddingSearch = ChatEmbeddingSearch(applicationContext, chatEmbeddingModel)
+        gemmaResponder.attachCuriousExtras(ChatSemanticExtras(
+            exact = chatContext.extrasForChat(), search = chatEmbeddingSearch::search,
+        ))
         val conversationResponder = KaggleConversationResponder(
             gemmaResponder = gemmaResponder,
-            wineReviewRepository = wineReviewRepository,
+            wineReviewRepository = chatWineReviews,
             optionCache = wineOptionCache,
             webSearch = webSearch,
             onResultsReady = { preferences -> resultsHandoff?.invoke(preferences) ?: false },
@@ -142,80 +161,86 @@ class MainActivity : ComponentActivity() {
                 val favorites = remember { favoritesRepository.load() }
                 val conversationState = rememberConversationSessionState()
                 val guidedScope = rememberCoroutineScope()
-                val guidedState = remember {
-                    GuidedSelectionState(
-                        scope = guidedScope,
-                        reviewsSearch = { criteria, band, offset, dropProvince, seed ->
-                            val page = wineReviewRepository.findGuidedPage(criteria, band, offset, seed, dropProvince)
-                            ReviewsPage(
-                                cards = page.reviews.map { match ->
-                                    val review = match.review
-                                    WineSuggestion(
-                                        name = review.name, winery = review.winery,
-                                        country = review.country, province = review.province,
-                                        variety = review.variety, rating = review.points,
-                                        reviewSummary = review.reviewSummary,
-                                        wineType = match.wineType, sweetness = match.sweetness,
-                                        tannin = match.tannin, acidity = match.acidity, body = match.body,
-                                        source = WineSuggestionSource.KAGGLE,
-                                        requestContext = criteria.description, profileComplete = true,
-                                    )
-                                },
-                                hasMore = page.hasMore,
-                                usedProvinceFallback = page.usedProvinceFallback,
-                            )
-                        },
-                        extendedSearch = { criteria ->
-                            // Previously saved web results, matched on the same selections. The cache
-                            // stores one variety string per row, so each merged database name is tried.
-                            // It has no sweetness data, so a sweetness choice can't be honoured here.
-                            val varietyNames = if (criteria.variety.isBlank()) listOf(null)
-                            else GrapeVarieties.all.firstOrNull { it.name == criteria.variety }
-                                ?.databaseNames.orEmpty()
-                            val cards = if (criteria.sweetness.isNotBlank()) emptyList() else
-                                varietyNames.flatMap { variety ->
-                                    wineOptionCache.findMatching(
-                                        WineSelectionCriteria(
-                                            wineType = criteria.wineType.ifBlank { null },
-                                            country = criteria.country.ifBlank { null },
-                                            province = criteria.province.ifBlank { null },
-                                            variety = variety,
-                                            body = criteria.body.ifBlank { null },
-                                            tannin = criteria.tannin.ifBlank { null },
-                                            acidity = criteria.acidity.ifBlank { null },
-                                        ),
-                                    )
-                                }.distinctBy { it.name.lowercase() to it.country.lowercase() to it.province.lowercase() }
-                                    .take(3)
-                                    .map { it.toCacheSuggestion() }
-                            GuidedResult.Complete(cards)
-                        },
-                        reportDatabaseError = { error ->
-                            Log.w("GuidedSelection", "Database search failed.", error)
-                        },
-                        webSearch = { criteria ->
-                            // A missing key is a failure the user can see ("could not be completed"),
-                            // not a silent "No results found".
-                            check(BuildConfig.BRAVE_SEARCH_API_KEY.isNotBlank()) {
-                                "Brave Search API key is not configured."
-                            }
-                            webSearch.search(
-                                WineWebSearchRequest(
-                                    originalQuery = criteria.webQuery,
-                                    gemmaSuggestions = emptyList(),
-                                ),
-                            ).filter { it.name.isNotBlank() && !it.name.equals("Unknown", ignoreCase = true) }
-                                .map { option ->
-                                    option.copy(
-                                        summary = "Unknown",
-                                        reviewSummary = "Unknown",
-                                        source = WineSuggestionSource.WEB_SEARCH,
-                                        requestContext = option.requestContext ?: criteria.description,
-                                    )
+                var showingChatResults by remember { mutableStateOf(false) }
+                val guidedStates = remember {
+                    listOf(wineReviewRepository, chatWineReviews).map { reviewSource ->
+                        GuidedSelectionState(
+                            scope = guidedScope,
+                            reviewsSearch = { criteria, band, offset, dropProvince, seed ->
+                                val page = reviewSource.findGuidedPage(criteria, band, offset, seed, dropProvince)
+                                ReviewsPage(
+                                    cards = page.reviews.map { match ->
+                                        val review = match.review
+                                        WineSuggestion(
+                                            name = review.name, winery = review.winery,
+                                            country = review.country, province = review.province,
+                                            variety = review.variety, rating = review.points,
+                                            reviewSummary = review.reviewSummary,
+                                            wineType = match.wineType, sweetness = match.sweetness,
+                                            tannin = match.tannin, acidity = match.acidity, body = match.body,
+                                            source = WineSuggestionSource.KAGGLE,
+                                            requestContext = criteria.description, profileComplete = true,
+                                        )
+                                    },
+                                    hasMore = page.hasMore,
+                                    usedProvinceFallback = page.usedProvinceFallback,
+                                )
+                            },
+                            extendedSearch = { criteria ->
+                                // Previously saved web results, matched on the same selections. The cache
+                                // stores one variety string per row, so each merged database name is tried.
+                                // It has no sweetness data, so a sweetness choice can't be honoured here.
+                                val varietyNames = if (criteria.variety.isBlank()) listOf(null)
+                                else GrapeVarieties.all.firstOrNull { it.name == criteria.variety }
+                                    ?.databaseNames.orEmpty()
+                                val cards = if (criteria.sweetness.isNotBlank()) emptyList() else
+                                    varietyNames.flatMap { variety ->
+                                        wineOptionCache.findMatching(
+                                            WineSelectionCriteria(
+                                                wineType = criteria.wineType.ifBlank { null },
+                                                country = criteria.country.ifBlank { null },
+                                                province = criteria.province.ifBlank { null },
+                                                variety = variety,
+                                                body = criteria.body.ifBlank { null },
+                                                tannin = criteria.tannin.ifBlank { null },
+                                                acidity = criteria.acidity.ifBlank { null },
+                                            ),
+                                        )
+                                    }.distinctBy { it.name.lowercase() to it.country.lowercase() to it.province.lowercase() }
+                                        .take(3)
+                                        .map { it.toCacheSuggestion() }
+                                GuidedResult.Complete(cards)
+                            },
+                            reportDatabaseError = { error ->
+                                Log.w("GuidedSelection", "Database search failed.", error)
+                            },
+                            webSearch = { criteria ->
+                                // A missing key is a failure the user can see ("could not be completed"),
+                                // not a silent "No results found".
+                                check(BuildConfig.BRAVE_SEARCH_API_KEY.isNotBlank()) {
+                                    "Brave Search API key is not configured."
                                 }
-                        },
-                    )
+                                webSearch.search(
+                                    WineWebSearchRequest(
+                                        originalQuery = criteria.webQuery,
+                                        gemmaSuggestions = emptyList(),
+                                    ),
+                                ).filter { it.name.isNotBlank() && !it.name.equals("Unknown", ignoreCase = true) }
+                                    .map { option ->
+                                        option.copy(
+                                            summary = "Unknown",
+                                            reviewSummary = "Unknown",
+                                            source = WineSuggestionSource.WEB_SEARCH,
+                                            requestContext = option.requestContext ?: criteria.description,
+                                        )
+                                    }
+                            },
+                        )
+                    }
                 }
+                val findGuidedState = guidedStates[0]
+                val chatGuidedState = guidedStates[1]
+                val guidedState = if (showingChatResults) chatGuidedState else findGuidedState
                 androidx.compose.runtime.SideEffect {
                     resultsHandoff = { preferences ->
                         val criteria = preferences.toGuidedCriteria()
@@ -223,8 +248,9 @@ class MainActivity : ComponentActivity() {
                             false
                         } else {
                             withContext(Dispatchers.Main) {
-                                guidedState.selection = criteria
-                                guidedState.search()
+                                showingChatResults = true
+                                chatGuidedState.selection = criteria
+                                chatGuidedState.search()
                                 selectedTab = AppTab.Find
                             }
                             true
@@ -232,8 +258,9 @@ class MainActivity : ComponentActivity() {
                     }
                 }
                 val onTabSelected: (AppTab) -> Unit = { tab ->
+                    if (tab == AppTab.Find) showingChatResults = false
                     if (selectedTab == null && tab == AppTab.Find) {
-                        guidedState.backToForm()
+                        findGuidedState.backToForm()
                     }
                     selectedTab = tab
                 }
@@ -282,12 +309,16 @@ class MainActivity : ComponentActivity() {
                             onBack = onBackToLanding,
                             onHome = onBackToLanding,
                         )
-                        AppTab.Conversation -> ConversationRoute(
-                            responder = conversationResponder,
-                            state = conversationState,
-                            onSuggestionClick = { stageWine = it.toStageWine() },
-                            onBack = onBackToLanding,
-                        )
+                        AppTab.Conversation -> ChatEmbeddingRoute(
+                            search = chatEmbeddingSearch,
+                        ) {
+                            ConversationRoute(
+                                responder = conversationResponder,
+                                state = conversationState,
+                                onSuggestionClick = { stageWine = it.toStageWine() },
+                                onBack = onBackToLanding,
+                            )
+                        }
                         AppTab.Favorites -> FavoritesRoute(
                             favorites = favorites,
                             onFavoriteClick = { stageWine = it.toStageWine() },
@@ -350,6 +381,12 @@ class MainActivity : ComponentActivity() {
                 } else {
                     SplashRoute(
                         modelFileManager = modelFileManager,
+                        prepareChat = { onProgress ->
+                            chatEmbeddingModel.download { onProgress(it) }
+                            onProgress(null)
+                            chatEmbeddingSearch.prepare()
+                            if (chatEmbeddingSearch.available) chatEmbeddingSearch.enabled = chatEmbeddingSearch.preferredEnabled
+                        },
                         prepareApp = {
                             runCatching { gemmaResponder.prepare() }
                                 .onFailure { error ->
@@ -361,6 +398,7 @@ class MainActivity : ComponentActivity() {
                                 }
                             profileSeedJob.join()
                             reviewDatabaseJob.join()
+                            chatReviewDatabaseJob.join()
                         },
                         onReady = { modelReady = true },
                     )

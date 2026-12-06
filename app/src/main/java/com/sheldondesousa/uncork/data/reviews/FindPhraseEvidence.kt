@@ -11,7 +11,7 @@ package com.sheldondesousa.uncork.data.reviews
  */
 object FindPhraseEvidence {
     val BODY_LABELS: List<String> = listOf("Light-Bodied", "Medium-Bodied", "Full-Bodied")
-    val TANNIN_LABELS: List<String> = listOf("Smooth", "Moderate", "Astringent")
+    val TANNIN_LABELS: List<String> = listOf("None", "Low", "Medium", "High", "Low to Medium", "Medium to High", "Low to High")
     val ACIDITY_LABELS: List<String> = listOf("Soft", "Crisp", "Tart")
     val SWEETNESS_EVIDENCE: Map<String, List<String>> = linkedMapOf(
         "Bone-Dry" to listOf("bone-dry", "bone dry", "crisp and dry"),

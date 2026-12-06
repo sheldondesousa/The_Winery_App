@@ -56,7 +56,7 @@ class BottleAskGoldenTest(private val assetName: String) {
             assertEquals(saved.getString("summary"), actual.summary)
             assertEquals(saved.getString("aromas"), actual.aromas)
             assertEquals(saved.getString("body"), actual.body)
-            assertEquals(saved.getString("tannin"), actual.tannin)
+            assertEquals(com.sheldondesousa.uncork.data.knowledge.TanninLevels.normalize(saved.getString("tannin")), actual.tannin)
             assertEquals(saved.getString("acidity"), actual.acidity)
         }
     }

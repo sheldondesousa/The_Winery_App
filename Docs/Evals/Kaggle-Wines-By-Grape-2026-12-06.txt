@@ -1,0 +1,707 @@
+Wine records by original grape / variety label
+Source: app/src/main/assets/wine_reviews.db
+Total: 119,030 records; 701 labels.
+Aliases are separate (e.g. Syrah/Shiraz); blends and styles are included.
+Counts are database records, not deduplicated wine names.
+
+Pinot Noir: 12,236
+Chardonnay: 10,807
+Cabernet Sauvignon: 8,822
+Red Blend: 8,214
+Bordeaux-style Red Blend: 6,445
+Riesling: 4,758
+Sauvignon Blanc: 4,562
+Syrah: 3,822
+Rosé: 3,214
+Merlot: 2,888
+Nebbiolo: 2,599
+Zinfandel: 2,524
+Sangiovese: 2,460
+Malbec: 2,446
+Portuguese Red: 2,269
+White Blend: 2,165
+Sparkling Blend: 1,708
+Tempranillo: 1,668
+Rhône-style Red Blend: 1,342
+Pinot Gris: 1,317
+Cabernet Franc: 1,242
+Grüner Veltliner: 1,197
+Champagne Blend: 1,092
+Portuguese White: 1,055
+Bordeaux-style White Blend: 991
+Pinot Grigio: 978
+Gewürztraminer: 936
+Gamay: 924
+Viognier: 919
+Shiraz: 785
+Petite Sirah: 699
+Sangiovese Grosso: 696
+Barbera: 643
+Port: 619
+Grenache: 605
+Glera: 596
+Corvina, Rondinella, Molinara: 574
+Tempranillo Blend: 552
+Chenin Blanc: 544
+Carmenère: 532
+Albariño: 434
+Rhône-style White Blend: 395
+Pinot Blanc: 392
+Aglianico: 339
+Moscato: 324
+Nero d'Avola: 324
+Garnacha: 308
+Sauvignon: 282
+Verdejo: 266
+Melon: 256
+Petit Verdot: 254
+Garganega: 246
+Meritage: 240
+Torrontés: 234
+Blaufränkisch: 212
+Mourvèdre: 210
+Primitivo: 210
+Vermentino: 207
+Prosecco: 206
+Montepulciano: 199
+Zweigelt: 182
+Touriga Nacional: 179
+G-S-M: 169
+Dolcetto: 168
+Mencía: 161
+Tannat: 161
+Pinot Nero: 159
+Tinta de Toro: 158
+Roussanne: 157
+Verdicchio: 148
+Pinot Bianco: 143
+Fiano: 135
+Turbiana: 134
+Sémillon: 133
+Monastrell: 130
+Pinotage: 126
+Vernaccia: 124
+Alvarinho: 123
+Grenache Blanc: 121
+Muscat: 120
+Grillo: 119
+Cabernet Sauvignon-Merlot: 114
+Friulano: 108
+Nerello Mascalese: 107
+Greco: 105
+Viura: 102
+Bonarda: 98
+Sagrantino: 98
+Cabernet Sauvignon-Syrah: 97
+Rosato: 94
+Tinto Fino: 92
+Malbec-Merlot: 86
+Sherry: 83
+Falanghina: 82
+St. Laurent: 79
+Arneis: 77
+Godello: 76
+Cabernet Blend: 75
+Negroamaro: 75
+Ribolla Gialla: 73
+Lagrein: 72
+Rosado: 72
+Austrian white blend: 71
+Arinto: 69
+Carignan: 68
+Fumé Blanc: 67
+Spätburgunder: 66
+Cortese: 65
+Sauvignon Blanc-Semillon: 65
+Marsanne: 61
+Austrian Red Blend: 59
+Verdelho: 59
+Agiorgitiko: 56
+Portuguese Sparkling: 56
+Malbec-Cabernet Sauvignon: 54
+Moscatel: 54
+Petit Manseng: 54
+Semillon-Sauvignon Blanc: 53
+Syrah-Grenache: 53
+Provence red blend: 51
+Vidal Blanc: 51
+Alsace white blend: 50
+Grenache-Syrah: 50
+Trebbiano: 49
+Tempranillo-Cabernet Sauvignon: 48
+Alicante Bouschet: 47
+Lambrusco: 47
+Sylvaner: 47
+Pecorino: 46
+Furmint: 45
+Gros and Petit Manseng: 44
+Weissburgunder: 44
+Malvasia: 43
+Prugnolo Gentile: 42
+Cabernet Sauvignon-Carmenère: 41
+Müller-Thurgau: 41
+Graciano: 40
+Assyrtico: 39
+Pinot Meunier: 39
+Cinsault: 38
+Frappato: 38
+Shiraz-Viognier: 38
+Shiraz-Cabernet Sauvignon: 37
+Traminer: 37
+Silvaner: 35
+Carricante: 34
+Encruzado: 34
+Fernão Pires: 34
+Lemberger: 34
+Muscat Canelli: 34
+Claret: 33
+Merlot-Cabernet Sauvignon: 33
+Pedro Ximénez: 33
+Chardonnay-Viognier: 32
+Garnacha Blanca: 32
+Gelber Muskateller: 32
+Saperavi: 32
+Syrah-Cabernet Sauvignon: 32
+Moschofilero: 31
+Rkatsiteli: 30
+Tempranillo-Garnacha: 30
+Xinomavro: 30
+Castelão: 29
+Provence white blend: 29
+Cannonau: 28
+Carignane: 28
+Catarratto: 28
+Chenin Blanc-Chardonnay: 28
+Inzolia: 28
+Loureiro: 28
+Tannat-Cabernet: 28
+Teroldego: 28
+Zibibbo: 28
+Aligoté: 27
+Insolia: 27
+Petite Verdot: 27
+Touriga Nacional-Cabernet Sauvignon: 27
+Auxerrois: 26
+Baga: 26
+Cabernet Sauvignon-Shiraz: 26
+Dornfelder: 26
+Picolit: 26
+Kerner: 25
+Scheurebe: 25
+Charbono: 24
+Tokaji: 24
+Welschriesling: 24
+Colombard: 23
+Jacquère: 23
+Merlot-Cabernet Franc: 23
+Trincadeira: 23
+Gros Manseng: 22
+Macabeo: 22
+Marsanne-Roussanne: 22
+Albana: 21
+Bobal: 21
+Cabernet Merlot: 21
+Cabernet Sauvignon-Cabernet Franc: 21
+Corvina: 21
+Gamay Noir: 21
+Muskat Ottonel: 21
+Passerina: 21
+Rotgipfler: 21
+Savagnin: 21
+Schiava: 21
+Tocai Friulano: 21
+Monastrell-Syrah: 19
+Piedirosso: 19
+Verdejo-Viura: 19
+Xarel-lo: 19
+Lambrusco di Sorbara: 18
+Orange Muscat: 18
+Touriga Nacional Blend: 18
+Cabernet Franc-Merlot: 17
+Chambourcin: 17
+Coda di Volpe: 17
+Colombard-Sauvignon Blanc: 17
+Lambrusco Grasparossa: 17
+Malbec-Syrah: 17
+Pinot Noir-Gamay: 17
+Syrah-Mourvèdre: 17
+Cabernet Franc-Cabernet Sauvignon: 16
+Cabernet Sauvignon-Malbec: 16
+Grenache-Carignan: 16
+Hondarrabi Zuri: 16
+Malvasia Bianca: 16
+Moscato Giallo: 16
+Negrette: 16
+Nero di Troia: 16
+Picpoul: 16
+Plavac Mali: 16
+Tinto del Pais: 16
+Antão Vaz: 15
+Assyrtiko: 15
+Baco Noir: 15
+Mondeuse: 15
+Norton: 15
+Portuguese Rosé: 15
+Seyval Blanc: 15
+Syrah-Cabernet: 15
+Syrah-Petite Sirah: 15
+Syrah-Viognier: 15
+Alfrocheiro: 14
+Brachetto: 14
+Grechetto: 14
+Palomino: 14
+Prieto Picudo: 14
+Sauvignon Gris: 14
+Shiraz-Grenache: 14
+Tannat-Cabernet Franc: 14
+Zierfandler: 14
+Bical: 13
+Carignano: 13
+Gaglioppo: 13
+Kalecik Karasi: 13
+Malbec-Tannat: 13
+Pansa Blanca: 13
+Raboso: 13
+Viura-Chardonnay: 13
+White Riesling: 13
+Cabernet Sauvignon-Tempranillo: 12
+Cabernet-Syrah: 12
+Garnacha-Syrah: 12
+Grauburgunder: 12
+Muscat Blanc: 12
+Pinot Auxerrois: 12
+Viognier-Chardonnay: 12
+Chenin Blanc-Viognier: 11
+Counoise: 11
+Malbec-Cabernet Franc: 11
+Roter Veltliner: 11
+Roussanne-Viognier: 11
+Siria: 11
+Tannat-Merlot: 11
+Tinta Roriz: 11
+Uva di Troia: 11
+Black Muscat: 10
+Cabernet: 10
+Mataro: 10
+Merlot-Cabernet: 10
+Refosco: 10
+Ruché: 10
+Tinta Fina: 10
+Tocai: 10
+Vidal: 10
+Vignoles: 10
+Aragonez: 9
+Aragonês: 9
+Grenache Blend: 9
+Johannisberg Riesling: 9
+Kekfrankos: 9
+Loin de l'Oeil: 9
+Malagousia: 9
+Pallagrello: 9
+Perricone: 9
+Tempranillo Blanco: 9
+Traminette: 9
+Trepat: 9
+Ugni Blanc-Colombard: 9
+Carignan-Grenache: 8
+Chasselas: 8
+Durella: 8
+Garnacha Tintorera: 8
+Grecanico: 8
+Neuburger: 8
+Okuzgozu: 8
+Sauvignon Blanc-Chardonnay: 8
+Bual: 7
+Cabernet Sauvignon-Sangiovese: 7
+Carmenère-Cabernet Sauvignon: 7
+Colombard-Ugni Blanc: 7
+Duras: 7
+Gewürztraminer-Riesling: 7
+Jaen: 7
+Malvasia Istriana: 7
+Mantonico: 7
+Manzoni: 7
+Mauzac: 7
+Mavrud: 7
+Muscadelle: 7
+Nosiola: 7
+Posip: 7
+Syrah-Tempranillo: 7
+Tempranillo-Merlot: 7
+Tempranillo-Shiraz: 7
+Teran: 7
+Trebbiano Spoletino: 7
+Viognier-Roussanne: 7
+Altesse: 6
+Avesso: 6
+Blanc du Bois: 6
+Carmenère-Syrah: 6
+Chardonnay-Sauvignon: 6
+Chardonnay-Semillon: 6
+Chenin Blanc-Sauvignon Blanc: 6
+Feteasca Neagra: 6
+Maturana: 6
+Merlot-Malbec: 6
+Mission: 6
+Morillon: 6
+Moscadello: 6
+Moscatel Roxo: 6
+Narince: 6
+Nascetta: 6
+Prié Blanc: 6
+Sangiovese-Cabernet Sauvignon: 6
+Sousão: 6
+Susumaniello: 6
+Syrah-Merlot: 6
+Touriga Franca: 6
+Trousseau: 6
+Aleatico: 5
+Alicante: 5
+Alvarinho-Chardonnay: 5
+Braucol: 5
+Carineña: 5
+Cesanese d'Affile: 5
+Feteascǎ Regalǎ: 5
+Garnacha-Tempranillo: 5
+Greco Bianco: 5
+Grenache-Mourvèdre: 5
+Kisi: 5
+Malbec-Bonarda: 5
+Malvasia Nera: 5
+Mavrodaphne: 5
+Muskateller: 5
+Nerello Cappuccio: 5
+Pallagrello Bianco: 5
+Pinot-Chardonnay: 5
+Rieslaner: 5
+Roter Traminer: 5
+Roussanne-Marsanne: 5
+Semillon-Chardonnay: 5
+Sämling: 5
+Tannat-Syrah: 5
+Tinta Barroca: 5
+Tokay: 5
+Valdiguié: 5
+Verdeca: 5
+Verdejo-Sauvignon Blanc: 5
+Verduzzo: 5
+Zierfandler-Rotgipfler: 5
+Babić: 4
+Boğazkere: 4
+Chardonnay-Pinot Blanc: 4
+Chardonnay-Sauvignon Blanc: 4
+Códega do Larinho: 4
+Edelzwicker: 4
+Macabeo-Chardonnay: 4
+Malagouzia: 4
+Mansois: 4
+Marselan: 4
+Mazuelo: 4
+Mtsvane: 4
+Muscat Hamburg: 4
+Pallagrello Nero: 4
+Pignoletto: 4
+Pinot Blanc-Chardonnay: 4
+Robola: 4
+Roditis: 4
+Rolle: 4
+Sangiovese-Syrah: 4
+Sauvignon Blanc-Chenin Blanc: 4
+Sauvignon Blanc-Verdejo: 4
+Savatiano: 4
+Sciaccerellu: 4
+Symphony: 4
+Syrah-Carignan: 4
+Timorasso: 4
+Veltliner: 4
+Vilana: 4
+Vinhão: 4
+Viosinho: 4
+Vranec: 4
+Abouriou: 3
+Airen: 3
+Argaman: 3
+Asprinio: 3
+Azal: 3
+Bovale: 3
+Cabernet Franc-Malbec: 3
+Canaiolo: 3
+Casavecchia: 3
+Cerceal: 3
+Ciliegiolo: 3
+Clairette: 3
+Elbling: 3
+Emir: 3
+Garnacha-Monastrell: 3
+Grenache Noir: 3
+Grenache-Shiraz: 3
+Incrocio Manzoni: 3
+Jacquez: 3
+Madeira Blend: 3
+Magliocco: 3
+Malbec Blend: 3
+Malbec-Cabernet: 3
+Malvasia-Viura: 3
+Marzemino: 3
+Merlot-Tannat: 3
+Monica: 3
+Moscatel de Alejandría: 3
+Mourvèdre-Syrah: 3
+Muscat Blanc à Petits Grains: 3
+Muscat d'Alexandrie: 3
+Muscat of Alexandria: 3
+Muskat: 3
+Nielluciu: 3
+Nuragus: 3
+Pinot Noir-Syrah: 3
+Poulsard: 3
+Pugnitello: 3
+Rebula: 3
+Rivaner: 3
+Romorantin: 3
+Sangiovese Cabernet: 3
+Shiraz-Malbec: 3
+Shiraz-Mourvèdre: 3
+Syrah-Cabernet Franc: 3
+Tinta Francisca: 3
+Tinta del Toro: 3
+Trebbiano di Lugana: 3
+Ugni Blanc: 3
+Verduzzo Friulano : 3
+Viognier-Grenache Blanc: 3
+Viognier-Marsanne: 3
+Vitovska: 3
+Alvarelhão: 2
+Ansonica: 2
+Apple: 2
+Baga-Touriga Nacional: 2
+Bastardo: 2
+Blauer Portugieser: 2
+Bombino Bianco: 2
+Cabernet Franc-Carmenère: 2
+Cabernet Franc-Lemberger: 2
+Cabernet Moravia: 2
+Cabernet Pfeffer: 2
+Cabernet Sauvignon Grenache: 2
+Cabernet Sauvignon-Merlot-Shiraz: 2
+Cabernet-Shiraz: 2
+Carignan-Syrah: 2
+Cariñena-Garnacha: 2
+Cayuga: 2
+Chancellor: 2
+Chardonnay Weissburgunder: 2
+Chardonnay-Albariño: 2
+Chelois: 2
+Chinuri: 2
+Debit: 2
+Durif: 2
+Erbaluce: 2
+Fer Servadou: 2
+Feteasca: 2
+Freisa: 2
+Garnacha Blend: 2
+Gouveio: 2
+Gragnano: 2
+Grignolino: 2
+Grolleau: 2
+Hárslevelü: 2
+Kadarka: 2
+Lambrusco Salamino: 2
+Listán Negro: 2
+Madeleine Angevine: 2
+Malbec-Petit Verdot: 2
+Malbec-Tempranillo: 2
+Malvar: 2
+Malvasia Fina: 2
+Malvasia di Candia: 2
+Mandilaria: 2
+Marawi: 2
+Marquette: 2
+Marsanne-Viognier: 2
+Merlot-Syrah: 2
+Monastrell-Petit Verdot: 2
+Morio Muskat: 2
+Moscatel Graúdo: 2
+Moscato Rosa: 2
+Muscadine: 2
+Muscatel: 2
+Nasco: 2
+Papaskarasi: 2
+Plyto: 2
+Rabigato: 2
+Rara Neagra: 2
+Rebo: 2
+Rosenmuskateller: 2
+Roviello: 2
+Rufete: 2
+Sacy: 2
+Saperavi-Merlot: 2
+Shiraz-Cabernet: 2
+Shiraz-Tempranillo: 2
+Sirica: 2
+Souzao: 2
+Syrah-Petit Verdot: 2
+Tempranillo-Syrah: 2
+Tinta Miúda: 2
+Tinta del Pais: 2
+Touriga: 2
+Treixadura: 2
+Trollinger: 2
+Trousseau Gris: 2
+Tămâioasă Românească: 2
+Vespolina: 2
+Viura-Verdejo: 2
+White Port: 2
+Xynisteri: 2
+Yapincak: 2
+Zlahtina: 2
+Çalkarası: 2
+Aidani: 1
+Albanello: 1
+Albarossa: 1
+Athiri: 1
+Babosa Negro: 1
+Bacchus: 1
+Barbera-Nebbiolo: 1
+Biancale: 1
+Biancolella: 1
+Biancu Gentile: 1
+Black Monukka: 1
+Blatina: 1
+Blauburger: 1
+Blauburgunder: 1
+Bobal-Cabernet Sauvignon: 1
+Bombino Nero: 1
+Cabernet Sauvignon-Barbera: 1
+Cabernet-Malbec: 1
+Caprettone: 1
+Carcajolu: 1
+Catalanesca: 1
+Centesimino: 1
+Cercial: 1
+Cesanese: 1
+Chardonel: 1
+Chardonnay-Pinot Gris: 1
+Chardonnay-Riesling: 1
+Cococciola: 1
+Colorino: 1
+Dafni: 1
+Diamond: 1
+Doña Blanca: 1
+Ekigaïna: 1
+Espadeiro: 1
+Favorita: 1
+Folle Blanche: 1
+Forcallà: 1
+Francisa: 1
+Franconia: 1
+Frankovka: 1
+Früburgunder: 1
+Gamza: 1
+Garnacha-Cabernet: 1
+Garnacha-Cariñena: 1
+Gelber Traminer: 1
+Graševina: 1
+Grenache Gris: 1
+Groppello: 1
+Gros Plant: 1
+Irsai Oliver: 1
+Jampal: 1
+Kangoun: 1
+Karalahna: 1
+Karasakiz: 1
+Kinali Yapincak: 1
+Kotsifali: 1
+Kuntra: 1
+Loureiro-Arinto: 1
+Macabeo-Moscatel: 1
+Malagouzia-Chardonnay: 1
+Malbec-Carménère: 1
+Maria Gomes: 1
+Maria Gomes-Bical: 1
+Mavrokalavryta: 1
+Mavrotragano: 1
+Mavroudi: 1
+Merlot-Argaman: 1
+Merlot-Grenache: 1
+Merlot-Petite Verdot: 1
+Merlot-Shiraz: 1
+Merseguera-Sauvignon Blanc: 1
+Meseguera: 1
+Misket: 1
+Molinara: 1
+Morava: 1
+Moscato di Noto: 1
+Moschofilero-Chardonnay: 1
+Muscadel: 1
+Ondenc: 1
+Orangetraube: 1
+Other: 1
+Paralleda: 1
+Parraleta: 1
+País: 1
+Petit Courbu: 1
+Petit Meslier: 1
+Picapoll: 1
+Pigato: 1
+Pignolo: 1
+Pinot Blanc-Pinot Noir: 1
+Pinot Blanc-Viognier: 1
+Pinot Grigio-Sauvignon Blanc: 1
+Pinot Gris-Gewürztraminer: 1
+Pinotage-Merlot: 1
+Piquepoul Blanc: 1
+Portuguiser: 1
+Premsal: 1
+Prunelard: 1
+Ramisco: 1
+Riesling-Chardonnay: 1
+Roditis-Moschofilero: 1
+Roscetto: 1
+Roussanne-Grenache Blanc: 1
+Ryzlink Rýnský: 1
+Sauvignon Blanc-Assyrtiko: 1
+Sauvignon Blanc-Sauvignon Gris: 1
+Sauvignon Musqué: 1
+Sauvignon-Sémillon: 1
+Sauvignonasse: 1
+Schwartzriesling: 1
+Sercial: 1
+Shiraz-Roussanne: 1
+Sideritis: 1
+Siegerrebe: 1
+Silvaner-Traminer: 1
+St. Vincent: 1
+Syrah-Bonarda: 1
+Syrah-Grenache-Viognier: 1
+Syrah-Malbec: 1
+Tamianka: 1
+Tamjanika: 1
+Tempranillo-Malbec: 1
+Tempranillo-Tannat: 1
+Teroldego Rotaliano: 1
+Terrantez: 1
+Thrapsathiri: 1
+Tinta Amarela: 1
+Tinta Cao: 1
+Tinta Madeira: 1
+Tinta Negra Mole: 1
+Tintilia : 1
+Tinto Velasco: 1
+Tokay Pinot Gris: 1
+Torbato: 1
+Torontel: 1
+Trajadura: 1
+Uvalino: 1
+Valvin Muscat: 1
+Verdil: 1
+Verdosilla: 1
+Vermentino Nero: 1
+Vespaiolo: 1
+Vidadillo: 1
+Viognier-Gewürztraminer: 1
+Viognier-Valdiguié: 1
+Vital: 1
+Xinisteri: 1
+Zelen: 1
+Žilavka: 1

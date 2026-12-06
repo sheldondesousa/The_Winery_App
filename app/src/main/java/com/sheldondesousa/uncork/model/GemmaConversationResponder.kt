@@ -1,5 +1,6 @@
 package com.sheldondesousa.uncork.model
 
+import com.sheldondesousa.uncork.data.knowledge.TanninLevels
 import android.content.Context
 import android.os.SystemClock
 import com.google.ai.edge.litertlm.Backend
@@ -203,7 +204,7 @@ class GemmaConversationResponder(
         suspend fun messageFor(): String {
             // The first call reuses the lookup above, so what it adds is not marked as sent twice.
             val extra = (firstLookup?.also { firstLookup = null } ?: runCatching { curiousExtras?.lookup(query) }.getOrNull())?.context
-            return if (extra.isNullOrBlank()) query else "<more_context>\n$extra\n</more_context>\n${WineFactsNote.MORE_CONTEXT_RULE}\nThe user says: $query"
+            return ChatTurnPrompt.build(query, extra)
         }
         suspend fun streamFrom(conversation: Conversation, message: String): String {
             val requestStartedAt = SystemClock.elapsedRealtime()
@@ -398,7 +399,7 @@ class GemmaConversationResponder(
         )
         val answer = try {
             buildString {
-                digressionConversation.sendMessageAsync(query).collect { message ->
+                digressionConversation.sendMessageAsync(ChatTurnPrompt.build(query)).collect { message ->
                     message.contents.contents.filterIsInstance<Content.Text>().forEach { content ->
                         if (content.text.isNotEmpty()) {
                             val now = SystemClock.elapsedRealtime()
@@ -1069,7 +1070,9 @@ class GemmaConversationResponder(
                     ConversationConfig(
                         systemInstruction = Contents.of(wineDiscussionInstruction),
                         // The same tighter sampling as the detail screen: fewer wrong picks inside rare names ("Fronsac", "Penedès").
-                        samplerConfig = SamplerConfig(topK = DETAIL_TOP_K, topP = DETAIL_TOP_P, temperature = DETAIL_TEMPERATURE),
+                        // The debug eval screen can swap in its own values for one run (askSamplerOverride); the app never sets it.
+                        samplerConfig = askSamplerOverride?.let { SamplerConfig(topK = it.topK, topP = it.topP, temperature = it.temperature) }
+                            ?: SamplerConfig(topK = DETAIL_TOP_K, topP = DETAIL_TOP_P, temperature = DETAIL_TEMPERATURE),
                     ),
                 ).also { conversation = it }
             }
@@ -1357,7 +1360,7 @@ class GemmaConversationResponder(
                 wineType = keepKnown("wine_type", original.wineType, details.wineType),
                 sweetness = requestedValue("sweetness", "sweetness", original.sweetness, details.sweetness),
                 body = requestedValue("body", "body", original.body, details.body),
-                tannin = requestedValue("tannin", "tannin", original.tannin, details.tannin),
+                tannin = TanninLevels.normalize(requestedValue("tannin", "tannin", original.tannin, details.tannin)),
                 acidity = requestedValue("acidity", "acidity", original.acidity, details.acidity),
                 flavorNotes = requestedValue("flavor", "flavor_notes", original.flavorNotes, details.flavorNotes),
                 suggestedPairing = requestedValue("occasion", "suggested_pairing", original.suggestedPairing, details.suggestedPairing),
@@ -1533,8 +1536,9 @@ class GemmaConversationResponder(
 
         private fun JSONObject.level(key: String): String {
             val value = knownString(key)
-            // Body, tannin and acidity are shown exactly as Gemma returned them.
-            if (key == "body" || key == "tannin" || key == "acidity") return value
+            // Standardise tannin using the shared alias table; preserve body and acidity wording.
+            if (key == "tannin") return TanninLevels.normalize(value)
+            if (key == "body" || key == "acidity") return value
             val canonical = when (key) {
                 "sweetness" -> canonicalSweetness(value)
                 else -> null
@@ -1557,6 +1561,10 @@ class GemmaConversationResponder(
         internal const val DETAIL_TOP_K = 30
         internal const val DETAIL_TOP_P = 0.85
         internal const val DETAIL_TEMPERATURE = 0.35
+
+        /** Sampling values for the Ask conversation, set only by the debug eval runner for the length of one run. */
+        internal data class SamplerOverride(val topK: Int, val topP: Double, val temperature: Double)
+        @Volatile internal var askSamplerOverride: SamplerOverride? = null
         private const val INITIAL_CARD_MAX_OUTPUT_TOKENS = 384
         private const val DETAIL_MAX_OUTPUT_TOKENS = 512
         private const val CRITIC_SUMMARY_MAX_OUTPUT_TOKENS = 200

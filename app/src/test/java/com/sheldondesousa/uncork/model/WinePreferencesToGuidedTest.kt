@@ -7,13 +7,13 @@ class WinePreferencesToGuidedTest {
     @Test fun chatAnswersBecomeTheSameSelectionsAsTheFindForm() {
         val criteria = WinePreferences(
             type = "rose", country = "France", province = "Provence", body = "Light-Bodied",
-            tannin = "Smooth", acidity = "Crisp", sweetness = "Bone-Dry", variety = "Syrah",
+            tannin = "Low", acidity = "Crisp", sweetness = "Bone-Dry", variety = "Syrah",
         ).toGuidedCriteria()!!
         assertEquals("Rosé", criteria.wineType)
         assertEquals("France", criteria.country)
         assertEquals("Provence", criteria.province)
         assertEquals("Light-Bodied", criteria.body)
-        assertEquals("Smooth", criteria.tannin)
+        assertEquals("Low", criteria.tannin)
         assertEquals("Crisp", criteria.acidity)
         assertEquals("Bone-Dry", criteria.sweetness)
         assertEquals("Syrah / Shiraz", criteria.variety)

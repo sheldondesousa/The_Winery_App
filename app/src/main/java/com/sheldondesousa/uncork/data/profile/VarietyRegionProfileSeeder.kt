@@ -1,5 +1,6 @@
 package com.sheldondesousa.uncork.data.profile
 
+import com.sheldondesousa.uncork.data.knowledge.TanninLevels
 import android.content.Context
 import android.util.Log
 import com.squareup.moshi.Json
@@ -36,7 +37,9 @@ suspend fun seedFromAssetsIfEmpty(
             province = seed.province,
             variety = seed.variety,
             body = seed.body,
-            tannin = seed.tannin,
+            tannin = TanninLevels.normalize(seed.tannin),
+            tanninOriginal = seed.tanninOriginal ?: seed.tannin,
+            tanninLimitedEvidence = seed.tanninLimitedEvidence || TanninLevels.limitedEvidence(seed.tannin),
             acidity = seed.acidity,
             flavorNotes = seed.flavorNotes,
             generatedBy = seed.generatedBy ?: UNKNOWN_GENERATOR,
@@ -45,7 +48,7 @@ suspend fun seedFromAssetsIfEmpty(
         )
     }
 
-    dao.insertAll(profiles)
+    dao.insertAll(profiles.map { it.withUnknownMissingValues() })
 }
 
 internal data class SeedVarietyRegionProfile(
@@ -54,6 +57,8 @@ internal data class SeedVarietyRegionProfile(
     val variety: String,
     val body: String?,
     val tannin: String?,
+    @param:Json(name = "tannin_original") val tanninOriginal: String? = null,
+    @param:Json(name = "tannin_limited_evidence") val tanninLimitedEvidence: Boolean = false,
     val acidity: String?,
     @param:Json(name = "flavor_notes") val flavorNotes: List<String>,
     val source: String,

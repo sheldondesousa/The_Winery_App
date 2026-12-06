@@ -1,5 +1,7 @@
 package com.sheldondesousa.uncork.data.profile
 
+import com.sheldondesousa.uncork.data.knowledge.MissingData
+import com.sheldondesousa.uncork.data.knowledge.TanninLevels
 import com.sheldondesousa.uncork.data.reviews.WineSelectionCriteria
 import java.time.Instant
 
@@ -42,10 +44,10 @@ class VarietyRegionProfileRepository(
     ): CachedWineOption? {
         val profile = dao.find(country, province, variety) ?: return null
         if (!profile.source.equals(WEB_SEARCH_SOURCE, ignoreCase = true)) return null
-        val name = profile.cachedWineName?.takeIf(String::isNotBlank) ?: return null
+        val name = profile.cachedWineName?.takeIf(MissingData::isKnown) ?: return null
         return CachedWineOption(
             name = name,
-            winery = profile.cachedWinery?.takeIf(String::isNotBlank) ?: "Unknown",
+            winery = profile.cachedWinery?.takeIf(MissingData::isKnown) ?: "Unknown",
             country = profile.country,
             province = profile.province,
             variety = profile.variety,
@@ -80,7 +82,9 @@ class VarietyRegionProfileRepository(
                 province = option.province,
                 variety = option.variety,
                 body = option.body,
-                tannin = option.tannin,
+                tannin = TanninLevels.normalize(option.tannin),
+                tanninOriginal = option.tannin,
+                tanninLimitedEvidence = TanninLevels.limitedEvidence(option.tannin),
                 acidity = option.acidity,
                 flavorNotes = option.flavorNotes,
                 generatedBy = WEB_SEARCH_SOURCE,
@@ -90,7 +94,7 @@ class VarietyRegionProfileRepository(
                 cachedWinery = option.winery,
                 cachedSuggestedPairing = option.suggestedPairing,
                 webSummary = option.webSummary,
-            ),
+            ).withUnknownMissingValues(),
         )
     }
 
@@ -139,10 +143,10 @@ class VarietyRegionProfileRepository(
     }
 
     private fun VarietyRegionProfile.toCachedWineOptionOrNull(): CachedWineOption? {
-        val name = cachedWineName?.takeIf(String::isNotBlank) ?: return null
+        val name = cachedWineName?.takeIf(MissingData::isKnown) ?: return null
         return CachedWineOption(
             name = name,
-            winery = cachedWinery?.takeIf(String::isNotBlank) ?: "Unknown",
+            winery = cachedWinery?.takeIf(MissingData::isKnown) ?: "Unknown",
             country = country,
             province = province,
             variety = variety,

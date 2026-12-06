@@ -1,0 +1,178 @@
+{
+  "total": 443,
+  "passed": 409,
+  "failed": 34,
+  "skipped": 0,
+  "failures": [
+    {
+      "class": "com.sheldondesousa.uncork.data.knowledge.ChatExtrasTest",
+      "test": "reviewQuestionsTakeTheGrapeAndCountryFromTheQuestionItself",
+      "message": "java.lang.AssertionError"
+    },
+    {
+      "class": "com.sheldondesousa.uncork.data.knowledge.OpinionWordCheckTest",
+      "test": "bothInstructionFilesCarryTheNewRule",
+      "message": "java.lang.AssertionError: wine_discussion_instruction.txt"
+    },
+    {
+      "class": "com.sheldondesousa.uncork.data.knowledge.PromptGroundingTest",
+      "test": "bothPromptsTellGemmaToStateWhatTheContextSaysAndNotToWriteRefusals",
+      "message": "java.lang.AssertionError: wine_discussion_instruction.txt"
+    },
+    {
+      "class": "com.sheldondesousa.uncork.data.knowledge.ReviewDigestNoteTest",
+      "test": "samplerHandlesSmallAndUnscoredPools",
+      "message": "java.lang.AssertionError: expected:<5> but was:<3>"
+    },
+    {
+      "class": "com.sheldondesousa.uncork.model.KaggleConversationResponderTest",
+      "test": "kaggleMissPrefersCachedResultOverConcurrentLiveWeb",
+      "message": "java.lang.RuntimeException: Method elapsedRealtime in android.os.SystemClock not mocked. See https://developer.android.com/r/studio-ui/build/not-mocked for details."
+    },
+    {
+      "class": "com.sheldondesousa.uncork.model.KaggleConversationResponderTest",
+      "test": "sharedCountryIsTheOnlyStructuredKaggleCriterion",
+      "message": "java.lang.RuntimeException: Method elapsedRealtime in android.os.SystemClock not mocked. See https://developer.android.com/r/studio-ui/build/not-mocked for details."
+    },
+    {
+      "class": "com.sheldondesousa.uncork.model.KaggleConversationResponderTest",
+      "test": "naturalPositiveConfirmationsOpenTheEnthusiastDatabase",
+      "message": "java.lang.RuntimeException: Method elapsedRealtime in android.os.SystemClock not mocked. See https://developer.android.com/r/studio-ui/build/not-mocked for details."
+    },
+    {
+      "class": "com.sheldondesousa.uncork.model.KaggleConversationResponderTest",
+      "test": "clarificationAnswersCarryIntoUpToThreeEnthusiastSuggestions",
+      "message": "java.lang.RuntimeException: Method elapsedRealtime in android.os.SystemClock not mocked. See https://developer.android.com/r/studio-ui/build/not-mocked for details."
+    },
+    {
+      "class": "com.sheldondesousa.uncork.model.KaggleConversationResponderTest",
+      "test": "gemmaStaysListedAsLoadingWhenTheWebSearchQuestionIsPublishedMidTurn",
+      "message": "java.lang.RuntimeException: Method elapsedRealtime in android.os.SystemClock not mocked. See https://developer.android.com/r/studio-ui/build/not-mocked for details."
+    },
+    {
+      "class": "com.sheldondesousa.uncork.model.KaggleConversationResponderTest",
+      "test": "enthusiastRequestUsesEveryCompleteCountryProvinceVarietyProfile",
+      "message": "java.lang.RuntimeException: Method elapsedRealtime in android.os.SystemClock not mocked. See https://developer.android.com/r/studio-ui/build/not-mocked for details."
+    },
+    {
+      "class": "com.sheldondesousa.uncork.model.KaggleConversationResponderTest",
+      "test": "preferencesDrivenCacheHitKeepsDatabaseFirstPriorityOverGemma",
+      "message": "java.lang.RuntimeException: Method elapsedRealtime in android.os.SystemClock not mocked. See https://developer.android.com/r/studio-ui/build/not-mocked for details."
+    },
+    {
+      "class": "com.sheldondesousa.uncork.model.KaggleConversationResponderTest",
+      "test": "threeGemmaCardsOfferKaggleThenKaggleCardsOfferBroaderWebSearch",
+      "message": "java.lang.RuntimeException: Method elapsedRealtime in android.os.SystemClock not mocked. See https://developer.android.com/r/studio-ui/build/not-mocked for details."
+    },
+    {
+      "class": "com.sheldondesousa.uncork.model.KaggleConversationResponderTest",
+      "test": "roseClarificationThenEnthusiastRequestReturnsKaggleCards",
+      "message": "java.lang.RuntimeException: Method elapsedRealtime in android.os.SystemClock not mocked. See https://developer.android.com/r/studio-ui/build/not-mocked for details."
+    },
+    {
+      "class": "com.sheldondesousa.uncork.model.KaggleConversationResponderTest",
+      "test": "yesQueriesKaggleForTheOriginalGemmaProfiles",
+      "message": "java.lang.RuntimeException: Method elapsedRealtime in android.os.SystemClock not mocked. See https://developer.android.com/r/studio-ui/build/not-mocked for details."
+    },
+    {
+      "class": "com.sheldondesousa.uncork.model.KaggleConversationResponderTest",
+      "test": "webResultAlreadyCoveredByKaggleIsNotCachedAgain",
+      "message": "java.lang.RuntimeException: Method elapsedRealtime in android.os.SystemClock not mocked. See https://developer.android.com/r/studio-ui/build/not-mocked for details."
+    },
+    {
+      "class": "com.sheldondesousa.uncork.model.KaggleConversationResponderTest",
+      "test": "webSearchIsOnlyOfferedAsAFollowUpNotRunAutomatically",
+      "message": "java.lang.RuntimeException: Method elapsedRealtime in android.os.SystemClock not mocked. See https://developer.android.com/r/studio-ui/build/not-mocked for details."
+    },
+    {
+      "class": "com.sheldondesousa.uncork.model.KaggleConversationResponderTest",
+      "test": "attributeFilteredKaggleMissStopsBeforeCacheAndWeb",
+      "message": "java.lang.RuntimeException: Method elapsedRealtime in android.os.SystemClock not mocked. See https://developer.android.com/r/studio-ui/build/not-mocked for details."
+    },
+    {
+      "class": "com.sheldondesousa.uncork.model.KaggleConversationResponderTest",
+      "test": "preferencesDrivenCompletionQueriesKaggleFromRecordedPreferencesNotGemmaCandidates",
+      "message": "java.lang.RuntimeException: Method elapsedRealtime in android.os.SystemClock not mocked. See https://developer.android.com/r/studio-ui/build/not-mocked for details."
+    },
+    {
+      "class": "com.sheldondesousa.uncork.model.KaggleConversationResponderTest",
+      "test": "exactKaggleMissTriesTheOriginalRequestBeforeExpandedGemmaCriteria",
+      "message": "java.lang.RuntimeException: Method elapsedRealtime in android.os.SystemClock not mocked. See https://developer.android.com/r/studio-ui/build/not-mocked for details."
+    },
+    {
+      "class": "com.sheldondesousa.uncork.model.KaggleConversationResponderTest",
+      "test": "incompleteGemmaOutputUsesItsTwoSharedStructuredCriteria",
+      "message": "java.lang.RuntimeException: Method elapsedRealtime in android.os.SystemClock not mocked. See https://developer.android.com/r/studio-ui/build/not-mocked for details."
+    },
+    {
+      "class": "com.sheldondesousa.uncork.model.KaggleConversationResponderTest",
+      "test": "sharedCountryAndProvinceAreBothUsedWithoutRequiringVariety",
+      "message": "java.lang.RuntimeException: Method elapsedRealtime in android.os.SystemClock not mocked. See https://developer.android.com/r/studio-ui/build/not-mocked for details."
+    },
+    {
+      "class": "com.sheldondesousa.uncork.model.KaggleConversationResponderTest",
+      "test": "shortAffirmativeRepliesToTheWebSearchQuestionAllRunTheSearch",
+      "message": "java.lang.RuntimeException: Method elapsedRealtime in android.os.SystemClock not mocked. See https://developer.android.com/r/studio-ui/build/not-mocked for details."
+    },
+    {
+      "class": "com.sheldondesousa.uncork.model.KaggleConversationResponderTest",
+      "test": "kaggleMissUsesTheSameCriteriaForWebSearch",
+      "message": "java.lang.RuntimeException: Method elapsedRealtime in android.os.SystemClock not mocked. See https://developer.android.com/r/studio-ui/build/not-mocked for details."
+    },
+    {
+      "class": "com.sheldondesousa.uncork.model.KaggleConversationResponderTest",
+      "test": "webResultMatchesViaPhraseEvidenceWhenTheStructuredFieldIsUnresolved",
+      "message": "java.lang.RuntimeException: Method elapsedRealtime in android.os.SystemClock not mocked. See https://developer.android.com/r/studio-ui/build/not-mocked for details."
+    },
+    {
+      "class": "com.sheldondesousa.uncork.model.KaggleConversationResponderTest",
+      "test": "webResultNotMatchingTheRecordedContextIsNotCachedEvenIfFullyResolved",
+      "message": "java.lang.RuntimeException: Method elapsedRealtime in android.os.SystemClock not mocked. See https://developer.android.com/r/studio-ui/build/not-mocked for details."
+    },
+    {
+      "class": "com.sheldondesousa.uncork.model.KaggleConversationResponderTest",
+      "test": "gemmaAlwaysRunsAlongsideKaggleRegardlessOfOutcome",
+      "message": "java.lang.RuntimeException: Method elapsedRealtime in android.os.SystemClock not mocked. See https://developer.android.com/r/studio-ui/build/not-mocked for details."
+    },
+    {
+      "class": "com.sheldondesousa.uncork.model.KaggleConversationResponderTest",
+      "test": "shortNegativeRepliesToTheWebSearchQuestionAllDeclineIt",
+      "message": "java.lang.RuntimeException: Method elapsedRealtime in android.os.SystemClock not mocked. See https://developer.android.com/r/studio-ui/build/not-mocked for details."
+    },
+    {
+      "class": "com.sheldondesousa.uncork.model.KaggleConversationResponderTest",
+      "test": "completedCoverageImmediatelyStartsKaggleLookup",
+      "message": "java.lang.RuntimeException: Method elapsedRealtime in android.os.SystemClock not mocked. See https://developer.android.com/r/studio-ui/build/not-mocked for details."
+    },
+    {
+      "class": "com.sheldondesousa.uncork.model.KaggleConversationResponderTest",
+      "test": "keywordFallbackResultsThatDontMatchTheRequestedCountryGetCloseAlternativesCopy",
+      "message": "java.lang.RuntimeException: Method elapsedRealtime in android.os.SystemClock not mocked. See https://developer.android.com/r/studio-ui/build/not-mocked for details."
+    },
+    {
+      "class": "com.sheldondesousa.uncork.model.KaggleConversationResponderTest",
+      "test": "fullBodiedRedReachesKaggleKeywordsAfterStructuredProfilesMiss",
+      "message": "java.lang.RuntimeException: Method elapsedRealtime in android.os.SystemClock not mocked. See https://developer.android.com/r/studio-ui/build/not-mocked for details."
+    },
+    {
+      "class": "com.sheldondesousa.uncork.model.KaggleConversationResponderTest",
+      "test": "webSearchFailureShowsARetryInsteadOfFallingThroughToTheModeChoiceApology",
+      "message": "java.lang.RuntimeException: Method elapsedRealtime in android.os.SystemClock not mocked. See https://developer.android.com/r/studio-ui/build/not-mocked for details."
+    },
+    {
+      "class": "com.sheldondesousa.uncork.model.KaggleConversationResponderTest",
+      "test": "redAndBoldDefineKaggleCandidatePoolWhenGemmaHasNoUsableCards",
+      "message": "java.lang.RuntimeException: Method elapsedRealtime in android.os.SystemClock not mocked. See https://developer.android.com/r/studio-ui/build/not-mocked for details."
+    },
+    {
+      "class": "com.sheldondesousa.uncork.model.KaggleConversationResponderTest",
+      "test": "fullerKaggleResultReplacesAValidSingleGemmaCard",
+      "message": "java.lang.RuntimeException: Method elapsedRealtime in android.os.SystemClock not mocked. See https://developer.android.com/r/studio-ui/build/not-mocked for details."
+    },
+    {
+      "class": "com.sheldondesousa.uncork.model.KaggleConversationResponderTest",
+      "test": "kaggleAndCacheMissQueryWebLast",
+      "message": "java.lang.RuntimeException: Method elapsedRealtime in android.os.SystemClock not mocked. See https://developer.android.com/r/studio-ui/build/not-mocked for details."
+    }
+  ]
+}

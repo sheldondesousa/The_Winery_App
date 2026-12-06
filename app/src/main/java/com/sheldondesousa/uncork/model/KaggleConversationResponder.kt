@@ -1,5 +1,6 @@
 package com.sheldondesousa.uncork.model
 
+import com.sheldondesousa.uncork.data.knowledge.TanninLevels
 import com.sheldondesousa.uncork.data.profile.CachedWineOption
 import com.sheldondesousa.uncork.data.profile.WineOptionCache
 import com.sheldondesousa.uncork.data.reviews.WineReview
@@ -630,6 +631,10 @@ class KaggleConversationResponder(
             ACIDITY_KEYWORDS -> acidity
             else -> "Unknown"
         }
+        if (keywordMap === TANNIN_KEYWORDS) {
+            if (TanninLevels.normalize(structuredValue).equals(expectedLabel, true)) return true
+            return TanninLevels.fromText(listOf(webSummary, reviewSummary, summary).joinToString(" ")).equals(expectedLabel, true)
+        }
         if (structuredValue.equals(expectedLabel, ignoreCase = true)) return true
         val phrases = keywordMap[expectedLabel].orEmpty()
         if (phrases.isEmpty()) return false
@@ -818,6 +823,7 @@ class KaggleConversationResponder(
             startIndex = maxOf(0, attributeIndex - 24),
             endIndex = minOf(normalizedQuery.length, attributeIndex + attribute.length + 24),
         )
+        if (attribute == "tannin") return TanninLevels.fromText(nearby)
         return when {
             listOf("high", "firm", "grippy", "bright", "crisp").any(nearby::contains) -> "High"
             listOf("medium", "moderate").any(nearby::contains) -> "Medium"

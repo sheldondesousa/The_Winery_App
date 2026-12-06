@@ -1,5 +1,6 @@
 package com.sheldondesousa.uncork.model
 
+import com.sheldondesousa.uncork.data.knowledge.MissingData
 import com.sheldondesousa.uncork.data.knowledge.GrapeProfileInternal
 import com.sheldondesousa.uncork.data.knowledge.GrapeLookup
 import com.sheldondesousa.uncork.data.knowledge.WineProductionProvider
@@ -111,10 +112,10 @@ class WineAskContext(
         country: String,
         preferredProvince: String,
     ): List<KaggleExtractedProfile> = runCatching { profiles.stylesFor(country, spellings) }.getOrNull().orEmpty()
-        .map { KaggleExtractedProfile(it.body, it.tannin, it.acidity, it.flavorNotes, it.province, it.country) }
+        .map { KaggleExtractedProfile(it.body, it.tannin?.let { value -> if (it.tanninLimitedEvidence) "$value*" else value }, it.acidity, it.flavorNotes, it.province, it.country) }
         .let { WineFactsNote.rowsForAskedPlace(it, preferredProvince, MAX_REGION_ROWS) }
 
-    private fun KaggleExtractedProfile.hasAnyValue() = !body.isNullOrBlank() || !tannin.isNullOrBlank() || !acidity.isNullOrBlank()
+    private fun KaggleExtractedProfile.hasAnyValue() = MissingData.isKnown(body) || MissingData.isKnown(tannin) || MissingData.isKnown(acidity)
 
     private fun String.isUnknown() = isBlank() || equals("Unknown", ignoreCase = true)
 

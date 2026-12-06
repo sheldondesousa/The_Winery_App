@@ -13,9 +13,9 @@ import kotlinx.coroutines.withContext
  * Where a winery is, according to the Wineries_Directory: its country, the region within it and, for some wineries,
  * a sub-region inside that region (blank when the directory gives none).
  */
-data class WineryLocation(val winery: String, val country: String, val region: String, val subRegion: String = "") {
+data class WineryLocation(val winery: String, val country: String, val region: String, val subRegion: String = "Unknown") {
     /** The most specific place first: "Sub-region, Region", or just the region when there is no sub-region. */
-    val place: String get() = listOf(subRegion, region).filter { it.isNotBlank() }.joinToString(", ")
+    val place: String get() = listOf(subRegion, region).filter(MissingData::isKnown).joinToString(", ")
 }
 
 /** A country, region or winery group in the browsable directory, with how many wineries it holds. */
@@ -30,12 +30,12 @@ data class DirectoryCount(val name: String, val count: Int)
 class WineriesDirectory(entries: List<WineryLocation>) {
     private class Keyed(val entry: WineryLocation, val name: String, val country: String, val region: String, val sub: String) {
         /** The region and the sub-region (when there is one): both are places a question can name. */
-        val places: List<String> = listOf(region, sub).filter { it.isNotBlank() }.distinct()
+        val places: List<String> = listOf(region, sub).filter(MissingData::isKnown).distinct()
     }
 
     // Each entry is normalised once; the lookups below all reuse these keys.
     private val keyed: List<Keyed> = entries.map {
-        Keyed(it, GrapeProfileInternal.normalize(it.winery), GrapeProfileInternal.normalize(it.country), GrapeProfileInternal.normalize(it.region), GrapeProfileInternal.normalize(it.subRegion))
+        Keyed(it, GrapeProfileInternal.normalize(it.winery), GrapeProfileInternal.normalize(it.country), it.region.takeIf(MissingData::isKnown)?.let(GrapeProfileInternal::normalize).orEmpty(), it.subRegion.takeIf(MissingData::isKnown)?.let(GrapeProfileInternal::normalize).orEmpty())
     }
     private val byName: Map<String, List<WineryLocation>> =
         keyed.groupBy({ it.name }, { it.entry })
@@ -82,7 +82,7 @@ class WineriesDirectory(entries: List<WineryLocation>) {
 
     /** The sub-regions of a region, alphabetised, with how many wineries each has; empty when the region has none. */
     fun subRegions(country: String, region: String): List<DirectoryCount> =
-        keyed.filter { it.entry.country == country && it.entry.region == region && it.entry.subRegion.isNotBlank() }
+        keyed.filter { it.entry.country == country && it.entry.region == region && MissingData.isKnown(it.entry.subRegion) }
             .groupingBy { it.entry.subRegion }.eachCount().map { DirectoryCount(it.key, it.value) }
             .sortedWith(compareBy(collator) { it.name })
 
@@ -94,7 +94,7 @@ class WineriesDirectory(entries: List<WineryLocation>) {
     fun wineriesIn(country: String, region: String, subRegion: String? = null): List<String> =
         keyed.filter {
             it.entry.country == country && it.entry.region == region &&
-                if (subRegion == null) it.entry.subRegion.isBlank() else it.entry.subRegion == subRegion
+                if (subRegion == null) !MissingData.isKnown(it.entry.subRegion) else it.entry.subRegion == subRegion
         }.map { it.entry.winery }.distinct().sortedWith(collator)
 
     /**
@@ -154,7 +154,7 @@ class WineriesDirectory(entries: List<WineryLocation>) {
     fun regionMentioned(text: String, countryHint: String? = null): Pair<String, String>? {
         // "Californian wineries" names California.
         val tokens = GrapeProfileInternal.normalize(text).split(' ').filter { it.isNotBlank() }.map { REGION_ADJECTIVES[it] ?: it }
-        val hint = countryHint?.takeIf { it.isNotBlank() }?.let { GrapeProfileInternal.normalize(it) }
+        val hint = countryHint?.takeIf(MissingData::isKnown)?.let { GrapeProfileInternal.normalize(it) }
         for (length in MAX_REGION_WORDS downTo 1) {
             for (start in 0..tokens.size - length) {
                 val phrase = tokens.subList(start, start + length).joinToString(" ")
@@ -181,7 +181,7 @@ class WineriesDirectory(entries: List<WineryLocation>) {
         val c = GrapeProfileInternal.normalize(country)
         val r = GrapeProfileInternal.normalize(region)
         if (r.isBlank() || byPlace.containsKey(c to r)) return emptyList()
-        return poolIn(c, r).groupingBy { it.subRegion.ifBlank { it.region } }.eachCount().entries.sortedByDescending { it.value }.map { it.key }
+        return poolIn(c, r).groupingBy { it.subRegion.takeIf(MissingData::isKnown) ?: it.region }.eachCount().entries.sortedByDescending { it.value }.map { it.key }
     }
 
     /** Wineries in a country's region: the exact region, else every region whose name contains the place word. */
@@ -195,7 +195,7 @@ class WineriesDirectory(entries: List<WineryLocation>) {
      */
     fun sampleIn(country: String, region: String? = null, limit: Int = 8, exclude: Set<String> = emptySet()): List<WineryLocation> {
         val c = GrapeProfileInternal.normalize(country)
-        val pool = if (region.isNullOrBlank()) byCountry[c].orEmpty() else poolIn(c, GrapeProfileInternal.normalize(region))
+        val pool = if (!MissingData.isKnown(region)) byCountry[c].orEmpty() else poolIn(c, GrapeProfileInternal.normalize(region.orEmpty()))
         // The order is fixed, so skipping the names already [exclude]d (lower-case) gives the next page of the same list.
         return pool.sortedBy { GrapeProfileInternal.normalize(it.winery).hashCode().toLong() * 2654435761L % 2147483647L }
             .distinctBy { it.winery.lowercase() }.filter { it.winery.lowercase() !in exclude }.take(limit)
@@ -206,12 +206,12 @@ class WineriesDirectory(entries: List<WineryLocation>) {
      * "Bordeaux, France" for a region, "France" for a country. A name the directory does not know is kept as given.
      */
     fun placeLabel(country: String, place: String?): String {
-        if (place.isNullOrBlank()) return country
-        val p = GrapeProfileInternal.normalize(place)
+        if (!MissingData.isKnown(place)) return country
+        val p = GrapeProfileInternal.normalize(place.orEmpty())
         val hit = byPlace[GrapeProfileInternal.normalize(country) to p]?.firstOrNull()
-            ?: return listOf(place.replaceFirstChar { it.uppercase() }, country).joinToString(", ")
+            ?: return listOf(place.orEmpty().replaceFirstChar { it.uppercase() }, country).joinToString(", ")
         val parts = if (GrapeProfileInternal.normalize(hit.region) == p) listOf(hit.region) else listOf(hit.subRegion, hit.region)
-        return (parts + hit.country).filter { it.isNotBlank() }.joinToString(", ")
+        return (parts + hit.country).filter(MissingData::isKnown).joinToString(", ")
     }
 
     /** True when [name] is a region of [country] in the directory (as opposed to a sub-region beneath one). */
@@ -224,15 +224,15 @@ class WineriesDirectory(entries: List<WineryLocation>) {
     /** Whether [winery] really is in [country] and, when given, in [place] (its region or sub-region). */
     fun belongsTo(winery: WineryLocation, country: String, place: String? = null): Boolean {
         if (GrapeProfileInternal.normalize(winery.country) != GrapeProfileInternal.normalize(country)) return false
-        if (place.isNullOrBlank()) return true
-        val p = GrapeProfileInternal.normalize(place)
+        if (!MissingData.isKnown(place)) return true
+        val p = GrapeProfileInternal.normalize(place.orEmpty())
         return p == GrapeProfileInternal.normalize(winery.region) || p == GrapeProfileInternal.normalize(winery.subRegion) ||
             " ${GrapeProfileInternal.normalize(winery.region)} ".contains(" $p ") || " ${GrapeProfileInternal.normalize(winery.subRegion)} ".contains(" $p ")
     }
 
     fun countOf(country: String, region: String? = null): Int {
         val c = GrapeProfileInternal.normalize(country)
-        return if (region.isNullOrBlank()) byCountry[c].orEmpty().size else poolIn(c, GrapeProfileInternal.normalize(region)).size
+        return if (!MissingData.isKnown(region)) byCountry[c].orEmpty().size else poolIn(c, GrapeProfileInternal.normalize(region.orEmpty())).size
     }
 
     companion object {
@@ -274,7 +274,7 @@ class WineriesDirectory(entries: List<WineryLocation>) {
             val entries = lines.asSequence().filter { it.isNotBlank() }.mapNotNull { line ->
                 val cells = parseCsvLine(line)
                 val winery = cells.getOrNull(wineryAt).orEmpty()
-                if (winery.isBlank()) null
+                if (!MissingData.isKnown(winery)) null
                 else WineryLocation(
                     winery, cells.getOrNull(countryAt).orEmpty(), cells.getOrNull(regionAt).orEmpty(),
                     if (subRegionAt >= 0) cells.getOrNull(subRegionAt).orEmpty() else "",

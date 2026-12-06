@@ -1,0 +1,2 @@
+# Python 3.12; offline generation only, never an Android dependency.
+litert-lm==0.18.0

@@ -22,7 +22,7 @@ class WineReviewRepositoryQueryVocabularyTest {
         // separate, mismatched evidence-phrase vocabulary.
         val criteria = WinePreferences(
             body = "Medium-Bodied",
-            tannin = "Astringent",
+            tannin = "High",
             acidity = "Tart",
         ).toSelectionCriteria()
 

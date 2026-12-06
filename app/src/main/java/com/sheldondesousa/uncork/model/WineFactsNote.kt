@@ -1,5 +1,6 @@
 package com.sheldondesousa.uncork.model
 
+import com.sheldondesousa.uncork.data.knowledge.MissingData
 import com.sheldondesousa.uncork.data.knowledge.InternalGrapeProfile
 import com.sheldondesousa.uncork.data.knowledge.GrapeLookup
 import com.sheldondesousa.uncork.data.knowledge.ResolvedProduction
@@ -178,7 +179,7 @@ object WineFactsNote {
     private fun isKnown(value: String) = value.isNotBlank() && !value.equals("Unknown", ignoreCase = true)
 
     private fun KaggleExtractedProfile.hasAnyValue() =
-        !body.isNullOrBlank() || !tannin.isNullOrBlank() || !acidity.isNullOrBlank()
+        MissingData.isKnown(body) || MissingData.isKnown(tannin) || MissingData.isKnown(acidity)
 
     /** "full*" means thin evidence in the saved profiles; say so in words and drop the asterisk. */
     private fun String.styleWords(): String =
@@ -236,10 +237,10 @@ object WineFactsNote {
                 if (country.isNotBlank()) add("country: $country")
             }
             val facts = buildList {
-                style.body?.takeIf { it.isNotBlank() }?.let { add("body ${it.styleWords()}") }
-                style.tannin?.takeIf { it.isNotBlank() }?.let { add("tannin ${it.styleWords()}") }
-                style.acidity?.takeIf { it.isNotBlank() }?.let { add("acidity ${it.styleWords()}") }
-                if (style.flavorNotes.isNotEmpty()) add("flavours ${style.flavorNotes.joinToString(", ")}")
+                style.body?.takeIf(MissingData::isKnown)?.let { add("body ${it.styleWords()}") }
+                style.tannin?.takeIf { it.isNotBlank() && !it.equals("Unknown", true) }?.let { add("tannin ${it.styleWords()}") }
+                style.acidity?.takeIf(MissingData::isKnown)?.let { add("acidity ${it.styleWords()}") }
+                if (style.flavorNotes.any(MissingData::isKnown)) add("flavours ${style.flavorNotes.filter(MissingData::isKnown).joinToString(", ")}")
             }
             val line = (entities + facts).joinToString("; ")
             if (style.otherPlace && askedPlace.isNotBlank() && !saidNoReviews) {
@@ -261,10 +262,10 @@ object WineFactsNote {
         return rows.mapIndexed { i, style ->
             val place = placeLabel(style.country, style.province)
             val facts = buildList {
-                style.body?.takeIf { it.isNotBlank() }?.let { add("body ${it.styleWords()}") }
-                style.tannin?.takeIf { it.isNotBlank() }?.let { add("tannin ${it.styleWords()}") }
-                style.acidity?.takeIf { it.isNotBlank() }?.let { add("acidity ${it.styleWords()}") }
-                if (style.flavorNotes.isNotEmpty()) add("flavours ${style.flavorNotes.joinToString(", ")}")
+                style.body?.takeIf(MissingData::isKnown)?.let { add("body ${it.styleWords()}") }
+                style.tannin?.takeIf { it.isNotBlank() && !it.equals("Unknown", true) }?.let { add("tannin ${it.styleWords()}") }
+                style.acidity?.takeIf(MissingData::isKnown)?.let { add("acidity ${it.styleWords()}") }
+                if (style.flavorNotes.any(MissingData::isKnown)) add("flavours ${style.flavorNotes.filter(MissingData::isKnown).joinToString(", ")}")
             }.joinToString("; ")
             if (i == 0) "I don't have information for $askedPlace, but some enthusiasts from $place say: $facts." else "Some enthusiasts from $place say: $facts."
         }.joinToString(" ")

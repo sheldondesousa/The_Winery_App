@@ -19,7 +19,7 @@ class GuidedSelectionStateTest {
         assertTrue(GuidedCriteria(country = "France").valid)
         assertTrue(GuidedCriteria(province = "Bordeaux").valid)
         assertTrue(GuidedCriteria(wineType = "Sparkling").valid)
-        assertTrue(GuidedCriteria(tannin = "Smooth").valid)
+        assertTrue(GuidedCriteria(tannin = "Low").valid)
         assertTrue(GuidedCriteria(body = "Full-Bodied").valid)
         assertTrue(GuidedCriteria(acidity = "Crisp").valid)
         assertTrue(criteria.valid)
@@ -32,7 +32,7 @@ class GuidedSelectionStateTest {
 
     @Test fun eachSelectedFieldCountsOnceAndCountIncludesLocationOnce() {
         val criteria = GuidedCriteria(country = "France", province = "Bordeaux", wineType = "Red",
-            sweetness = "Bone-Dry", tannin = "Smooth")
+            sweetness = "Bone-Dry", tannin = "Low")
         assertTrue(criteria.valid)
         assertEquals(4, criteria.filterCount)
         assertEquals("Red", criteria.constraints()["wine_type"])
@@ -74,13 +74,13 @@ class GuidedSelectionStateTest {
             received += c.constraints(); calls += Triple(band, offset, seed)
             ReviewsPage(listOf(card.copy(name = "$band wine")), hasMore = false)
         }, newSeed = { 42L })
-        state.selection = GuidedCriteria(tannin = "Smooth")
+        state.selection = GuidedCriteria(tannin = "Low")
         assertFalse(state.showResults)
         state.search()
         yield()
         assertTrue(state.showResults)
         assertEquals(ScoreBand.Top, state.scoreTab)
-        assertEquals(setOf(mapOf("tannin" to "Smooth")), received)
+        assertEquals(setOf(mapOf("tannin" to "Low")), received)
         assertEquals(setOf(ScoreBand.Top to 0, ScoreBand.Standard to 0), calls.map { it.first to it.second }.toSet())
         assertTrue(calls.all { it.third == 42L })
         assertEquals(listOf("Top wine"), state.visibleReviews(ScoreBand.Top).map { it.name })

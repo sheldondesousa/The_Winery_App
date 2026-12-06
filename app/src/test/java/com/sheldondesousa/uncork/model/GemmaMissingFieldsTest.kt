@@ -122,7 +122,7 @@ class GemmaMissingFieldsTest {
 
         assertEquals("Château Margaux", enriched.winery)
         assertEquals("Full-Bodied", enriched.body)
-        assertEquals("Astringent", enriched.tannin)
+        assertEquals("High", enriched.tannin)
         assertEquals("blackcurrant, cedar", enriched.flavorNotes)
         assertEquals("A structured Bordeaux red.", enriched.summary)
         assertEquals("Roast lamb", enriched.suggestedPairing)
