@@ -26,7 +26,12 @@ class WineReviewDatabaseInstaller(
         installMutex.withLock {
             installedFile?.takeIf(File::isFile)?.let { return@withLock it }
             if (databaseFile.isUsableWineReviewDatabase()) {
-                standardizeTannin(databaseFile)
+                // Pinned Chat assets are already normalized. Opening them read/write can
+                // add Android locale metadata and change their verified file checksum.
+                if (dataset.sha256 == null) {
+                    standardizeTannin(databaseFile)
+                    standardizeUnknownRegions(databaseFile)
+                }
                 installedFile = databaseFile
                 return@withLock databaseFile
             }
@@ -49,6 +54,23 @@ class WineReviewDatabaseInstaller(
             }
             databaseFile.also { installedFile = it }
         }
+    }
+
+    /** Refresh immutable reference data; Android's platform SQLite cannot rebuild the shipped FTS5 index. */
+    private fun standardizeUnknownRegions(file: File) {
+        val needsRefresh = SQLiteDatabase.openDatabase(file.absolutePath, null, SQLiteDatabase.OPEN_READONLY).use { db ->
+            DatabaseUtils.longForQuery(db, "SELECT count(*) FROM wine_reviews WHERE lower(trim(province))='other'", null) > 0L
+        }
+        if (!needsRefresh) return
+        applicationContext.assets.open(dataset.assetName).use { input ->
+            FileOutputStream(partialFile).buffered(COPY_BUFFER_BYTES).use { output -> input.copyTo(output, COPY_BUFFER_BYTES) }
+        }
+        check(partialFile.isUsableWineReviewDatabase()) { "Cleaned review data failed validation." }
+        SQLiteDatabase.openDatabase(partialFile.absolutePath, null, SQLiteDatabase.OPEN_READONLY).use { db ->
+            check(DatabaseUtils.longForQuery(db, "SELECT count(*) FROM wine_reviews WHERE lower(trim(province))='other'", null) == 0L)
+        }
+        // Same directory: atomically replace only the bundled reference file, never user-owned data.
+        check(partialFile.renameTo(file)) { "Could not activate cleaned review data." }
     }
 
     private fun standardizeTannin(file: File) {

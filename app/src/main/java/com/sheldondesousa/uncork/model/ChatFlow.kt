@@ -31,7 +31,7 @@ internal object ChatFlowText {
             "##Body (weight)##\n**Light, Medium, Full**\n\n" +
             "##Tannin (dryness)##\n**None, Low, Medium, High**\n\n" +
             "##Acidity (sourness)##\n**Soft, Crisp, Tart**"
-    const val CURIOUS_TRANSITION = "Happy to chat — what's on your mind about wine or pairings?"
+    const val CURIOUS_TRANSITION = "Happy to chat — what's on your mind about wine?"
     const val FIND_WINE_HANDOVER_INTRO =
         "Sure, Let's find you a wine. But first, I'm going to need some details to assist you better."
     const val CONTINUE_CONVERSATION_LABEL = "Continue Conversation"
@@ -82,7 +82,7 @@ internal fun isNoPreference(reply: String): Boolean {
  * "res") that should just get an apology and a repeat of the current question.
  */
 internal fun isLikelyDigression(reply: String): Boolean {
-    if (reply.contains('?')) return true
+    if (reply.contains('?') || isOpenDiscussionQuestion(reply)) return true
     val wordCount = reply.chatNormalized().split(' ').count(String::isNotBlank)
     return wordCount >= 4
 }
@@ -133,9 +133,18 @@ internal fun requestsFindWineSwitch(reply: String): Boolean {
     return FIND_WINE_SWITCH_PHRASES.any(normalized::contains)
 }
 
-/** Matches the handover prompt's "Continue Conversation" quick reply, tapped or typed. */
+/** Questions should reach Chat even if they also contain a preference word such as red or France. */
+internal fun isOpenDiscussionQuestion(reply: String): Boolean =
+    Regex("^(what (?:is|are|does|do)|how (?:is|are|does|do)|why|tell me|explain|describe|do you know|can you explain)\\b")
+        .containsMatchIn(reply.chatNormalized())
+
+/** Matches a deliberate return to discussion, including the handover quick reply. */
 internal fun requestsContinueConversation(reply: String): Boolean =
-    reply.chatNormalized() == ChatFlowText.CONTINUE_CONVERSATION_LABEL.chatNormalized()
+    reply.chatNormalized() in setOf(
+        ChatFlowText.CONTINUE_CONVERSATION_LABEL.chatNormalized(), "back to chat", "return to chat",
+        "switch to chat", "lets chat", "let us chat", "stop finding wine", "stop the wine finder",
+        "i just want to chat", "i want to learn about wine",
+    )
 
 private val TYPE_KEYWORDS: Map<String, List<String>> = linkedMapOf(
     "red" to listOf("red"),

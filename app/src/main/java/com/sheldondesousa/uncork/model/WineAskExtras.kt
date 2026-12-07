@@ -16,6 +16,12 @@ import com.sheldondesousa.uncork.data.reviews.WineryWinesSample
 
 /** Extra context for one question in a chat: added in front of the question only when the question needs it. */
 interface AskExtras {
+    val usesSearchTool: Boolean get() = false
+    suspend fun lookupWithContext(query: String, summary: String?): AskLookup = lookup(query)
+    fun recordChatTurn(query: String, answer: String) {}
+    fun spellingSuggestion(query: String): ChatSpellingSuggestion? = null
+    fun replaceCorrectedSubject(question: String, correction: String): String = correction
+
     /** Blocks to add before [query], or null when the question needs nothing extra. */
     suspend fun forQuestion(query: String): String?
 
@@ -33,6 +39,9 @@ interface AskExtras {
 
     /** Forget what has been sent. Called when the conversation is rebuilt and so has lost earlier blocks. */
     fun reset()
+
+    /** Re-send source facts after model history is shortened, keeping follow-up and pagination state. */
+    fun refreshFacts() = reset()
 }
 
 /**
@@ -380,6 +389,8 @@ object WineryIntent {
  */
 class WineAskExtras(
     private val knowledge: GrapeProfileInternal,
+    /** Chat accepts a bare grape/place as an answer to its preceding question. Ask keeps its existing behavior. */
+    private val chatFollowUps: Boolean = false,
     /** Grapes already covered by the first message; not sent again. */
     private val ownGrapes: Set<String> = emptySet(),
     /** The open wine's grape (all its database spellings) and country, for questions that name no grape or no country. */
@@ -562,6 +573,26 @@ class WineAskExtras(
     private suspend fun standalone(query: String): String {
         val directory = loadWineries?.let { runCatching { it() }.getOrNull() }
         val namesPlace = CountryMentions.find(query).isNotEmpty() || directory?.regionMentioned(query, null) != null
+        if (chatFollowUps && previousQuestion != null) {
+            val place = directory?.regionMentioned(query, null)?.second
+                ?: CountryMentions.find(query).singleOrNull()
+            val grape = GrapeVarietyLookup.findMentioned(query).singleOrNull()?.name
+            val topic = place ?: grape
+            val normalizedReply = GrapeProfileInternal.normalize(query)
+            val shortAnswer = normalizedReply.replace(Regex("^(?:(?:i meant|i mean|no|sorry|actually|rather)(?: in| from)?|in|from) +"), "")
+            if (topic != null && shortAnswer == GrapeProfileInternal.normalize(topic)) {
+                var previous = previousQuestion!!
+                val oldTopic = if (place != null) recentTopics.lastOrNull()?.place else recentTopics.lastOrNull()?.grape
+                if (oldTopic != null) {
+                    previous = Regex("(?i)(?<![\\p{L}])${Regex.escape(oldTopic)}(?![\\p{L}])").replace(previous, " ")
+                }
+                // A correction may replace a misspelled place that no directory entry could recognise.
+                if (place != null && shortAnswer != normalizedReply) {
+                    previous = previous.replace(Regex("(?i)\\s+(in|from)\\s+[^?!.]+[?!.]*$"), "")
+                }
+                return previous.trimEnd('?', '.', ' ') + if (place != null) " in $place?" else " about $grape?"
+            }
+        }
         return FollowUp.rewrite(
             query, previousQuestion, recentTopics.toList(),
             namesGrape = GrapeVarietyLookup.findMentioned(query).isNotEmpty(), namesPlace = namesPlace, countries = CountryMentions.find(query),
@@ -1031,7 +1062,7 @@ class WineAskExtras(
     private suspend fun wineryListFor(query: String): String? {
         wineryWinesAnswer(query)?.let { return it }
         val more = lastWineryTopic != null && WineryIntent.asksForMore(query)
-        if (!more && !WineryIntent.asksForList(query)) return null
+        if (!more && !WineryIntent.asksForList(query) && !(chatFollowUps && WineryIntent.asksAboutWineries(query) && Regex("(?i)\\b(?:know|have)\\s+(?:any|some)\\b").containsMatchIn(query))) return null
         val count = WineryIntent.requestedCount(query)
         val countriesNamed = CountryMentions.find(query)
         val grapeNamed = GrapeVarietyLookup.findMentioned(query).firstOrNull()
@@ -1039,12 +1070,13 @@ class WineAskExtras(
         countriesNamed.firstOrNull()?.let { lastCountry = it }
         val wineryCountry = countriesNamed.firstOrNull() ?: lastCountry ?: ownCountry.takeIf { it.isNotBlank() }
         val region = directory?.regionMentioned(query, wineryCountry)
+        if (chatFollowUps && region != null) lastCountry = region.first
         // "10 more" names nothing new, so it continues the last list. Anything named starts (or continues) that topic.
         val topic = if (more && grapeNamed == null && countriesNamed.isEmpty() && region == null) lastWineryTopic!! else {
             // A grape (named, or the open wine's) gives wineries with reviews of it, otherwise the place named.
             val focus = grapeNamed?.let { it.name to it.databaseNames } ?: ownVariety.firstOrNull()?.let { it to ownVariety }
             when {
-                focus != null -> WineryTopic(focus, wineryCountry, null)
+                focus != null -> WineryTopic(focus, if (chatFollowUps) region?.first ?: wineryCountry else wineryCountry, null)
                 else -> WineryTopic(null, null, region ?: wineryCountry?.let { it to "" } ?: return null)
             }
         }
@@ -1094,6 +1126,11 @@ class WineAskExtras(
         val what = topic.grape?.let { "with reviews of ${it.first}${topic.country?.let { c -> " in $c" }.orEmpty()}" }
             ?: "in ${listOfNotNull(topic.place?.second?.takeIf { it.isNotBlank() }, topic.place?.first).joinToString(", ")}"
         return "That is every winery I have listed $what. Ask about another grape, region or country and I can list wineries there."
+    }
+
+    override fun refreshFacts() {
+        sentGrapes.clear(); sentKaggleExtracted.clear(); sentWineries.clear()
+        sentReviews.clear(); sentProduction.clear(); sentAskPlace.clear()
     }
 
     override fun reset() {

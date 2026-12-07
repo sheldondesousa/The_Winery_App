@@ -3,7 +3,7 @@ package com.sheldondesousa.uncork
 import com.sheldondesousa.uncork.model.ChatEmbeddingModel
 import com.sheldondesousa.uncork.model.ChatEmbeddingSearch
 import com.sheldondesousa.uncork.model.ChatSemanticExtras
-import com.sheldondesousa.uncork.ui.conversation.ChatEmbeddingRoute
+import com.sheldondesousa.uncork.ui.conversation.ChatEmbeddingControls
 import android.os.Bundle
 import android.util.Log
 import androidx.activity.ComponentActivity
@@ -75,6 +75,7 @@ private class AskSession(
 
 class MainActivity : ComponentActivity() {
     private lateinit var gemmaResponder: GemmaConversationResponder
+    private lateinit var chatEmbeddingSearch: ChatEmbeddingSearch
 
     /** Set once the UI exists; lets Chat hand its finished answers to the shared Results page. */
     @Volatile
@@ -93,7 +94,7 @@ class MainActivity : ComponentActivity() {
         val varietyRegionDatabase = VarietyRegionDatabase.getInstance(applicationContext)
         val wineReviewRepository = WineReviewRepository(applicationContext)
         val chatWineReviews = WineReviewRepository(applicationContext,
-            com.sheldondesousa.uncork.data.reviews.WineReviewDataset.ChatBalanced)
+            com.sheldondesousa.uncork.data.reviews.WineReviewDataset.ChatFull)
         val wineOptionCache = VarietyRegionProfileRepository(
             varietyRegionDatabase.varietyRegionProfileDao(),
         )
@@ -107,8 +108,10 @@ class MainActivity : ComponentActivity() {
                 }
         }
         val chatReviewDatabaseJob = lifecycleScope.launch {
+            com.sheldondesousa.uncork.data.reviews.WineReviewDatabaseInstaller(applicationContext,
+                com.sheldondesousa.uncork.data.reviews.WineReviewDataset.ChatBalanced).ensureInstalled()
             runCatching { chatWineReviews.prepare() }.onFailure { error ->
-                Log.w("ChatWineReviewDatabase", "Balanced Chat review database could not be prepared.", error)
+                Log.w("ChatWineReviewDatabase", "Full Chat review database could not be prepared.", error)
             }
         }
         gemmaResponder = GemmaConversationResponder(applicationContext, modelFileManager.modelFile)
@@ -134,9 +137,16 @@ class MainActivity : ComponentActivity() {
         )
         // Only Chat adds semantic matching after the existing on-demand lookups.
         val chatEmbeddingModel = ChatEmbeddingModel(applicationContext)
-        val chatEmbeddingSearch = ChatEmbeddingSearch(applicationContext, chatEmbeddingModel)
+        chatEmbeddingSearch = ChatEmbeddingSearch(applicationContext, chatEmbeddingModel)
         gemmaResponder.attachCuriousExtras(ChatSemanticExtras(
-            exact = chatContext.extrasForChat(), search = chatEmbeddingSearch::search,
+            exact = chatContext.extrasForChat(),
+            fullSearchEnabled = { chatEmbeddingSearch.enabled && chatEmbeddingSearch.fullCoverage },
+            toolLookup = { query, summary -> chatEmbeddingSearch.routedLookup(query, summary, gemmaResponder::planChatSearch, gemmaResponder::rewriteChatQuestion) },
+            contextRoutingEnabled = { chatEmbeddingSearch.enabled && chatEmbeddingSearch.available },
+            clearToolMemory = chatEmbeddingSearch::clearMemory,
+            spelling = chatEmbeddingSearch::spellingSuggestion,
+            correctSubject = chatEmbeddingSearch::replaceCorrectedSubject,
+            search = chatEmbeddingSearch::search,
         ))
         val conversationResponder = KaggleConversationResponder(
             gemmaResponder = gemmaResponder,
@@ -309,16 +319,13 @@ class MainActivity : ComponentActivity() {
                             onBack = onBackToLanding,
                             onHome = onBackToLanding,
                         )
-                        AppTab.Conversation -> ChatEmbeddingRoute(
-                            search = chatEmbeddingSearch,
-                        ) {
-                            ConversationRoute(
-                                responder = conversationResponder,
-                                state = conversationState,
-                                onSuggestionClick = { stageWine = it.toStageWine() },
-                                onBack = onBackToLanding,
-                            )
-                        }
+                        AppTab.Conversation -> ConversationRoute(
+                            responder = conversationResponder,
+                            state = conversationState,
+                            onSuggestionClick = { stageWine = it.toStageWine() },
+                            onBack = onBackToLanding,
+                            headerContent = { ChatEmbeddingControls(chatEmbeddingSearch) },
+                        )
                         AppTab.Favorites -> FavoritesRoute(
                             favorites = favorites,
                             onFavoriteClick = { stageWine = it.toStageWine() },
@@ -384,6 +391,7 @@ class MainActivity : ComponentActivity() {
                         prepareChat = { onProgress ->
                             chatEmbeddingModel.download { onProgress(it) }
                             onProgress(null)
+                            chatReviewDatabaseJob.join()
                             chatEmbeddingSearch.prepare()
                             if (chatEmbeddingSearch.available) chatEmbeddingSearch.enabled = chatEmbeddingSearch.preferredEnabled
                         },
@@ -409,6 +417,7 @@ class MainActivity : ComponentActivity() {
 
     override fun onDestroy() {
         gemmaResponder.close()
+        if (::chatEmbeddingSearch.isInitialized) chatEmbeddingSearch.close()
         super.onDestroy()
     }
 }

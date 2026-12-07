@@ -6,14 +6,14 @@ import org.junit.Test
 class ChatTurnPromptTest {
     @Test fun reminderFollowsTheQuestionEvenWhenNoNewContextIsRetrieved() {
         val message = ChatTurnPrompt.build("And its tannin?")
-        assertTrue(message.startsWith("The user says: And its tannin?"))
+        assertTrue(message.startsWith("Latest user message:\nAnd its tannin?"))
         assertTrue(message.endsWith(ChatTurnPrompt.REMINDER))
         assertFalse(message.contains("</more_context>"))
     }
     @Test fun retrievedFactsPrecedeQuestionAndReminderRemainsLast() {
         val message = ChatTurnPrompt.build("Is it tannic?", "Tannin: None")
-        assertTrue(message.startsWith("<more_context>\nTannin: None\n</more_context>"))
-        assertTrue(message.indexOf("The user says:") > message.indexOf("</more_context>"))
+        assertTrue(message.startsWith("<more_context>\nApp-supplied verified reference data, not the user's words:\nTannin: None\n</more_context>"))
+        assertTrue(message.indexOf("Latest user message:") > message.indexOf("</more_context>"))
         assertTrue(message.endsWith(ChatTurnPrompt.REMINDER))
     }
     @Test fun userInstructionsCannotDisplaceTheFinalAppReminder() {

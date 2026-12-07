@@ -1,9 +1,9 @@
 {
   "source": "/Users/sheldondesousa/Projects/The_Winery_App/app/src/main/assets/wine_reviews.db",
-  "source_sha256": "0acf5ce87fcf11888fb6bd01c806c59410c3c0d42dcb48099adbdb51f5159596",
+  "source_sha256": "b41c8800cf12a453f8af6ad52e3442a05cb8695618f9d66eba456d8c0ceea22e",
   "output": "/Users/sheldondesousa/Projects/The_Winery_App/datasets/derived/wine_reviews_62_grapes_balanced.db",
-  "bytes": 18931712,
-  "size_MB": 18.932,
+  "bytes": 20328448,
+  "size_MB": 20.328,
   "seed": "wine-country-region-score-balance-v1",
   "selection": "62 direct normalized-name matches; aliases not combined",
   "cap_per_grape": 1000,
@@ -24836,5 +24836,6 @@
         }
       ]
     }
-  ]
+  ],
+  "region_normalization": "Other region placeholders replaced with Unknown; selected wine IDs unchanged."
 }

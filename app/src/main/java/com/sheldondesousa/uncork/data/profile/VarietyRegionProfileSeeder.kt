@@ -16,6 +16,7 @@ suspend fun seedFromAssetsIfEmpty(
     db: VarietyRegionDatabase,
 ) = withContext(Dispatchers.IO) {
     val dao = db.varietyRegionProfileDao()
+    dao.normalizeOtherRegions()
     if (dao.count() > 0) return@withContext
 
     val json = try {

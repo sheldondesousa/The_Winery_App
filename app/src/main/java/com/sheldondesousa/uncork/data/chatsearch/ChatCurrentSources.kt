@@ -8,13 +8,22 @@ import org.json.JSONObject
 import java.io.File
 
 /** Resolves a search hit against the actual current source, never the index's copied description. */
-internal class ChatCurrentSources(private val context: Context) {
+internal class ChatCurrentSources(
+    private val context: Context,
+    private val localSourceDirectory: File? = null,
+    private val reviewFile: File = File(context.noBackupFilesDir, "wine-reviews/wine_reviews.db"),
+) {
     private val cache = mutableMapOf<String, Map<String, JSONObject>>()
     private val production by lazy {
         com.sheldondesousa.uncork.data.knowledge.WineProduction.fromJson(text("knowledge/french_wine_production.json"))
     }
+    fun readableProduction(record: JSONObject): JSONObject = ChatProductionContext.enrich(production, record)
     fun productionPath(grape: String, place: String): List<String>? = production.grape(grape)?.let { production.pathTo(it, place) }
-    private fun text(asset: String) = context.assets.open(asset).bufferedReader().use { it.readText() }
+    private fun text(asset: String): String = if (localSourceDirectory == null) {
+        context.assets.open(asset).bufferedReader().use { it.readText() }
+    } else {
+        File(localSourceDirectory, asset).bufferedReader().use { it.readText() }
+    }
     fun resolve(type: String, id: String): JSONObject? {
         if (type == "wine_review") return review(id)
         val records = cache.getOrPut(type) {
@@ -58,7 +67,7 @@ internal class ChatCurrentSources(private val context: Context) {
 
     private fun review(id: String): JSONObject? {
         if (id.toLongOrNull() == null) return null
-        val file = File(context.noBackupFilesDir, "wine-reviews/wine_reviews.db")
+        val file = reviewFile
         if (!file.isFile) return null
         return SQLiteDatabase.openDatabase(file.absolutePath, null, SQLiteDatabase.OPEN_READONLY).use { db ->
             db.rawQuery("SELECT ${REVIEW_COLUMNS.joinToString()} FROM wine_reviews WHERE id=?", arrayOf(id)).use { cursor ->

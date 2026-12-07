@@ -15,7 +15,7 @@ class ChatSearchDatabaseTest {
     @Test fun packagedVectorsRespectExactFiltersAndResolveToCurrentSourceRecords() = runBlocking {
         assumeTrue(Build.FINGERPRINT.contains("generic") || Build.MODEL.contains("sdk_gphone"))
         val context = InstrumentationRegistry.getInstrumentation().targetContext
-        val index = ChatSearchDatabase(context)
+        val index = ChatSearchDatabase(context, preferFull = false)
         assertTrue("Precomputed Chat database must be packaged", index.prepare())
         var count = 0
         index.scan(ChatSearchFilters(countries = listOf("france"), grapes = listOf("chardonnay"),

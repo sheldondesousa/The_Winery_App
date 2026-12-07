@@ -1,7 +1,6 @@
 package com.sheldondesousa.uncork.model
 
 import com.sheldondesousa.uncork.data.chatsearch.ChatSearchFilters
-import com.sheldondesousa.uncork.data.reviews.GrapeVarieties
 
 /** Conservative extraction: numbers stay exact filters, never semantic approximations. */
 internal object ChatSearchQuery {
@@ -22,9 +21,8 @@ internal object ChatSearchQuery {
             countryText = Regex("(?i)(^| )${Regex.escape(place)}(?= |$)").replace(countryText, " ")
         }
         val countryKeys = (mentioned(countries, countryText.chatNormalized()) + CountryMentions.find(countryText).map { it.chatNormalized() }).distinct()
-        val grapeKeys = (mentioned(grapes) + GrapeVarieties.all.filter { variety ->
-            variety.databaseNames.any { " $normalized ".contains(" ${it.chatNormalized()} ") }
-        }.flatMap { it.databaseNames }.map { it.chatNormalized() }).distinct()
+        val grapeKeys = (mentioned(grapes) + com.sheldondesousa.uncork.data.reviews.GrapeVarietyLookup
+            .findMentioned(query).flatMap { it.databaseNames }.map { it.chatNormalized() }).distinct()
         val rating = ratings(query)
         return ChatSearchFilters(countryKeys, provinceKeys, subRegionKeys, grapeKeys,
             rating.first, rating.second,
@@ -32,7 +30,9 @@ internal object ChatSearchQuery {
                 rating.first != null || rating.second != null || ReviewIntent.asksForReviews(query) -> "wine_review"
                 ProductionIntent.asksHowMade(query) -> "production"
                 WineryIntent.asksAboutWineries(query) -> "winery"
-                else -> null
+                // General wine knowledge should not rank every individual review and winery.
+                countryKeys.isNotEmpty() || provinceKeys.isNotEmpty() || subRegionKeys.isNotEmpty() -> "regional_profile"
+                else -> "grape_profile"
             })
     }
 

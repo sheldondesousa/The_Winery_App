@@ -41,6 +41,7 @@ internal data class ChatSearchFilters(
     val minRating: Int? = null,
     val maxRating: Int? = null,
     val sourceType: String? = null,
+    val wineries: List<String> = emptyList(),
 ) {
     fun sql(): Pair<String, Array<String>> {
         val clauses = mutableListOf<String>()
@@ -55,6 +56,7 @@ internal data class ChatSearchFilters(
         values("province_key", provinces)
         values("sub_region_key", subRegions)
         values("grape_key", grapes)
+        values("winery", wineries)
         minRating?.let { clauses += "rating >= ?"; args += it.toString() }
         maxRating?.let { clauses += "rating <= ?"; args += it.toString() }
         sourceType?.let { clauses += "source_type = ?"; args += it }

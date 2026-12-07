@@ -14,6 +14,13 @@ class ChatSearchQueryTest {
         assertNull(result.maxRating)
         assertEquals("wine_review", result.sourceType)
     }
+    @Test fun generalKnowledgeDoesNotScanIndividualReviewsOrWineries() {
+        val general = ChatSearchQuery.parse("tell me something about wine?", emptyList(), emptyList(), emptyList(), emptyList())
+        assertEquals("grape_profile", general.sourceType)
+        val regional = ChatSearchQuery.parse("Tell me about Bordeaux wines", listOf("France"), listOf("Bordeaux"), emptyList(), emptyList())
+        assertEquals("regional_profile", regional.sourceType)
+        assertEquals(listOf("bordeaux"), regional.provinces)
+    }
     @Test fun numericalLimitsAreNotSemanticApproximations() {
         assertEquals(90 to null, ChatSearchQuery.ratings("90+ points"))
         assertEquals(91 to null, ChatSearchQuery.ratings("rated above 90"))

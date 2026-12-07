@@ -7,6 +7,9 @@ import androidx.room.Query
 
 @Dao
 interface VarietyRegionProfileDao {
+    @Query("UPDATE OR REPLACE VarietyRegionProfile SET province='Unknown' WHERE lower(trim(province))='other'")
+    suspend fun normalizeOtherRegions()
+
     @Query("SELECT * FROM VarietyRegionProfile WHERE country = :country AND province = :province AND variety = :variety")
     suspend fun find(country: String, province: String, variety: String): VarietyRegionProfile?
 

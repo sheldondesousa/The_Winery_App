@@ -2,60 +2,116 @@ package com.sheldondesousa.uncork.data.chatsearch
 
 import android.content.Context
 import android.database.sqlite.SQLiteDatabase
+import android.util.Log
 import com.sheldondesousa.uncork.model.ChatEmbeddingModel
 import org.json.JSONObject
 import java.io.File
 
-/** Installs only a complete precomputed asset. No document embedding or database generation on-device. */
-internal class ChatSearchDatabase(private val context: Context) {
+/** Prefer the separately installed full index; the packaged grouped index remains a safe fallback. */
+internal class ChatSearchDatabase(private val context: Context, private val preferFull: Boolean = true) {
     private var database: SQLiteDatabase? = null
-    private val sources = ChatCurrentSources(context)
+    private var sources = ChatCurrentSources(context)
+    var sourceTypes: Set<String> = emptySet()
+        private set
+    var recordCount: Int = 0
+        private set
+    val fullCoverage: Boolean get() = sourceTypes == ChatIndexManifest.fullTypes
 
     fun prepare(): Boolean {
         if (database != null) return true
+        val folder = File(context.noBackupFilesDir, "chat-search").apply { mkdirs() }
+        val fullFile = File(folder, FULL_DB_NAME)
+        val fullManifest = File(folder, FULL_MANIFEST_NAME)
+        if (preferFull && fullFile.isFile && fullManifest.isFile) {
+            try {
+                activate(fullFile, JSONObject(fullManifest.readText()), full = true)
+                Log.i("ChatEmbeddings", "Full local Chat index ready: $recordCount records")
+                return true
+            } catch (error: Exception) {
+                Log.w("ChatEmbeddings", "Full local index rejected; trying packaged grouped index.", error)
+            }
+        }
         val manifest = try {
             context.assets.open("chat_search_manifest.json").bufferedReader().use { JSONObject(it.readText()) }
         } catch (_: java.io.FileNotFoundException) { return false }
-        val included = manifest.getJSONArray("source_types")
-        check((0 until included.length()).map { included.getString(it) }.toSet() == setOf("grape_profile", "regional_profile", "production"))
-        check(manifest.getBoolean("complete")) { "Chat search asset is incomplete" }
-        check(manifest.getString("model_sha256") == ChatEmbeddingModel.SHA256 && manifest.getInt("dimensions") == 768)
-        val sourceHashes = manifest.getJSONObject("sources")
-        for (asset in sourceHashes.keys()) {
-            val actual = context.assets.open(asset).use { input ->
-                val digest = java.security.MessageDigest.getInstance("SHA-256")
-                val buffer = ByteArray(256 * 1024)
-                while (true) { val count = input.read(buffer); if (count < 0) break; digest.update(buffer, 0, count) }
-                digest.digest().joinToString("") { "%02x".format(it) }
-            }
-            check(actual == sourceHashes.getString(asset)) { "Chat search asset is stale for $asset; rebuild it before release" }
-        }
-        val file = File(context.noBackupFilesDir, "chat-search/chat_search.db")
-        file.parentFile!!.mkdirs()
-        val expectedHash = manifest.getString("sha256")
-        if (!file.isFile || file.length() != manifest.getLong("bytes") || ChatEmbeddingModel.sha256(file) != expectedHash) {
-            val partial = File(file.parentFile, "chat_search.db.part")
-            try {
-                context.assets.open("chat_search.db").use { input -> partial.outputStream().use { input.copyTo(it) } }
-                check(partial.length() == manifest.getLong("bytes") && ChatEmbeddingModel.sha256(partial) == expectedHash)
-                check(partial.renameTo(file)) { "Could not install Chat search asset" }
-            } finally { partial.delete() }
-        }
-        val opened = SQLiteDatabase.openDatabase(file.absolutePath, null, SQLiteDatabase.OPEN_READONLY)
-        try {
-            opened.rawQuery("SELECT value FROM chat_search_meta WHERE key='complete'", null).use {
-                check(it.moveToFirst() && it.getString(0) == "true")
-            }
-            database = opened
-        } catch (error: Throwable) { opened.close(); throw error }
+        ChatIndexManifest.validate(manifest, full = false)
+        val file = File(folder, "chat_search.db")
+        installAsset("chat_search.db", file, manifest.getString("sha256"))
+        activate(file, manifest, full = false)
         return true
     }
 
+    private fun activate(file: File, manifest: JSONObject, full: Boolean) {
+        val expectedTypes = ChatIndexManifest.validate(manifest, full)
+        check(file.length() == manifest.getLong("bytes") && ChatEmbeddingModel.sha256(file) == manifest.getString("sha256")) {
+            "Chat index checksum/size mismatch"
+        }
+        val sourceHashes = manifest.getJSONObject("sources")
+        for (asset in sourceHashes.keys()) {
+            val hash = context.assets.open(asset).use { input ->
+                val digest = java.security.MessageDigest.getInstance("SHA-256")
+                val buffer = ByteArray(256 * 1024)
+                while (true) { val n = input.read(buffer); if (n < 0) break; digest.update(buffer, 0, n) }
+                digest.digest().joinToString("") { "%02x".format(it) }
+            }
+            check(hash == sourceHashes.getString(asset)) { "Chat index is stale for $asset" }
+        }
+        val opened = SQLiteDatabase.openDatabase(file.absolutePath, null, SQLiteDatabase.OPEN_READONLY)
+        try {
+            val metadata = opened.rawQuery("SELECT key,value FROM chat_search_meta", null).use { cursor ->
+                buildMap { while (cursor.moveToNext()) put(cursor.getString(0), cursor.getString(1)) }
+            }
+            check(metadata["complete"] == "true" && metadata["model_sha256"] == ChatEmbeddingModel.SHA256 && metadata["dimensions"] == "768")
+            val recordedHashes = JSONObject(metadata.getValue("sources"))
+            check(recordedHashes.keys().asSequence().toSet() == sourceHashes.keys().asSequence().toSet())
+            for (asset in sourceHashes.keys()) check(recordedHashes.getString(asset) == sourceHashes.getString(asset))
+            val counts = opened.rawQuery("SELECT source_type,count(*) FROM chat_search_documents GROUP BY source_type", null).use { cursor ->
+                buildMap { while (cursor.moveToNext()) put(cursor.getString(0), cursor.getInt(1)) }
+            }
+            check(counts.keys == expectedTypes && counts.values.sum() == manifest.getInt("records")) { "Chat source coverage mismatch" }
+            if (full) {
+                val localSources = File(context.noBackupFilesDir, "chat-full-sources")
+                for (asset in sourceHashes.keys()) if (asset != "wine_reviews.db") {
+                    installAsset(asset, File(localSources, asset), sourceHashes.getString(asset))
+                }
+                val reviews = File(context.noBackupFilesDir, "wine-reviews-chat-full/wine_reviews.db")
+                check(reviews.isFile && ChatEmbeddingModel.sha256(reviews) == sourceHashes.getString("wine_reviews.db")) {
+                    "Full Chat review source is missing or stale"
+                }
+                sources = ChatCurrentSources(context, localSources, reviews)
+            } else sources = ChatCurrentSources(context)
+            database = opened
+            sourceTypes = counts.keys
+            recordCount = counts.values.sum()
+        } catch (error: Throwable) { opened.close(); throw error }
+    }
+
+    private fun installAsset(asset: String, destination: File, expectedHash: String) {
+        if (destination.isFile && ChatEmbeddingModel.sha256(destination) == expectedHash) return
+        destination.parentFile!!.mkdirs()
+        val partial = File(destination.parentFile, destination.name + ".part")
+        try {
+            context.assets.open(asset).use { input -> partial.outputStream().use { input.copyTo(it) } }
+            check(ChatEmbeddingModel.sha256(partial) == expectedHash) { "Source verification failed: $asset" }
+            check(partial.renameTo(destination)) { "Could not install $asset" }
+        } finally { partial.delete() }
+    }
+
+    companion object {
+        const val FULL_DB_NAME = "chat_search_full.db"
+        const val FULL_MANIFEST_NAME = "chat_search_full_manifest.json"
+    }
+
     fun vocabulary(column: String): List<String> {
-        require(column in setOf("country", "province", "sub_region", "grape"))
+        require(column in setOf("country", "province", "sub_region", "grape", "winery"))
         return database!!.rawQuery("SELECT DISTINCT $column FROM chat_search_documents WHERE $column IS NOT NULL", null).use { cursor ->
             buildList { while (cursor.moveToNext()) add(cursor.getString(0)) }
         }
+    }
+
+    fun count(filters: ChatSearchFilters): Long {
+        val (where, args) = filters.sql()
+        return database!!.rawQuery("SELECT COUNT(*) FROM chat_search_documents WHERE $where", args).use { it.moveToFirst(); it.getLong(0) }
     }
 
     fun scan(filters: ChatSearchFilters, visit: (ChatSearchDocument, FloatArray, String) -> Unit) {
@@ -76,6 +132,10 @@ internal class ChatSearchDatabase(private val context: Context) {
         val current = sources.resolve(document.sourceType, document.sourceRecordId) ?: return null
         return current.takeIf { ChatSourceFingerprint.of(it) == expectedHash && metadataMatches(document, it) }
     }
+
+    /** Called only after currentRecord has verified the raw hit. Parent facts come from the same checksum-verified source file. */
+    fun readableRecord(document: ChatSearchDocument, verified: JSONObject): JSONObject =
+        if (document.sourceType == "production") sources.readableProduction(verified) else JSONObject(verified.toString())
 
     private fun metadataMatches(document: ChatSearchDocument, row: JSONObject): Boolean {
         fun field(key: String): String? = if (row.isNull(key)) null else row.optString(key).takeIf {

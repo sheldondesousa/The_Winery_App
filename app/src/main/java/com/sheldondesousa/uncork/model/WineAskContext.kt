@@ -74,6 +74,7 @@ class WineAskContext(
      */
     fun extrasForChat(): AskExtras = WineAskExtras(
         knowledge = knowledge,
+        chatFollowUps = true,
         loadProduction = production?.let { provider -> { provider.get() } },
         loadKaggleExtracted = { grapeSpellings, country -> kaggleExtractedFor(grapeSpellings, country, preferredProvince = "") },
         loadWineries = wineries?.let { provider -> { provider.get() } },

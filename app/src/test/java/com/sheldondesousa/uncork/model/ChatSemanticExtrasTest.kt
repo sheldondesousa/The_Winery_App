@@ -25,6 +25,21 @@ class ChatSemanticExtrasTest {
         }
     }
 
+    @Test fun nativeToolPathReceivesSummaryWithoutRunningOldLookupFirst() = runBlocking {
+        val exact = Exact(AskLookup(null, "old refusal"))
+        val extras = ChatSemanticExtras(exact, fullSearchEnabled = { true }, toolLookup = { query, summary ->
+            assertEquals("Any reviews?", query)
+            assertEquals("Cabernet in Bordeaux", summary)
+            AskLookup("verified review results")
+        }) { error("Legacy search must not execute") }
+        assertTrue(extras.usesSearchTool)
+        assertEquals("verified review results", extras.lookupWithContext("Any reviews?", "Cabernet in Bordeaux").context)
+    }
+    @Test fun unsupportedFallbackRouteKeepsExistingDirectoryLookup() = runBlocking {
+        val extras = ChatSemanticExtras(Exact(AskLookup(null)), fullSearchEnabled = { false },
+            contextRoutingEnabled = { true }, toolLookup = { _, _ -> null }) { error("No broader semantic search") }
+        assertEquals("existing winery list", extras.lookupWithContext("List wineries in Bordeaux", null).refusal)
+    }
     @Test fun genericQuestionCanReceiveSemanticNotes() = runBlocking {
         var searched = ""
         val extras = ChatSemanticExtras(Exact(AskLookup(null))) { searched = it; "curated notes" }
@@ -75,6 +90,30 @@ class ChatSemanticExtrasTest {
     @Test fun productionQuestionsCanUseTheGroupedNotes() = runBlocking {
         val extras = ChatSemanticExtras(Exact(AskLookup(null))) { "verified production notes" }
         assertEquals("verified production notes", extras.lookup("How is wine fermented?").context)
+    }
+
+    @Test fun fullIndexCanSupplementExactContextWithVerifiedReviews() = runBlocking {
+        var searched = false
+        val extras = ChatSemanticExtras(Exact(AskLookup("general grape facts")), fullSearchEnabled = { true }) {
+            searched = true; "verified French Chardonnay reviews rated 90+"
+        }
+        val result = extras.lookup("French Chardonnay rated at least 90")
+        assertTrue(searched)
+        assertTrue(result.context!!.contains("general grape facts"))
+        assertTrue(result.context.contains("verified French Chardonnay"))
+    }
+
+    @Test fun fullIndexNeverRelaxesAnUnmatchedRatingConstraint() = runBlocking {
+        val extras = ChatSemanticExtras(Exact(AskLookup("general grape facts")), fullSearchEnabled = { true }) { null }
+        val result = extras.lookup("Chardonnay rated above 98")
+        assertNull(result.context)
+        assertNotNull(result.refusal)
+    }
+
+    @Test fun fullIndexStillRespectsExplicitRefusals() = runBlocking {
+        val refusal = AskLookup(null, ChatFlowText.NO_INFORMATION)
+        val extras = ChatSemanticExtras(Exact(refusal), fullSearchEnabled = { true }) { error("Must not search") }
+        assertSame(refusal, extras.lookup("Wine from an unknown region"))
     }
 
     @Test fun cancellationIsNotTurnedIntoAnAnswer() = runBlocking {

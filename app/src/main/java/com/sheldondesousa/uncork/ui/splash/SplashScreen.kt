@@ -1,6 +1,5 @@
 package com.sheldondesousa.uncork.ui.splash
 
-import android.os.SystemClock
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
@@ -50,9 +49,8 @@ private sealed interface SplashUiState {
     data object Checking : SplashUiState
     data object TokenRequired : SplashUiState
     data class Downloading(val progress: Float) : SplashUiState
-    data class ChatPreparing(val progress: Float?) : SplashUiState
     data object Verifying : SplashUiState
-    data class Preparing(val progress: Float) : SplashUiState
+    data object Preparing : SplashUiState
     data class Error(val message: String) : SplashUiState
 }
 
@@ -69,30 +67,12 @@ fun SplashRoute(
     val scope = rememberCoroutineScope()
 
     suspend fun prepareAndContinue() = coroutineScope {
-        state = SplashUiState.ChatPreparing(null)
-        prepareChat { state = SplashUiState.ChatPreparing(it) }
-        val startedAt = SystemClock.elapsedRealtime()
-        state = SplashUiState.Preparing(0f)
+        // One continuous indicator covers concurrent local model/database preparation.
+        // These stages cannot report a meaningful overall percentage.
+        state = SplashUiState.Preparing
         val preparation = async { prepareApp() }
-        var progress = 0f
-
-        do {
-            val elapsed = SystemClock.elapsedRealtime() - startedAt
-            val minimumElapsed = elapsed >= MINIMUM_PREPARATION_MILLIS
-            val preparationComplete = preparation.isCompleted
-            val timedProgress =
-                (elapsed.toFloat() / MINIMUM_PREPARATION_MILLIS).coerceIn(0f, 1f)
-            progress = if (minimumElapsed && preparationComplete) {
-                1f
-            } else {
-                timedProgress.coerceAtMost(MAX_PROGRESS_WHILE_PREPARING)
-            }
-            state = SplashUiState.Preparing(progress)
-            if (progress < 1f) delay(PROGRESS_UPDATE_MILLIS)
-        } while (progress < 1f)
-
+        prepareChat { }
         preparation.await()
-        delay(COMPLETION_DISPLAY_MILLIS)
         onReady()
     }
 
@@ -192,14 +172,10 @@ private fun SplashScreen(
                 progress = state.progress,
                 label = "Downloading Gemma 4 E2B",
             )
-            is SplashUiState.ChatPreparing -> LoadingState(
-                state.progress,
-                if (state.progress == null) "Loading Chat model and search database…" else "Downloading Chat matching (165 MB)…",
-            )
             SplashUiState.Verifying -> LoadingState(null, "Verifying model…")
-            is SplashUiState.Preparing -> LoadingState(
-                progress = state.progress,
-                label = "Loading Gemma and datasets…",
+            SplashUiState.Preparing -> LoadingState(
+                progress = null,
+                label = "Loading models and datasets…",
             )
             is SplashUiState.Error -> ErrorState(
                 message = state.message,
@@ -333,7 +309,3 @@ private fun ErrorState(
 
 private const val MAX_AUTOMATIC_ATTEMPTS = 3
 private const val RETRY_DELAY_MILLIS = 1_000L
-private const val MINIMUM_PREPARATION_MILLIS = 3_500L
-private const val PROGRESS_UPDATE_MILLIS = 50L
-private const val COMPLETION_DISPLAY_MILLIS = 250L
-private const val MAX_PROGRESS_WHILE_PREPARING = 0.95f

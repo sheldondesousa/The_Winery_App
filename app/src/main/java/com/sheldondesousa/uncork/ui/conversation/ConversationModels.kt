@@ -55,6 +55,9 @@ data class ChatMessage(
     // order each source actually resolved. Empty for turns that don't run this multi-source
     // search (e.g. plain chat replies, the Q1-Q3 questions themselves).
     val sourceResults: List<SourceResult> = emptyList(),
+    // App-authored correction metadata; replaces the superseded user/reply turn in Chat only.
+    val replacesUserQuestion: String? = null,
+    val correctedUserQuestion: String? = null,
 )
 
 data class WineSuggestion(
@@ -156,3 +159,16 @@ fun WineSuggestion.withStandardData(): WineSuggestion = copy(
     suggestedPairing = MissingData.text(suggestedPairing), summary = MissingData.text(summary),
     reviewSummary = MissingData.text(reviewSummary), webSummary = MissingData.text(webSummary),
 )
+
+
+internal fun MutableList<ChatMessage>.applyQuestionCorrection(original: String, corrected: String) {
+    val previous = indexOfLast { it.author == MessageAuthor.User && it.text == original }
+    if (previous >= 0) {
+        val id = this[previous].id
+        while (size > previous) removeAt(lastIndex)
+        add(ChatMessage(id = id, author = MessageAuthor.User, text = corrected))
+    } else {
+        val current = indexOfLast { it.author == MessageAuthor.User }
+        if (current >= 0) this[current] = this[current].copy(text = corrected)
+    }
+}
