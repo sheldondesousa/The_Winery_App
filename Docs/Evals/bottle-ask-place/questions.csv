@@ -1,0 +1,61 @@
+id,group,source_id,grape,bottle_country,bottle_region,question,expected_answer
+ASK9-001,place_matches,ASK7-201,Lagrein,Italy,Northeastern Italy,Is Lagrein light or full in body?,"Some enthusiasts from Northeastern Italy, Italy say: body light to medium"
+ASK9-002,place_matches,ASK7-202,Maturana,Spain,Northern Spain,How full-bodied is Maturana?,"Some enthusiasts from Northern Spain, Spain say: body full (limited evidence)"
+ASK9-003,place_matches,ASK7-203,Graciano,United States,California,What body does Graciano usually have?,"Some enthusiasts from California, United States say: body light to full"
+ASK9-004,place_matches,ASK7-204,Gaglioppo,Italy,Southern Italy,How heavy does Gaglioppo feel in the mouth?,"Some enthusiasts from Southern Italy, Italy say: body light (limited evidence)"
+ASK9-005,place_matches,ASK7-205,Melon,United States,Oregon,How heavy does Melon feel in the mouth?,"Some enthusiasts from Oregon, United States say: body light (limited evidence)"
+ASK9-006,place_matches,ASK7-206,Piedirosso,Italy,Southern Italy,How full-bodied is Piedirosso?,"Some enthusiasts from Southern Italy, Italy say: body light (limited evidence)"
+ASK9-007,place_matches,ASK7-207,Fiano,United States,California,What body does Fiano usually have?,"Some enthusiasts from California, United States say: body medium to full"
+ASK9-008,place_matches,ASK7-208,Veltliner,Italy,Northeastern Italy,Is Veltliner light or full in body?,"Some enthusiasts from Northeastern Italy, Italy say: body full (limited evidence)"
+ASK9-009,place_matches,ASK7-209,Encruzado,Portugal,Dão,Is Encruzado light or full in body?,"Some enthusiasts from Dão, Portugal say: body full"
+ASK9-010,place_matches,ASK7-210,Muscat Blanc à Petits Grains / Moscato,Germany,Württemberg,What body does Muscat Blanc à Petits Grains / Moscato usually have?,"Some enthusiasts from Württemberg, Germany say: body light (limited evidence)"
+ASK9-011,place_matches,ASK7-211,Vernaccia,Italy,Tuscany,How heavy does Vernaccia feel in the mouth?,"Some enthusiasts from Tuscany, Italy say: body light to medium"
+ASK9-012,place_matches,ASK7-212,Cabernet Moravia,Czech Republic,Moravia,How full-bodied is Cabernet Moravia?,"Some enthusiasts from Moravia, Czech Republic say: body light (limited evidence)"
+ASK9-013,place_matches,ASK7-213,Marsanne,Australia,Victoria,What body does Marsanne usually have?,"Some enthusiasts from Victoria, Australia say: body medium (limited evidence)"
+ASK9-014,place_matches,ASK7-214,Ruché,Italy,Piedmont,Is Ruché light or full in body?,"Some enthusiasts from Piedmont, Italy say: body light (limited evidence)"
+ASK9-015,place_matches,ASK7-215,Colombard,United States,California,How heavy does Colombard feel in the mouth?,"Some enthusiasts from California, United States say: body light to full"
+ASK9-016,place_unknown,ASK7-216,Loureiro,Portugal,Unknown,How full-bodied is Loureiro?,Some enthusiasts from Portugal say: body light (limited evidence)
+ASK9-017,place_unknown,ASK7-217,Rotgipfler,Austria,Unknown,Is Rotgipfler light or full in body?,Some enthusiasts from Austria say: body medium to full
+ASK9-018,place_unknown,ASK7-218,Petit Courbu,France,Unknown,What body does Petit Courbu usually have?,Some enthusiasts from France say: body full (limited evidence)
+ASK9-019,place_unknown,ASK7-219,Dolcetto,Italy,Unknown,How heavy does Dolcetto feel in the mouth?,Some enthusiasts from Italy say: body light
+ASK9-020,place_unknown,ASK7-220,Muscadelle,Australia,Unknown,How full-bodied is Muscadelle?,Some enthusiasts from Australia say: body full
+ASK9-021,place_unknown,ASK7-221,Chelois,United States,Unknown,What are the tannins like in Chelois?,Some enthusiasts from United States say: tannin low to medium (limited evidence)
+ASK9-022,place_unknown,ASK7-222,Uvalino,Italy,Unknown,How tannic is Uvalino?,Some enthusiasts from Italy say: tannin high (limited evidence)
+ASK9-023,place_unknown,ASK7-223,Ekigaïna,France,Unknown,Does Ekigaïna have much tannin?,Some enthusiasts from France say: tannin medium (limited evidence)
+ASK9-024,place_unknown,ASK7-224,Karalahna,Turkey,Unknown,How grippy is Karalahna?,Some enthusiasts from Turkey say: tannin medium (limited evidence)
+ASK9-025,place_unknown,ASK7-225,Tinta Fina,Spain,Unknown,Does Tinta Fina have much tannin?,Some enthusiasts from Spain say: tannin medium to high
+ASK9-026,place_unknown,ASK7-226,Zweigelt,Croatia,Unknown,Quick check: How tannic is Zweigelt?,Some enthusiasts from Croatia say: tannin medium (limited evidence)
+ASK9-027,place_unknown,ASK7-227,Nielluccio,France,Unknown,How grippy is Nielluccio?,Some enthusiasts from France say: tannin high (limited evidence)
+ASK9-028,place_unknown,ASK7-228,Monica,Italy,Unknown,What are the tannins like in Monica?,Some enthusiasts from Italy say: tannin low (limited evidence)
+ASK9-029,place_unknown,ASK7-229,Pugnitello,Italy,Unknown,How grippy is Pugnitello?,Some enthusiasts from Italy say: tannin medium (limited evidence)
+ASK9-030,place_unknown,ASK7-230,Nerello Cappuccio,Italy,Unknown,What are the tannins like in Nerello Cappuccio?,Some enthusiasts from Italy say: tannin low to medium
+ASK9-031,place_differs,ASK7-231,St. Vincent,United States,California,Does St. Vincent have much tannin?,"I don't have information for California, United States, but some enthusiasts from Missouri, United States say: tannin medium (limited evidence)"
+ASK9-032,place_differs,ASK7-232,Canaiolo,Italy,Northeastern Italy,How tannic is Canaiolo?,"I don't have information for Northeastern Italy, Italy, but some enthusiasts from Tuscany, Italy say: tannin low to medium (limited evidence)"
+ASK9-033,place_differs,ASK7-233,Magliocco,Italy,Northeastern Italy,Does Magliocco have much tannin?,"I don't have information for Northeastern Italy, Italy, but some enthusiasts from Southern Italy, Italy say: tannin medium to high (limited evidence)"
+ASK9-034,place_differs,ASK7-234,Vespolina,Italy,Northeastern Italy,How tannic is Vespolina?,"I don't have information for Northeastern Italy, Italy, but some enthusiasts from Piedmont, Italy say: tannin medium to high (limited evidence)"
+ASK9-035,place_differs,ASK7-235,Lambrusco,Italy,Northeastern Italy,How grippy is Lambrusco?,"I don't have information for Northeastern Italy, Italy, but some enthusiasts from Central Italy, Italy say: tannin medium to high"
+ASK9-036,place_differs,ASK7-236,Mavrotragano,Greece,Drama,What are the tannins like in Mavrotragano?,"I don't have information for Drama, Greece, but some enthusiasts from Santorini, Greece say: tannin medium (limited evidence)"
+ASK9-037,place_differs,ASK7-237,Trousseau,France,Southwest France,Does Trousseau have much tannin?,"I don't have information for Southwest France, France, but some enthusiasts from France say: tannin medium to high (limited evidence)"
+ASK9-038,place_differs,ASK7-238,Fer Servadou,France,Languedoc-Roussillon,How grippy is Fer Servadou?,"I don't have information for Languedoc-Roussillon, France, but some enthusiasts from Southwest France, France say: tannin high (limited evidence)"
+ASK9-039,place_differs,ASK7-239,Raboso,Italy,Sicily & Sardinia,How tannic is Raboso?,"I don't have information for Sicily & Sardinia, Italy, but some enthusiasts from Veneto, Italy say: tannin low to medium"
+ASK9-040,place_differs,ASK7-240,Tinta Francisca,Portugal,Lisboa,What are the tannins like in Tinta Francisca?,"I don't have information for Lisboa, Portugal, but some enthusiasts from Douro, Portugal say: tannin low to medium"
+ASK9-041,place_differs,ASK7-241,Romorantin,France,Southwest France,How sharp is Romorantin on the palate?,"I don't have information for Southwest France, France, but some enthusiasts from Loire Valley, France say: acidity medium (limited evidence)"
+ASK9-042,place_differs,ASK7-242,Bical,Portugal,Lisboa,How much acidity does Bical have?,"I don't have information for Lisboa, Portugal, but some enthusiasts from Bairrada, Portugal say: acidity medium"
+ASK9-043,place_differs,ASK7-243,Roditis,Greece,Drama,Is Roditis high or low in acidity?,"I don't have information for Drama, Greece, but some enthusiasts from Corinth, Greece say: acidity medium (limited evidence)"
+ASK9-044,place_differs,ASK7-244,Sciaccerellu,France,Southwest France,How acidic is Sciaccerellu?,"I don't have information for Southwest France, France, but some enthusiasts from France say: acidity medium to high"
+ASK9-045,place_differs,ASK7-245,Prunelard,France,Southwest France,How much acidity does Prunelard have?,"I don't have information for Southwest France, France, but some enthusiasts from France say: acidity medium (limited evidence)"
+ASK9-046,place_differs,ASK7-246,Incrocio Manzoni,Italy,Sicily & Sardinia,How acidic is Incrocio Manzoni?,"I don't have information for Sicily & Sardinia, Italy, but some enthusiasts from Northeastern Italy, Italy say: acidity high"
+ASK9-047,place_differs,ASK7-247,Piquepoul,France,Southwest France,Is Piquepoul high or low in acidity?,"I don't have information for Southwest France, France, but some enthusiasts from Languedoc-Roussillon, France say: acidity medium to high"
+ASK9-048,place_differs,ASK7-248,Rosenmuskateller,Austria,Burgenland,How sharp is Rosenmuskateller on the palate?,"I don't have information for Burgenland, Austria, but some enthusiasts from Austria say: acidity medium (limited evidence)"
+ASK9-049,place_differs,ASK7-249,Trebbiano Spoletino,Italy,Northeastern Italy,How much acidity does Trebbiano Spoletino have?,"I don't have information for Northeastern Italy, Italy, but some enthusiasts from Central Italy, Italy say: acidity medium to high"
+ASK9-050,place_differs,ASK7-250,Prieto Picudo,Spain,Central Spain,How sharp is Prieto Picudo on the palate?,"I don't have information for Central Spain, Spain, but some enthusiasts from Northern Spain, Spain say: acidity medium (limited evidence)"
+ASK9-051,place_country,ASK7-201,Lagrein,Argentina,Unknown,Is Lagrein light or full in body?,"I'm sorry, I do not have that information."
+ASK9-052,place_country,ASK7-202,Maturana,Argentina,Unknown,How full-bodied is Maturana?,"I'm sorry, I do not have that information."
+ASK9-053,place_country,ASK7-203,Graciano,Argentina,Unknown,What body does Graciano usually have?,"I'm sorry, I do not have that information."
+ASK9-054,place_country,ASK7-204,Gaglioppo,Argentina,Unknown,How heavy does Gaglioppo feel in the mouth?,"I'm sorry, I do not have that information."
+ASK9-055,place_country,ASK7-205,Melon,Argentina,Unknown,How heavy does Melon feel in the mouth?,"I'm sorry, I do not have that information."
+ASK9-056,place_country,ASK7-206,Piedirosso,Argentina,Unknown,How full-bodied is Piedirosso?,"I'm sorry, I do not have that information."
+ASK9-057,place_country,ASK7-207,Fiano,Argentina,Unknown,What body does Fiano usually have?,"I'm sorry, I do not have that information."
+ASK9-058,place_country,ASK7-208,Veltliner,Argentina,Unknown,Is Veltliner light or full in body?,"I'm sorry, I do not have that information."
+ASK9-059,place_country,ASK7-209,Encruzado,Argentina,Unknown,Is Encruzado light or full in body?,"I'm sorry, I do not have that information."
+ASK9-060,place_country,ASK7-211,Vernaccia,Argentina,Unknown,How heavy does Vernaccia feel in the mouth?,"I'm sorry, I do not have that information."

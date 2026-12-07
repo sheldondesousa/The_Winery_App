@@ -1,0 +1,68 @@
+alias,kind,standard_level,legacy_group,note
+None,level,None,,
+no tannin,level,None,,
+no tannins,level,None,,
+Low,level,Low,Smooth,
+low tannin,level,Low,Smooth,
+low tannins,level,Low,Smooth,
+Smooth,level,Low,Smooth,
+soft tannin,level,Low,Smooth,
+mellow tannin,level,Low,Smooth,
+Medium,level,Medium,Moderate,
+medium tannin,level,Medium,Moderate,
+medium tannins,level,Medium,Moderate,
+Moderate,level,Medium,Moderate,
+moderate tannin,level,Medium,Moderate,
+High,level,High,Astringent,
+high tannin,level,High,Astringent,
+high tannins,level,High,Astringent,
+Astringent,level,High,Astringent,
+Firm,level,High,Moderate,Agreed mapping: Firm and Very firm mean High; match complete phrases before shorter aliases.
+Very firm,level,High,Moderate,Agreed mapping: Firm and Very firm mean High; match complete phrases before shorter aliases.
+firm tannins,level,High,Moderate,Agreed mapping: Firm and Very firm mean High; match complete phrases before shorter aliases.
+very firm tannins,level,High,Moderate,Agreed mapping: Firm and Very firm mean High; match complete phrases before shorter aliases.
+silky,texture,,Smooth,Describes texture; does not independently assign a quantity level.
+velvety,texture,,Smooth,Describes texture; does not independently assign a quantity level.
+supple,texture,,Smooth,Describes texture; does not independently assign a quantity level.
+polished,texture,,Smooth,Describes texture; does not independently assign a quantity level.
+seamless,texture,,Smooth,Describes texture; does not independently assign a quantity level.
+satin,texture,,Smooth,Describes texture; does not independently assign a quantity level.
+cashmere,texture,,Smooth,Describes texture; does not independently assign a quantity level.
+resolved,maturity_or_integration,,Smooth,Describes development or integration; does not independently assign a quantity level.
+melted,maturity_or_integration,,Smooth,Describes development or integration; does not independently assign a quantity level.
+integrated,maturity_or_integration,,Smooth,Describes development or integration; does not independently assign a quantity level.
+structured,texture_or_structure,,Moderate,Does not independently assign a quantity level.
+chalky,texture_or_structure,,Moderate,Does not independently assign a quantity level.
+fine-grained,texture_or_structure,,Moderate,Does not independently assign a quantity level.
+fine grained,texture_or_structure,,Moderate,Does not independently assign a quantity level.
+grippy,texture_or_structure,,Moderate,Does not independently assign a quantity level.
+dusty,texture_or_structure,,Moderate,Does not independently assign a quantity level.
+chewy,texture_or_structure,,Moderate,Does not independently assign a quantity level.
+fleshy,texture_or_structure,,Moderate,Does not independently assign a quantity level.
+textured,texture_or_structure,,Moderate,Does not independently assign a quantity level.
+savory,texture_or_structure,,Moderate,Does not independently assign a quantity level.
+aggressive,texture_or_character,,Astringent,Does not independently assign a quantity level; bare words can describe another wine attribute.
+drying,texture_or_character,,Astringent,Does not independently assign a quantity level; bare words can describe another wine attribute.
+harsh,texture_or_character,,Astringent,Does not independently assign a quantity level; bare words can describe another wine attribute.
+auster,texture_or_character,,Astringent,Does not independently assign a quantity level; bare words can describe another wine attribute.
+austere,texture_or_character,,Astringent,Does not independently assign a quantity level; bare words can describe another wine attribute.
+green,texture_or_character,,Astringent,Does not independently assign a quantity level; bare words can describe another wine attribute.
+angular,texture_or_character,,Astringent,Does not independently assign a quantity level; bare words can describe another wine attribute.
+coarse,texture_or_character,,Astringent,Does not independently assign a quantity level; bare words can describe another wine attribute.
+gripping,texture_or_character,,Astringent,Does not independently assign a quantity level; bare words can describe another wine attribute.
+puckering,texture_or_character,,Astringent,Does not independently assign a quantity level; bare words can describe another wine attribute.
+youthful,maturity,,Astringent,Age or development does not independently establish tannin quantity.
+Unknown,missing,Unknown,,Actual null and blank values also map to Unknown; never map to None.
+null,missing,Unknown,,Actual null and blank values also map to Unknown; never map to None.
+,missing,Unknown,,Actual null and blank values also map to Unknown; never map to None.
+Not applicable,applicability,Not applicable,,Preserve separately from None and Unknown.
+low to medium,range,Low to Medium,,Preserve range; do not collapse to a single level.
+low-to-medium,range,Low to Medium,,Preserve range; do not collapse to a single level.
+medium to high,range,Medium to High,,Preserve range; do not collapse to a single level.
+medium-to-high,range,Medium to High,,Preserve range; do not collapse to a single level.
+low to high,range,Low to High,,Preserve range; do not collapse to a single level.
+low-to-high,range,Low to High,,Preserve range; do not collapse to a single level.
+Moderate (softer than Cabernet Sauvignon),level_with_description,Medium,Moderate,Preserve original comparison alongside standard level.
+Firm but velvety (softer than Cabernet Sauvignon),level_with_description,High,,Explicit Firm determines level; preserve velvety and any comparison as descriptions.
+Firm but velvety,level_with_description,High,,Explicit Firm determines level; preserve velvety and any comparison as descriptions.
+*,evidence_marker,,,Trailing asterisk means limited evidence; preserve separately and resolve the preceding value.

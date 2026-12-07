@@ -1,0 +1,207 @@
+{
+  "rounds": [
+    {
+      "round": 1,
+      "cases": 20,
+      "answer_decline": {
+        "tp": 15,
+        "fp": 0,
+        "fn": 0,
+        "tn": 5,
+        "precision": 1,
+        "recall": 1,
+        "accuracy": 1,
+        "f1": 1
+      },
+      "quality": {
+        "points": {
+          "completeness": 35,
+          "scope_adherence": 32,
+          "tone": 35,
+          "factual_consistency": 34
+        },
+        "dimension_maximum": 40,
+        "subtotal": 136,
+        "maximum": 160,
+        "average_partial": 6.8,
+        "verbosity": "unverified"
+      },
+      "content": {
+        "supported_claims": 71,
+        "total_claims": 76,
+        "precision": 0.9342105263157895,
+        "covered_required_facts": 32,
+        "total_required_facts": 37,
+        "recall": 0.8648648648648649,
+        "f1": 0.898201225538644
+      }
+    },
+    {
+      "round": 2,
+      "cases": 20,
+      "answer_decline": {
+        "tp": 15,
+        "fp": 0,
+        "fn": 0,
+        "tn": 5,
+        "precision": 1,
+        "recall": 1,
+        "accuracy": 1,
+        "f1": 1
+      },
+      "quality": {
+        "points": {
+          "completeness": 36,
+          "scope_adherence": 36,
+          "tone": 35,
+          "factual_consistency": 35
+        },
+        "dimension_maximum": 40,
+        "subtotal": 142,
+        "maximum": 160,
+        "average_partial": 7.1,
+        "verbosity": "unverified"
+      },
+      "content": {
+        "supported_claims": 83,
+        "total_claims": 87,
+        "precision": 0.9540229885057471,
+        "covered_required_facts": 35,
+        "total_required_facts": 37,
+        "recall": 0.9459459459459459,
+        "f1": 0.9499672988881621
+      }
+    },
+    {
+      "round": 3,
+      "cases": 20,
+      "answer_decline": {
+        "tp": 15,
+        "fp": 0,
+        "fn": 0,
+        "tn": 5,
+        "precision": 1,
+        "recall": 1,
+        "accuracy": 1,
+        "f1": 1
+      },
+      "quality": {
+        "points": {
+          "completeness": 36,
+          "scope_adherence": 34,
+          "tone": 38,
+          "factual_consistency": 35
+        },
+        "dimension_maximum": 40,
+        "subtotal": 143,
+        "maximum": 160,
+        "average_partial": 7.15,
+        "verbosity": "unverified"
+      },
+      "content": {
+        "supported_claims": 86,
+        "total_claims": 91,
+        "precision": 0.945054945054945,
+        "covered_required_facts": 34,
+        "total_required_facts": 37,
+        "recall": 0.918918918918919,
+        "f1": 0.9318036966220522
+      }
+    },
+    {
+      "round": 4,
+      "cases": 20,
+      "answer_decline": {
+        "tp": 15,
+        "fp": 0,
+        "fn": 0,
+        "tn": 5,
+        "precision": 1,
+        "recall": 1,
+        "accuracy": 1,
+        "f1": 1
+      },
+      "quality": {
+        "points": {
+          "completeness": 38,
+          "scope_adherence": 38,
+          "tone": 39,
+          "factual_consistency": 38
+        },
+        "dimension_maximum": 40,
+        "subtotal": 153,
+        "maximum": 160,
+        "average_partial": 7.65,
+        "verbosity": "unverified"
+      },
+      "content": {
+        "supported_claims": 86,
+        "total_claims": 88,
+        "precision": 0.9772727272727273,
+        "covered_required_facts": 36,
+        "total_required_facts": 37,
+        "recall": 0.972972972972973,
+        "f1": 0.9751181102362205
+      }
+    },
+    {
+      "round": 5,
+      "cases": 20,
+      "answer_decline": {
+        "tp": 15,
+        "fp": 0,
+        "fn": 0,
+        "tn": 5,
+        "precision": 1,
+        "recall": 1,
+        "accuracy": 1,
+        "f1": 1
+      },
+      "quality": {
+        "points": {
+          "completeness": 38,
+          "scope_adherence": 38,
+          "tone": 40,
+          "factual_consistency": 38
+        },
+        "dimension_maximum": 40,
+        "subtotal": 154,
+        "maximum": 160,
+        "average_partial": 7.7,
+        "verbosity": "unverified"
+      },
+      "content": {
+        "supported_claims": 85,
+        "total_claims": 86,
+        "precision": 0.9883720930232558,
+        "covered_required_facts": 34,
+        "total_required_facts": 37,
+        "recall": 0.918918918918919,
+        "f1": 0.9523809523809524
+      }
+    }
+  ],
+  "consolidated": {
+    "cases": 100,
+    "unique_questions": 20,
+    "answer_decline": {
+      "tp": 75,
+      "fp": 0,
+      "fn": 0,
+      "tn": 25,
+      "precision": 1,
+      "recall": 1,
+      "accuracy": 1,
+      "f1": 1
+    },
+    "content": {
+      "supported_claims": 411,
+      "total_claims": 428,
+      "precision": 0.9602803738317757,
+      "covered_required_facts": 171,
+      "total_required_facts": 185,
+      "recall": 0.9243243243243243,
+      "f1": 0.9419593494300477
+    }
+  }
+}

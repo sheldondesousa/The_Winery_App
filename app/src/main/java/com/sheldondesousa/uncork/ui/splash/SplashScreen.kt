@@ -1,6 +1,5 @@
 package com.sheldondesousa.uncork.ui.splash
 
-import android.os.SystemClock
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
@@ -40,6 +39,7 @@ import com.sheldondesousa.uncork.ui.theme.Ink
 import com.sheldondesousa.uncork.ui.theme.InkSubtle
 import com.sheldondesousa.uncork.ui.theme.Parchment
 import com.sheldondesousa.uncork.ui.theme.Wine
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.async
 import kotlinx.coroutines.coroutineScope
@@ -50,7 +50,7 @@ private sealed interface SplashUiState {
     data object TokenRequired : SplashUiState
     data class Downloading(val progress: Float) : SplashUiState
     data object Verifying : SplashUiState
-    data class Preparing(val progress: Float) : SplashUiState
+    data object Preparing : SplashUiState
     data class Error(val message: String) : SplashUiState
 }
 
@@ -60,66 +60,56 @@ fun SplashRoute(
     prepareApp: suspend () -> Unit,
     onReady: () -> Unit,
     modifier: Modifier = Modifier,
+    prepareChat: suspend ((Float?) -> Unit) -> Unit = {},
 ) {
     var state by remember { mutableStateOf<SplashUiState>(SplashUiState.Checking) }
     var accessToken by remember { mutableStateOf("") }
     val scope = rememberCoroutineScope()
 
     suspend fun prepareAndContinue() = coroutineScope {
-        val startedAt = SystemClock.elapsedRealtime()
-        state = SplashUiState.Preparing(0f)
+        // One continuous indicator covers concurrent local model/database preparation.
+        // These stages cannot report a meaningful overall percentage.
+        state = SplashUiState.Preparing
         val preparation = async { prepareApp() }
-        var progress = 0f
-
-        do {
-            val elapsed = SystemClock.elapsedRealtime() - startedAt
-            val minimumElapsed = elapsed >= MINIMUM_PREPARATION_MILLIS
-            val preparationComplete = preparation.isCompleted
-            val timedProgress =
-                (elapsed.toFloat() / MINIMUM_PREPARATION_MILLIS).coerceIn(0f, 1f)
-            progress = if (minimumElapsed && preparationComplete) {
-                1f
-            } else {
-                timedProgress.coerceAtMost(MAX_PROGRESS_WHILE_PREPARING)
-            }
-            state = SplashUiState.Preparing(progress)
-            if (progress < 1f) delay(PROGRESS_UPDATE_MILLIS)
-        } while (progress < 1f)
-
+        prepareChat { }
         preparation.await()
-        delay(COMPLETION_DISPLAY_MILLIS)
         onReady()
     }
 
-    LaunchedEffect(modelFileManager) {
-        if (modelFileManager.isModelReady()) {
-            prepareAndContinue()
-        } else {
-            state = SplashUiState.TokenRequired
-        }
-    }
-
-    fun startDownload() {
-        if (accessToken.isBlank()) return
-        scope.launch {
-            var lastError = "The model could not be downloaded."
-            repeat(MAX_AUTOMATIC_ATTEMPTS) { attempt ->
-                state = SplashUiState.Downloading(0f)
-                val result = runCatching {
+    suspend fun setup() {
+        var lastError = "The models could not be prepared."
+        repeat(MAX_AUTOMATIC_ATTEMPTS) { attempt ->
+            try {
+                if (!modelFileManager.isModelReady()) {
+                    if (accessToken.isBlank()) {
+                        state = SplashUiState.TokenRequired
+                        return
+                    }
+                    state = SplashUiState.Downloading(0f)
                     modelFileManager.download(accessToken).collect { event ->
                         when (event) {
                             is ModelDownloadEvent.Progress -> state = SplashUiState.Downloading(event.fraction)
                             ModelDownloadEvent.Verifying -> state = SplashUiState.Verifying
-                            ModelDownloadEvent.Ready -> prepareAndContinue()
+                            ModelDownloadEvent.Ready -> Unit
                         }
                     }
                 }
-                if (result.isSuccess) return@launch
-                lastError = result.exceptionOrNull()?.message ?: lastError
+                prepareAndContinue()
+                return
+            } catch (cancelled: CancellationException) {
+                throw cancelled
+            } catch (error: Exception) {
+                lastError = error.message ?: lastError
                 if (attempt < MAX_AUTOMATIC_ATTEMPTS - 1) delay(RETRY_DELAY_MILLIS)
             }
-            state = SplashUiState.Error(lastError)
         }
+        state = SplashUiState.Error(lastError)
+    }
+
+    LaunchedEffect(modelFileManager) { setup() }
+
+    fun startDownload() {
+        scope.launch { setup() }
     }
 
     SplashScreen(
@@ -183,9 +173,9 @@ private fun SplashScreen(
                 label = "Downloading Gemma 4 E2B",
             )
             SplashUiState.Verifying -> LoadingState(null, "Verifying model…")
-            is SplashUiState.Preparing -> LoadingState(
-                progress = state.progress,
-                label = "Loading Gemma and datasets…",
+            SplashUiState.Preparing -> LoadingState(
+                progress = null,
+                label = "Loading models and datasets…",
             )
             is SplashUiState.Error -> ErrorState(
                 message = state.message,
@@ -207,7 +197,7 @@ private fun TokenEntryState(
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
         Text(
-            text = "Download the on-device model once, then use Uncork fully offline.",
+            text = "Download the on-device models once, then use Uncork fully offline.",
             color = InkSubtle,
             fontSize = 16.sp,
             lineHeight = 23.sp,
@@ -319,7 +309,3 @@ private fun ErrorState(
 
 private const val MAX_AUTOMATIC_ATTEMPTS = 3
 private const val RETRY_DELAY_MILLIS = 1_000L
-private const val MINIMUM_PREPARATION_MILLIS = 3_500L
-private const val PROGRESS_UPDATE_MILLIS = 50L
-private const val COMPLETION_DISPLAY_MILLIS = 250L
-private const val MAX_PROGRESS_WHILE_PREPARING = 0.95f

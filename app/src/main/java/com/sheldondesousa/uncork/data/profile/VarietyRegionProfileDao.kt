@@ -7,6 +7,9 @@ import androidx.room.Query
 
 @Dao
 interface VarietyRegionProfileDao {
+    @Query("UPDATE OR REPLACE VarietyRegionProfile SET province='Unknown' WHERE lower(trim(province))='other'")
+    suspend fun normalizeOtherRegions()
+
     @Query("SELECT * FROM VarietyRegionProfile WHERE country = :country AND province = :province AND variety = :variety")
     suspend fun find(country: String, province: String, variety: String): VarietyRegionProfile?
 
@@ -14,7 +17,7 @@ interface VarietyRegionProfileDao {
         """
         SELECT * FROM VarietyRegionProfile
         WHERE source = 'web_search'
-          AND cachedWineName IS NOT NULL
+          AND cachedWineName IS NOT NULL AND cachedWineName != 'Unknown'
           AND (:country IS NULL OR country = :country COLLATE NOCASE)
           AND (:province IS NULL OR province = :province COLLATE NOCASE)
           AND (:variety IS NULL OR variety = :variety COLLATE NOCASE)
@@ -40,18 +43,24 @@ interface VarietyRegionProfileDao {
         SELECT * FROM VarietyRegionProfile
         WHERE country = :country COLLATE NOCASE
           AND variety COLLATE NOCASE IN (:varieties)
-          AND (body IS NOT NULL OR tannin IS NOT NULL OR acidity IS NOT NULL)
+          AND ((body IS NOT NULL AND body != 'Unknown') OR (tannin IS NOT NULL AND tannin != 'Unknown') OR (acidity IS NOT NULL AND acidity != 'Unknown'))
         ORDER BY province ASC
         LIMIT :limit
         """,
     )
     suspend fun findStyles(country: String, varieties: List<String>, limit: Int): List<VarietyRegionProfile>
 
+    /** The same, in any country, for when the wine's own country has none. */
     @Insert(onConflict = OnConflictStrategy.REPLACE)
-    suspend fun insert(profile: VarietyRegionProfile)
+    suspend fun insertStored(profile: VarietyRegionProfile)
+
+    suspend fun insert(profile: VarietyRegionProfile) = insertStored(profile.withUnknownMissingValues())
 
     @Insert(onConflict = OnConflictStrategy.REPLACE)
-    suspend fun insertAll(profiles: List<VarietyRegionProfile>)
+    suspend fun insertAllStored(profiles: List<VarietyRegionProfile>)
+
+    suspend fun insertAll(profiles: List<VarietyRegionProfile>) =
+        insertAllStored(profiles.map { it.withUnknownMissingValues() })
 
     @Query("SELECT COUNT(*) FROM VarietyRegionProfile")
     suspend fun count(): Int

@@ -92,3 +92,15 @@ dependencies {
     androidTestImplementation("androidx.compose.ui:ui-test-junit4")
     androidTestImplementation("androidx.room:room-testing:2.8.4")
 }
+
+// Chat's derived database must be rebuilt offline whenever a bundled source changes.
+val verifyChatSearchDebug by tasks.registering(Exec::class) {
+    workingDir(rootProject.projectDir)
+    commandLine("python3", "scripts/verify_chat_search.py", "--allow-missing")
+}
+val verifyChatSearchRelease by tasks.registering(Exec::class) {
+    workingDir(rootProject.projectDir)
+    commandLine("python3", "scripts/verify_chat_search.py")
+}
+tasks.matching { it.name == "preDebugBuild" }.configureEach { dependsOn(verifyChatSearchDebug) }
+tasks.matching { it.name == "preReleaseBuild" }.configureEach { dependsOn(verifyChatSearchRelease) }

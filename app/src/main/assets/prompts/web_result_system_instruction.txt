@@ -16,7 +16,7 @@ Return exactly three distinct supported wines when the evidence contains at leas
     "province": "string | Unknown",
     "variety": "string | Unknown",
     "body": "Light-Bodied | Medium-Bodied | Full-Bodied | Unknown",
-    "tannin": "Smooth | Moderate | Astringent | Unknown",
+    "tannin": "None | Low | Medium | High | Low to Medium | Medium to High | Low to High | Unknown | Not applicable",
     "acidity": "Soft | Crisp | Tart | Unknown",
     "flavor_notes": ["tag1", "tag2"],
     "suggested_pairing": "string | Unknown",

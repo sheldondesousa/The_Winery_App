@@ -1,0 +1,51 @@
+id,group,review_count,reviews_sent,gemma_called,name,winery,variety,country,province
+CRS-001,single,1,0,False,WillaKenzie Estate 2007 Pinot Gris (Willamette Valley),WillaKenzie Estate,Pinot Gris,United States,Oregon
+CRS-002,single,1,0,False,Hosmer 2011 Chardonnay (Cayuga Lake),Hosmer,Chardonnay,United States,New York
+CRS-003,single,1,0,False,Northstar 2010 Merlot (Columbia Valley (WA)),Northstar,Merlot,United States,Washington
+CRS-004,single,1,0,False,Gramercy 2013 Lower East Syrah (Columbia Valley (WA)),Gramercy,Syrah,United States,Washington
+CRS-005,single,1,0,False,Greyscale 2013 Cabernet Sauvignon (Rutherford),Greyscale,Cabernet Sauvignon,United States,California
+CRS-006,single,1,0,False,Sierra Starr 2011 Monarch Mine Syrah (Sierra Foothills),Sierra Starr,Syrah,United States,California
+CRS-007,single,1,0,False,Domaine Chanson 2011 Clos des Mouches Premier Cru  (Beaune),Domaine Chanson,Pinot Noir,France,Burgundy
+CRS-008,single,1,0,False,Zorzon 2013 Cabernet Franc (Collio),Zorzon,Cabernet Franc,Italy,Northeastern Italy
+CRS-009,single,1,0,False,Al 2016 Sauvignon Blanc (Monterey County),Al,Sauvignon Blanc,United States,California
+CRS-010,single,1,0,False,Château Recougne 2011  Bordeaux Supérieur,Château Recougne,Bordeaux-style Red Blend,France,Bordeaux
+CRS-011,single,1,0,False,Parallel 2013 Chardonnay (Russian River Valley),Parallel,Chardonnay,United States,California
+CRS-012,single,1,0,False,Autoritas 2014 Reserva Malbec (Colchagua Valley),Autoritas,Malbec,Chile,Colchagua Valley
+CRS-013,single,1,0,False,Salentein 2004 Numina Spirit Vineyard Gran Coste Malbec-Merlot (Uco Valley),Salentein,Malbec-Merlot,Argentina,Mendoza Province
+CRS-014,single,1,0,False,Col Solare 2014 Component Collection Cabernet Sauvignon (Red Mountain),Col Solare,Cabernet Sauvignon,United States,Washington
+CRS-015,single,1,0,False,Foradori 2011 Granato Teroldego (Vigneti delle Dolomiti),Foradori,Teroldego,Italy,Northeastern Italy
+CRS-016,single,1,0,False,Cantina Tudernum 2006 Rojano Red (Umbria),Cantina Tudernum,Red Blend,Italy,Central Italy
+CRS-017,single,1,0,False,Bernardus 2006 Ingrid's Vineyard Pinot Noir (Carmel Valley),Bernardus,Pinot Noir,United States,California
+CRS-018,single,1,0,False,Château Rollan de By 2012  Médoc,Château Rollan de By,Bordeaux-style Red Blend,France,Bordeaux
+CRS-019,single,1,0,False,Mark Ryan 2013 The Dissident Red (Columbia Valley (WA)),Mark Ryan,Bordeaux-style Red Blend,United States,Washington
+CRS-020,single,1,0,False,Dominio de Tares 2006 Bembibre Mencía (Bierzo),Dominio de Tares,Mencía,Spain,Northern Spain
+CRS-021,single,1,0,False,La Crema 2015 Chardonnay (Monterey),La Crema,Chardonnay,United States,California
+CRS-022,single,1,0,False,Clos Solène 2013 Hommage A Nois Pairs Reserve Red (Paso Robles),Clos Solène,Rhône-style Red Blend,United States,California
+CRS-023,single,1,0,False,Quinta de Chocapalha 2014 Mar de Lisboa Red (Lisboa),Quinta de Chocapalha,Portuguese Red,Portugal,Lisboa
+CRS-024,single,1,0,False,Leyda 2012 Single Vineyard Las Brisas Vineyard Pinot Noir (Leyda Valley),Leyda,Pinot Noir,Chile,Leyda Valley
+CRS-025,2-6,2,2,True,Pommery 1999 Grand Cru Brut  (Champagne),Pommery,Champagne Blend,France,Champagne
+CRS-026,2-6,2,2,True,Malibràn NV Gorio Extra Dry  (Prosecco di Valdobbiadene),Malibràn,Prosecco,Italy,Veneto
+CRS-027,2-6,2,2,True,Geyser Peak 2005 Cabernet Sauvignon (Alexander Valley),Geyser Peak,Cabernet Sauvignon,United States,California
+CRS-028,2-6,2,2,True,Bollinger NV Special Cuvée Brut  (Champagne),Bollinger,Champagne Blend,France,Champagne
+CRS-029,2-6,2,2,True,Bridlewood 2011 Blend 175 Red (Central Coast),Bridlewood,Red Blend,United States,California
+CRS-030,2-6,2,2,True,De Loach 2006 Maboroshi Vineyard Pinot Noir (Russian River Valley),De Loach,Pinot Noir,United States,California
+CRS-031,2-6,2,2,True,Livio Voghera 2011  Barbera d'Alba Superiore,Livio Voghera,Barbera,Italy,Piedmont
+CRS-032,2-6,2,2,True,Chillhouse 2012 Zinfandel (Paso Robles),Chillhouse,Zinfandel,United States,California
+CRS-033,2-6,3,3,True,Lanson NV Extra Age Brut  (Champagne),Lanson,Champagne Blend,France,Champagne
+CRS-034,2-6,3,3,True,Henriet-Bazin NV Sélection de Parcelles Premier Cru Brut  (Champagne),Henriet-Bazin,Champagne Blend,France,Champagne
+CRS-035,2-6,3,3,True,Piper-Heidsieck NV Cuvée Sublime Demi-Sec  (Champagne),Piper-Heidsieck,Champagne Blend,France,Champagne
+CRS-036,2-6,3,3,True,Krug NV Brut Rosé  (Champagne),Krug,Champagne Blend,France,Champagne
+CRS-037,2-6,3,3,True,Bellavista NV Cuvée Brut Sparkling (Franciacorta),Bellavista,Sparkling Blend,Italy,Lombardy
+CRS-038,2-6,3,3,True,Nicolas Feuillatte NV Brut Rosé  (Champagne),Nicolas Feuillatte,Champagne Blend,France,Champagne
+CRS-039,2-6,4,4,True,Boizel NV Brut Réserve  (Champagne),Boizel,Champagne Blend,France,Champagne
+CRS-040,2-6,4,4,True,Vollereaux NV Brut Réserve  (Champagne),Vollereaux,Champagne Blend,France,Champagne
+CRS-041,2-6,4,4,True,Delamotte NV Brut  (Champagne),Delamotte,Champagne Blend,France,Champagne
+CRS-042,2-6,4,4,True,Heidsieck & Co Monopole NV Blue Top Brut  (Champagne),Heidsieck & Co Monopole,Champagne Blend,France,Champagne
+CRS-043,2-6,5,5,True,Freixenet NV Cordon Negro Extra Dry Sparkling (Cava),Freixenet,Sparkling Blend,Spain,Catalonia
+CRS-044,2-6,5,5,True,Mumm Napa NV Brut Prestige Sparkling (Napa Valley),Mumm Napa,Sparkling Blend,United States,California
+CRS-045,2-6,5,5,True,Chandon NV Rosé Sparkling (California),Chandon,Sparkling Blend,United States,California
+CRS-046,2-6,6,6,True,Korbel NV Brut Sparkling (California),Korbel,Sparkling Blend,United States,California
+CRS-047,2-6,6,6,True,Ruinart NV Brut Rosé  (Champagne),Ruinart,Champagne Blend,France,Champagne
+CRS-048,7+,7,6,True,Segura Viudas NV Aria Estate Extra Dry Sparkling (Cava),Segura Viudas,Sparkling Blend,Spain,Catalonia
+CRS-049,7+,9,6,True,Gloria Ferrer NV Sonoma Brut Sparkling (Sonoma County),Gloria Ferrer,Sparkling Blend,United States,California
+CRS-050,7+,7,6,True,Segura Viudas NV Extra Dry Sparkling (Cava),Segura Viudas,Sparkling Blend,Spain,Catalonia

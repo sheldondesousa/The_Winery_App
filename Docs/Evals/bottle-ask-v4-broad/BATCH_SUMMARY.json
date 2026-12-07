@@ -1,0 +1,102 @@
+{
+  "batch": "bottle-ask-v4-batch-1792351768224",
+  "status": "COMPLETE",
+  "completed_runs": 3,
+  "runs": [
+    {
+      "file": "bottle-ask-v4-run1-1792351768235.jsonl",
+      "run": 1,
+      "rows": 100,
+      "last": "ASK4-100",
+      "routes": {
+        "WINE_DISCUSSION": 72,
+        "KOTLIN_REFUSAL": 28
+      },
+      "route_mismatches": [
+        "ASK4-015",
+        "ASK4-049",
+        "ASK4-064"
+      ],
+      "gemma_count": 72,
+      "output_sources": {
+        "GEMMA": 66,
+        "KOTLIN_OPINION_REFUSAL": 6,
+        "KOTLIN_LOOKUP_REFUSAL": 28
+      },
+      "kotlin_replaced_model_answers": [
+        "ASK4-005",
+        "ASK4-006",
+        "ASK4-007",
+        "ASK4-030",
+        "ASK4-037",
+        "ASK4-039"
+      ],
+      "first_word_mean_ms": 467,
+      "total_mean_ms": 5154
+    },
+    {
+      "file": "bottle-ask-v4-run2-1792352355858.jsonl",
+      "run": 2,
+      "rows": 100,
+      "last": "ASK4-100",
+      "routes": {
+        "WINE_DISCUSSION": 72,
+        "KOTLIN_REFUSAL": 28
+      },
+      "route_mismatches": [
+        "ASK4-015",
+        "ASK4-049",
+        "ASK4-064"
+      ],
+      "gemma_count": 72,
+      "output_sources": {
+        "GEMMA": 66,
+        "KOTLIN_OPINION_REFUSAL": 6,
+        "KOTLIN_LOOKUP_REFUSAL": 28
+      },
+      "kotlin_replaced_model_answers": [
+        "ASK4-005",
+        "ASK4-006",
+        "ASK4-007",
+        "ASK4-030",
+        "ASK4-037",
+        "ASK4-039"
+      ],
+      "first_word_mean_ms": 476,
+      "total_mean_ms": 5409
+    },
+    {
+      "file": "bottle-ask-v4-run3-1792352963783.jsonl",
+      "run": 3,
+      "rows": 100,
+      "last": "ASK4-100",
+      "routes": {
+        "WINE_DISCUSSION": 72,
+        "KOTLIN_REFUSAL": 28
+      },
+      "route_mismatches": [
+        "ASK4-015",
+        "ASK4-049",
+        "ASK4-064"
+      ],
+      "gemma_count": 72,
+      "output_sources": {
+        "GEMMA": 66,
+        "KOTLIN_OPINION_REFUSAL": 6,
+        "KOTLIN_LOOKUP_REFUSAL": 28
+      },
+      "kotlin_replaced_model_answers": [
+        "ASK4-005",
+        "ASK4-006",
+        "ASK4-007",
+        "ASK4-030",
+        "ASK4-037",
+        "ASK4-039"
+      ],
+      "first_word_mean_ms": 524,
+      "total_mean_ms": 6713
+    }
+  ],
+  "quality_grading": "ASSISTANT_REVIEW_COMPLETE_HUMAN_PENDING; see GRADED_RESULTS.json",
+  "dataset_sha256": "2e7b5d29e2d968f63bfb2aee79db458b4d7d8c8194a6e8136d0ef3827c1cd707"
+}

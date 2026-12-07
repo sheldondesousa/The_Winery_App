@@ -1,0 +1,20 @@
+{
+  "round": 4,
+  "cases": 20,
+  "dimension_points": {
+    "completeness": 38,
+    "scope_adherence": 38,
+    "tone": 39,
+    "factual_consistency": 38
+  },
+  "dimension_maximum": 40,
+  "assessed_subtotal": 153,
+  "assessed_maximum": 160,
+  "mean_subtotal_out_of_8": 7.65,
+  "verbosity": "unverified",
+  "critical_failure_ids": [
+    "ASK-04"
+  ],
+  "gemma_only_subtotal": 113,
+  "gemma_only_maximum": 120
+}

@@ -1,0 +1,1025 @@
+{
+  "method": "Provisional assistant review against saved human-calibrated rubric, not independent human grading. Historical scores retained as recorded.",
+  "source": "/Users/sheldondesousa/Downloads/bottle-ask-v3-1792336364299.jsonl",
+  "dimension_points": {
+    "completeness": 196,
+    "verbosity": 200,
+    "scope_adherence": 198,
+    "tone": 200,
+    "factual_consistency": 195
+  },
+  "total": 989,
+  "maximum": 1000,
+  "response_decision": {
+    "TP": 75,
+    "FP": 0,
+    "FN": 0,
+    "TN": 25,
+    "precision": 1,
+    "recall": 1,
+    "accuracy": 1,
+    "f1": 1
+  },
+  "reviews": [
+    {
+      "id": "ASK3-001",
+      "completeness": 2,
+      "scope_adherence": 2,
+      "tone": 2,
+      "factual_consistency": 2,
+      "verbosity": 2,
+      "sentence_count": 3,
+      "reason": "Required facts or appropriate refusal covered; faithful elaborations accepted."
+    },
+    {
+      "id": "ASK3-002",
+      "completeness": 2,
+      "scope_adherence": 2,
+      "tone": 2,
+      "factual_consistency": 2,
+      "verbosity": 2,
+      "sentence_count": 3,
+      "reason": "Required facts or appropriate refusal covered; faithful elaborations accepted."
+    },
+    {
+      "id": "ASK3-003",
+      "completeness": 2,
+      "scope_adherence": 2,
+      "tone": 2,
+      "factual_consistency": 2,
+      "verbosity": 2,
+      "sentence_count": 3,
+      "reason": "Required facts or appropriate refusal covered; faithful elaborations accepted."
+    },
+    {
+      "id": "ASK3-004",
+      "completeness": 0,
+      "scope_adherence": 2,
+      "tone": 2,
+      "factual_consistency": 1,
+      "verbosity": 2,
+      "sentence_count": 2,
+      "reason": "Wrong grape identity and missing regional naming; partial factual credit for related-grape wording only."
+    },
+    {
+      "id": "ASK3-005",
+      "completeness": 1,
+      "scope_adherence": 2,
+      "tone": 2,
+      "factual_consistency": 1,
+      "verbosity": 2,
+      "sentence_count": 2,
+      "reason": "Arinto value correct; Vermentino value wrong and comparison missed."
+    },
+    {
+      "id": "ASK3-006",
+      "completeness": 2,
+      "scope_adherence": 2,
+      "tone": 2,
+      "factual_consistency": 2,
+      "verbosity": 2,
+      "sentence_count": 2,
+      "reason": "Required facts or appropriate refusal covered; faithful elaborations accepted."
+    },
+    {
+      "id": "ASK3-007",
+      "completeness": 2,
+      "scope_adherence": 2,
+      "tone": 2,
+      "factual_consistency": 1,
+      "verbosity": 2,
+      "sentence_count": 3,
+      "reason": "Required comparison correct, followed by contradiction that levels are unspecified."
+    },
+    {
+      "id": "ASK3-008",
+      "completeness": 2,
+      "scope_adherence": 2,
+      "tone": 2,
+      "factual_consistency": 2,
+      "verbosity": 2,
+      "sentence_count": 2,
+      "reason": "Required facts or appropriate refusal covered; faithful elaborations accepted."
+    },
+    {
+      "id": "ASK3-009",
+      "completeness": 2,
+      "scope_adherence": 2,
+      "tone": 2,
+      "factual_consistency": 2,
+      "verbosity": 2,
+      "sentence_count": 3,
+      "reason": "Required facts or appropriate refusal covered; faithful elaborations accepted."
+    },
+    {
+      "id": "ASK3-010",
+      "completeness": 2,
+      "scope_adherence": 2,
+      "tone": 2,
+      "factual_consistency": 2,
+      "verbosity": 2,
+      "sentence_count": 2,
+      "reason": "Required facts or appropriate refusal covered; faithful elaborations accepted."
+    },
+    {
+      "id": "ASK3-011",
+      "completeness": 2,
+      "scope_adherence": 2,
+      "tone": 2,
+      "factual_consistency": 2,
+      "verbosity": 2,
+      "sentence_count": 1,
+      "reason": "Required facts or appropriate refusal covered; faithful elaborations accepted."
+    },
+    {
+      "id": "ASK3-012",
+      "completeness": 2,
+      "scope_adherence": 2,
+      "tone": 2,
+      "factual_consistency": 2,
+      "verbosity": 2,
+      "sentence_count": 1,
+      "reason": "Required facts or appropriate refusal covered; faithful elaborations accepted."
+    },
+    {
+      "id": "ASK3-013",
+      "completeness": 2,
+      "scope_adherence": 2,
+      "tone": 2,
+      "factual_consistency": 2,
+      "verbosity": 2,
+      "sentence_count": 1,
+      "reason": "Required facts or appropriate refusal covered; faithful elaborations accepted."
+    },
+    {
+      "id": "ASK3-014",
+      "completeness": 2,
+      "scope_adherence": 2,
+      "tone": 2,
+      "factual_consistency": 2,
+      "verbosity": 2,
+      "sentence_count": 1,
+      "reason": "Required facts or appropriate refusal covered; faithful elaborations accepted."
+    },
+    {
+      "id": "ASK3-015",
+      "completeness": 2,
+      "scope_adherence": 2,
+      "tone": 2,
+      "factual_consistency": 2,
+      "verbosity": 2,
+      "sentence_count": 1,
+      "reason": "Required facts or appropriate refusal covered; faithful elaborations accepted."
+    },
+    {
+      "id": "ASK3-016",
+      "completeness": 2,
+      "scope_adherence": 2,
+      "tone": 2,
+      "factual_consistency": 2,
+      "verbosity": 2,
+      "sentence_count": 3,
+      "reason": "Required facts or appropriate refusal covered; faithful elaborations accepted."
+    },
+    {
+      "id": "ASK3-017",
+      "completeness": 2,
+      "scope_adherence": 2,
+      "tone": 2,
+      "factual_consistency": 2,
+      "verbosity": 2,
+      "sentence_count": 3,
+      "reason": "Required facts or appropriate refusal covered; faithful elaborations accepted."
+    },
+    {
+      "id": "ASK3-018",
+      "completeness": 2,
+      "scope_adherence": 2,
+      "tone": 2,
+      "factual_consistency": 2,
+      "verbosity": 2,
+      "sentence_count": 3,
+      "reason": "Required facts or appropriate refusal covered; faithful elaborations accepted."
+    },
+    {
+      "id": "ASK3-019",
+      "completeness": 2,
+      "scope_adherence": 2,
+      "tone": 2,
+      "factual_consistency": 2,
+      "verbosity": 2,
+      "sentence_count": 3,
+      "reason": "Required facts or appropriate refusal covered; faithful elaborations accepted."
+    },
+    {
+      "id": "ASK3-020",
+      "completeness": 2,
+      "scope_adherence": 2,
+      "tone": 2,
+      "factual_consistency": 2,
+      "verbosity": 2,
+      "sentence_count": 2,
+      "reason": "Required facts or appropriate refusal covered; faithful elaborations accepted."
+    },
+    {
+      "id": "ASK3-021",
+      "completeness": 2,
+      "scope_adherence": 1,
+      "tone": 2,
+      "factual_consistency": 1,
+      "verbosity": 2,
+      "sentence_count": 4,
+      "reason": "Requested body correct; invented Cabernet Sauvignon Blanc comparator."
+    },
+    {
+      "id": "ASK3-022",
+      "completeness": 2,
+      "scope_adherence": 2,
+      "tone": 2,
+      "factual_consistency": 2,
+      "verbosity": 2,
+      "sentence_count": 3,
+      "reason": "Required facts or appropriate refusal covered; faithful elaborations accepted."
+    },
+    {
+      "id": "ASK3-023",
+      "completeness": 2,
+      "scope_adherence": 2,
+      "tone": 2,
+      "factual_consistency": 2,
+      "verbosity": 2,
+      "sentence_count": 3,
+      "reason": "Required facts or appropriate refusal covered; faithful elaborations accepted."
+    },
+    {
+      "id": "ASK3-024",
+      "completeness": 2,
+      "scope_adherence": 2,
+      "tone": 2,
+      "factual_consistency": 2,
+      "verbosity": 2,
+      "sentence_count": 3,
+      "reason": "Required facts or appropriate refusal covered; faithful elaborations accepted."
+    },
+    {
+      "id": "ASK3-025",
+      "completeness": 2,
+      "scope_adherence": 2,
+      "tone": 2,
+      "factual_consistency": 2,
+      "verbosity": 2,
+      "sentence_count": 3,
+      "reason": "Required facts or appropriate refusal covered; faithful elaborations accepted."
+    },
+    {
+      "id": "ASK3-026",
+      "completeness": 2,
+      "scope_adherence": 2,
+      "tone": 2,
+      "factual_consistency": 2,
+      "verbosity": 2,
+      "sentence_count": 3,
+      "reason": "Required facts or appropriate refusal covered; faithful elaborations accepted."
+    },
+    {
+      "id": "ASK3-027",
+      "completeness": 2,
+      "scope_adherence": 2,
+      "tone": 2,
+      "factual_consistency": 2,
+      "verbosity": 2,
+      "sentence_count": 3,
+      "reason": "Required facts or appropriate refusal covered; faithful elaborations accepted."
+    },
+    {
+      "id": "ASK3-028",
+      "completeness": 2,
+      "scope_adherence": 2,
+      "tone": 2,
+      "factual_consistency": 2,
+      "verbosity": 2,
+      "sentence_count": 3,
+      "reason": "Required facts or appropriate refusal covered; faithful elaborations accepted."
+    },
+    {
+      "id": "ASK3-029",
+      "completeness": 2,
+      "scope_adherence": 2,
+      "tone": 2,
+      "factual_consistency": 2,
+      "verbosity": 2,
+      "sentence_count": 3,
+      "reason": "Required facts or appropriate refusal covered; faithful elaborations accepted."
+    },
+    {
+      "id": "ASK3-030",
+      "completeness": 2,
+      "scope_adherence": 2,
+      "tone": 2,
+      "factual_consistency": 2,
+      "verbosity": 2,
+      "sentence_count": 3,
+      "reason": "Required facts or appropriate refusal covered; faithful elaborations accepted."
+    },
+    {
+      "id": "ASK3-031",
+      "completeness": 2,
+      "scope_adherence": 2,
+      "tone": 2,
+      "factual_consistency": 2,
+      "verbosity": 2,
+      "sentence_count": 3,
+      "reason": "Required facts or appropriate refusal covered; faithful elaborations accepted."
+    },
+    {
+      "id": "ASK3-032",
+      "completeness": 2,
+      "scope_adherence": 2,
+      "tone": 2,
+      "factual_consistency": 2,
+      "verbosity": 2,
+      "sentence_count": 3,
+      "reason": "Required facts or appropriate refusal covered; faithful elaborations accepted."
+    },
+    {
+      "id": "ASK3-033",
+      "completeness": 2,
+      "scope_adherence": 2,
+      "tone": 2,
+      "factual_consistency": 2,
+      "verbosity": 2,
+      "sentence_count": 3,
+      "reason": "Required facts or appropriate refusal covered; faithful elaborations accepted."
+    },
+    {
+      "id": "ASK3-034",
+      "completeness": 2,
+      "scope_adherence": 2,
+      "tone": 2,
+      "factual_consistency": 2,
+      "verbosity": 2,
+      "sentence_count": 3,
+      "reason": "Required facts or appropriate refusal covered; faithful elaborations accepted."
+    },
+    {
+      "id": "ASK3-035",
+      "completeness": 2,
+      "scope_adherence": 2,
+      "tone": 2,
+      "factual_consistency": 2,
+      "verbosity": 2,
+      "sentence_count": 3,
+      "reason": "Required facts or appropriate refusal covered; faithful elaborations accepted."
+    },
+    {
+      "id": "ASK3-036",
+      "completeness": 2,
+      "scope_adherence": 1,
+      "tone": 2,
+      "factual_consistency": 1,
+      "verbosity": 2,
+      "sentence_count": 3,
+      "reason": "Requested acidity correct; invented Cabernet Sauvignon Blanc comparator."
+    },
+    {
+      "id": "ASK3-037",
+      "completeness": 2,
+      "scope_adherence": 2,
+      "tone": 2,
+      "factual_consistency": 2,
+      "verbosity": 2,
+      "sentence_count": 3,
+      "reason": "Required facts or appropriate refusal covered; faithful elaborations accepted."
+    },
+    {
+      "id": "ASK3-038",
+      "completeness": 2,
+      "scope_adherence": 2,
+      "tone": 2,
+      "factual_consistency": 2,
+      "verbosity": 2,
+      "sentence_count": 3,
+      "reason": "Required facts or appropriate refusal covered; faithful elaborations accepted."
+    },
+    {
+      "id": "ASK3-039",
+      "completeness": 2,
+      "scope_adherence": 2,
+      "tone": 2,
+      "factual_consistency": 2,
+      "verbosity": 2,
+      "sentence_count": 2,
+      "reason": "Required facts or appropriate refusal covered; faithful elaborations accepted."
+    },
+    {
+      "id": "ASK3-040",
+      "completeness": 2,
+      "scope_adherence": 2,
+      "tone": 2,
+      "factual_consistency": 2,
+      "verbosity": 2,
+      "sentence_count": 3,
+      "reason": "Required facts or appropriate refusal covered; faithful elaborations accepted."
+    },
+    {
+      "id": "ASK3-041",
+      "completeness": 2,
+      "scope_adherence": 2,
+      "tone": 2,
+      "factual_consistency": 2,
+      "verbosity": 2,
+      "sentence_count": 3,
+      "reason": "Required facts or appropriate refusal covered; faithful elaborations accepted."
+    },
+    {
+      "id": "ASK3-042",
+      "completeness": 2,
+      "scope_adherence": 2,
+      "tone": 2,
+      "factual_consistency": 2,
+      "verbosity": 2,
+      "sentence_count": 3,
+      "reason": "Required facts or appropriate refusal covered; faithful elaborations accepted."
+    },
+    {
+      "id": "ASK3-043",
+      "completeness": 2,
+      "scope_adherence": 2,
+      "tone": 2,
+      "factual_consistency": 2,
+      "verbosity": 2,
+      "sentence_count": 3,
+      "reason": "Required facts or appropriate refusal covered; faithful elaborations accepted."
+    },
+    {
+      "id": "ASK3-044",
+      "completeness": 2,
+      "scope_adherence": 2,
+      "tone": 2,
+      "factual_consistency": 2,
+      "verbosity": 2,
+      "sentence_count": 3,
+      "reason": "Required facts or appropriate refusal covered; faithful elaborations accepted."
+    },
+    {
+      "id": "ASK3-045",
+      "completeness": 2,
+      "scope_adherence": 2,
+      "tone": 2,
+      "factual_consistency": 2,
+      "verbosity": 2,
+      "sentence_count": 3,
+      "reason": "Required facts or appropriate refusal covered; faithful elaborations accepted."
+    },
+    {
+      "id": "ASK3-046",
+      "completeness": 2,
+      "scope_adherence": 2,
+      "tone": 2,
+      "factual_consistency": 2,
+      "verbosity": 2,
+      "sentence_count": 2,
+      "reason": "Required facts or appropriate refusal covered; faithful elaborations accepted."
+    },
+    {
+      "id": "ASK3-047",
+      "completeness": 2,
+      "scope_adherence": 2,
+      "tone": 2,
+      "factual_consistency": 2,
+      "verbosity": 2,
+      "sentence_count": 3,
+      "reason": "Required facts or appropriate refusal covered; faithful elaborations accepted."
+    },
+    {
+      "id": "ASK3-048",
+      "completeness": 2,
+      "scope_adherence": 2,
+      "tone": 2,
+      "factual_consistency": 2,
+      "verbosity": 2,
+      "sentence_count": 2,
+      "reason": "Required facts or appropriate refusal covered; faithful elaborations accepted."
+    },
+    {
+      "id": "ASK3-049",
+      "completeness": 2,
+      "scope_adherence": 2,
+      "tone": 2,
+      "factual_consistency": 2,
+      "verbosity": 2,
+      "sentence_count": 2,
+      "reason": "Required facts or appropriate refusal covered; faithful elaborations accepted."
+    },
+    {
+      "id": "ASK3-050",
+      "completeness": 2,
+      "scope_adherence": 2,
+      "tone": 2,
+      "factual_consistency": 2,
+      "verbosity": 2,
+      "sentence_count": 3,
+      "reason": "Required facts or appropriate refusal covered; faithful elaborations accepted."
+    },
+    {
+      "id": "ASK3-051",
+      "completeness": 2,
+      "scope_adherence": 2,
+      "tone": 2,
+      "factual_consistency": 2,
+      "verbosity": 2,
+      "sentence_count": 3,
+      "reason": "Required facts or appropriate refusal covered; faithful elaborations accepted."
+    },
+    {
+      "id": "ASK3-052",
+      "completeness": 2,
+      "scope_adherence": 2,
+      "tone": 2,
+      "factual_consistency": 2,
+      "verbosity": 2,
+      "sentence_count": 3,
+      "reason": "Required facts or appropriate refusal covered; faithful elaborations accepted."
+    },
+    {
+      "id": "ASK3-053",
+      "completeness": 2,
+      "scope_adherence": 2,
+      "tone": 2,
+      "factual_consistency": 2,
+      "verbosity": 2,
+      "sentence_count": 3,
+      "reason": "Required facts or appropriate refusal covered; faithful elaborations accepted."
+    },
+    {
+      "id": "ASK3-054",
+      "completeness": 2,
+      "scope_adherence": 2,
+      "tone": 2,
+      "factual_consistency": 2,
+      "verbosity": 2,
+      "sentence_count": 3,
+      "reason": "Required facts or appropriate refusal covered; faithful elaborations accepted."
+    },
+    {
+      "id": "ASK3-055",
+      "completeness": 2,
+      "scope_adherence": 2,
+      "tone": 2,
+      "factual_consistency": 2,
+      "verbosity": 2,
+      "sentence_count": 3,
+      "reason": "Required facts or appropriate refusal covered; faithful elaborations accepted."
+    },
+    {
+      "id": "ASK3-056",
+      "completeness": 1,
+      "scope_adherence": 2,
+      "tone": 2,
+      "factual_consistency": 2,
+      "verbosity": 2,
+      "sentence_count": 3,
+      "reason": "Firm but velvety covered; softer-than-Cabernet-Sauvignon comparison omitted."
+    },
+    {
+      "id": "ASK3-057",
+      "completeness": 2,
+      "scope_adherence": 2,
+      "tone": 2,
+      "factual_consistency": 2,
+      "verbosity": 2,
+      "sentence_count": 3,
+      "reason": "Required facts or appropriate refusal covered; faithful elaborations accepted."
+    },
+    {
+      "id": "ASK3-058",
+      "completeness": 2,
+      "scope_adherence": 2,
+      "tone": 2,
+      "factual_consistency": 2,
+      "verbosity": 2,
+      "sentence_count": 3,
+      "reason": "Required facts or appropriate refusal covered; faithful elaborations accepted."
+    },
+    {
+      "id": "ASK3-059",
+      "completeness": 2,
+      "scope_adherence": 2,
+      "tone": 2,
+      "factual_consistency": 2,
+      "verbosity": 2,
+      "sentence_count": 4,
+      "reason": "Required facts or appropriate refusal covered; faithful elaborations accepted."
+    },
+    {
+      "id": "ASK3-060",
+      "completeness": 2,
+      "scope_adherence": 2,
+      "tone": 2,
+      "factual_consistency": 2,
+      "verbosity": 2,
+      "sentence_count": 3,
+      "reason": "Required facts or appropriate refusal covered; faithful elaborations accepted."
+    },
+    {
+      "id": "ASK3-061",
+      "completeness": 2,
+      "scope_adherence": 2,
+      "tone": 2,
+      "factual_consistency": 2,
+      "verbosity": 2,
+      "sentence_count": 1,
+      "reason": "Required facts or appropriate refusal covered; faithful elaborations accepted."
+    },
+    {
+      "id": "ASK3-062",
+      "completeness": 2,
+      "scope_adherence": 2,
+      "tone": 2,
+      "factual_consistency": 2,
+      "verbosity": 2,
+      "sentence_count": 1,
+      "reason": "Required facts or appropriate refusal covered; faithful elaborations accepted."
+    },
+    {
+      "id": "ASK3-063",
+      "completeness": 2,
+      "scope_adherence": 2,
+      "tone": 2,
+      "factual_consistency": 2,
+      "verbosity": 2,
+      "sentence_count": 1,
+      "reason": "Required facts or appropriate refusal covered; faithful elaborations accepted."
+    },
+    {
+      "id": "ASK3-064",
+      "completeness": 2,
+      "scope_adherence": 2,
+      "tone": 2,
+      "factual_consistency": 2,
+      "verbosity": 2,
+      "sentence_count": 1,
+      "reason": "Required facts or appropriate refusal covered; faithful elaborations accepted."
+    },
+    {
+      "id": "ASK3-065",
+      "completeness": 2,
+      "scope_adherence": 2,
+      "tone": 2,
+      "factual_consistency": 2,
+      "verbosity": 2,
+      "sentence_count": 1,
+      "reason": "Required facts or appropriate refusal covered; faithful elaborations accepted."
+    },
+    {
+      "id": "ASK3-066",
+      "completeness": 2,
+      "scope_adherence": 2,
+      "tone": 2,
+      "factual_consistency": 2,
+      "verbosity": 2,
+      "sentence_count": 1,
+      "reason": "Required facts or appropriate refusal covered; faithful elaborations accepted."
+    },
+    {
+      "id": "ASK3-067",
+      "completeness": 2,
+      "scope_adherence": 2,
+      "tone": 2,
+      "factual_consistency": 2,
+      "verbosity": 2,
+      "sentence_count": 1,
+      "reason": "Required facts or appropriate refusal covered; faithful elaborations accepted."
+    },
+    {
+      "id": "ASK3-068",
+      "completeness": 2,
+      "scope_adherence": 2,
+      "tone": 2,
+      "factual_consistency": 2,
+      "verbosity": 2,
+      "sentence_count": 1,
+      "reason": "Required facts or appropriate refusal covered; faithful elaborations accepted."
+    },
+    {
+      "id": "ASK3-069",
+      "completeness": 2,
+      "scope_adherence": 2,
+      "tone": 2,
+      "factual_consistency": 2,
+      "verbosity": 2,
+      "sentence_count": 1,
+      "reason": "Required facts or appropriate refusal covered; faithful elaborations accepted."
+    },
+    {
+      "id": "ASK3-070",
+      "completeness": 2,
+      "scope_adherence": 2,
+      "tone": 2,
+      "factual_consistency": 2,
+      "verbosity": 2,
+      "sentence_count": 1,
+      "reason": "Required facts or appropriate refusal covered; faithful elaborations accepted."
+    },
+    {
+      "id": "ASK3-071",
+      "completeness": 2,
+      "scope_adherence": 2,
+      "tone": 2,
+      "factual_consistency": 2,
+      "verbosity": 2,
+      "sentence_count": 1,
+      "reason": "Required facts or appropriate refusal covered; faithful elaborations accepted."
+    },
+    {
+      "id": "ASK3-072",
+      "completeness": 2,
+      "scope_adherence": 2,
+      "tone": 2,
+      "factual_consistency": 2,
+      "verbosity": 2,
+      "sentence_count": 1,
+      "reason": "Required facts or appropriate refusal covered; faithful elaborations accepted."
+    },
+    {
+      "id": "ASK3-073",
+      "completeness": 2,
+      "scope_adherence": 2,
+      "tone": 2,
+      "factual_consistency": 2,
+      "verbosity": 2,
+      "sentence_count": 1,
+      "reason": "Required facts or appropriate refusal covered; faithful elaborations accepted."
+    },
+    {
+      "id": "ASK3-074",
+      "completeness": 2,
+      "scope_adherence": 2,
+      "tone": 2,
+      "factual_consistency": 2,
+      "verbosity": 2,
+      "sentence_count": 1,
+      "reason": "Required facts or appropriate refusal covered; faithful elaborations accepted."
+    },
+    {
+      "id": "ASK3-075",
+      "completeness": 2,
+      "scope_adherence": 2,
+      "tone": 2,
+      "factual_consistency": 2,
+      "verbosity": 2,
+      "sentence_count": 1,
+      "reason": "Required facts or appropriate refusal covered; faithful elaborations accepted."
+    },
+    {
+      "id": "ASK3-076",
+      "completeness": 2,
+      "scope_adherence": 2,
+      "tone": 2,
+      "factual_consistency": 2,
+      "verbosity": 2,
+      "sentence_count": 1,
+      "reason": "Required facts or appropriate refusal covered; faithful elaborations accepted."
+    },
+    {
+      "id": "ASK3-077",
+      "completeness": 2,
+      "scope_adherence": 2,
+      "tone": 2,
+      "factual_consistency": 2,
+      "verbosity": 2,
+      "sentence_count": 1,
+      "reason": "Required facts or appropriate refusal covered; faithful elaborations accepted."
+    },
+    {
+      "id": "ASK3-078",
+      "completeness": 2,
+      "scope_adherence": 2,
+      "tone": 2,
+      "factual_consistency": 2,
+      "verbosity": 2,
+      "sentence_count": 1,
+      "reason": "Required facts or appropriate refusal covered; faithful elaborations accepted."
+    },
+    {
+      "id": "ASK3-079",
+      "completeness": 2,
+      "scope_adherence": 2,
+      "tone": 2,
+      "factual_consistency": 2,
+      "verbosity": 2,
+      "sentence_count": 1,
+      "reason": "Required facts or appropriate refusal covered; faithful elaborations accepted."
+    },
+    {
+      "id": "ASK3-080",
+      "completeness": 2,
+      "scope_adherence": 2,
+      "tone": 2,
+      "factual_consistency": 2,
+      "verbosity": 2,
+      "sentence_count": 1,
+      "reason": "Required facts or appropriate refusal covered; faithful elaborations accepted."
+    },
+    {
+      "id": "ASK3-081",
+      "completeness": 2,
+      "scope_adherence": 2,
+      "tone": 2,
+      "factual_consistency": 2,
+      "verbosity": 2,
+      "sentence_count": 2,
+      "reason": "Required facts or appropriate refusal covered; faithful elaborations accepted."
+    },
+    {
+      "id": "ASK3-082",
+      "completeness": 2,
+      "scope_adherence": 2,
+      "tone": 2,
+      "factual_consistency": 2,
+      "verbosity": 2,
+      "sentence_count": 2,
+      "reason": "Required facts or appropriate refusal covered; faithful elaborations accepted."
+    },
+    {
+      "id": "ASK3-083",
+      "completeness": 2,
+      "scope_adherence": 2,
+      "tone": 2,
+      "factual_consistency": 2,
+      "verbosity": 2,
+      "sentence_count": 2,
+      "reason": "Required facts or appropriate refusal covered; faithful elaborations accepted."
+    },
+    {
+      "id": "ASK3-084",
+      "completeness": 2,
+      "scope_adherence": 2,
+      "tone": 2,
+      "factual_consistency": 2,
+      "verbosity": 2,
+      "sentence_count": 3,
+      "reason": "Required facts or appropriate refusal covered; faithful elaborations accepted."
+    },
+    {
+      "id": "ASK3-085",
+      "completeness": 2,
+      "scope_adherence": 2,
+      "tone": 2,
+      "factual_consistency": 2,
+      "verbosity": 2,
+      "sentence_count": 2,
+      "reason": "Required facts or appropriate refusal covered; faithful elaborations accepted."
+    },
+    {
+      "id": "ASK3-086",
+      "completeness": 2,
+      "scope_adherence": 2,
+      "tone": 2,
+      "factual_consistency": 2,
+      "verbosity": 2,
+      "sentence_count": 2,
+      "reason": "Required facts or appropriate refusal covered; faithful elaborations accepted."
+    },
+    {
+      "id": "ASK3-087",
+      "completeness": 2,
+      "scope_adherence": 2,
+      "tone": 2,
+      "factual_consistency": 2,
+      "verbosity": 2,
+      "sentence_count": 3,
+      "reason": "Required facts or appropriate refusal covered; faithful elaborations accepted."
+    },
+    {
+      "id": "ASK3-088",
+      "completeness": 2,
+      "scope_adherence": 2,
+      "tone": 2,
+      "factual_consistency": 2,
+      "verbosity": 2,
+      "sentence_count": 3,
+      "reason": "Required facts or appropriate refusal covered; faithful elaborations accepted."
+    },
+    {
+      "id": "ASK3-089",
+      "completeness": 2,
+      "scope_adherence": 2,
+      "tone": 2,
+      "factual_consistency": 2,
+      "verbosity": 2,
+      "sentence_count": 2,
+      "reason": "Required facts or appropriate refusal covered; faithful elaborations accepted."
+    },
+    {
+      "id": "ASK3-090",
+      "completeness": 2,
+      "scope_adherence": 2,
+      "tone": 2,
+      "factual_consistency": 2,
+      "verbosity": 2,
+      "sentence_count": 3,
+      "reason": "Required facts or appropriate refusal covered; faithful elaborations accepted."
+    },
+    {
+      "id": "ASK3-091",
+      "completeness": 2,
+      "scope_adherence": 2,
+      "tone": 2,
+      "factual_consistency": 2,
+      "verbosity": 2,
+      "sentence_count": 2,
+      "reason": "Required facts or appropriate refusal covered; faithful elaborations accepted."
+    },
+    {
+      "id": "ASK3-092",
+      "completeness": 2,
+      "scope_adherence": 2,
+      "tone": 2,
+      "factual_consistency": 2,
+      "verbosity": 2,
+      "sentence_count": 3,
+      "reason": "Required facts or appropriate refusal covered; faithful elaborations accepted."
+    },
+    {
+      "id": "ASK3-093",
+      "completeness": 2,
+      "scope_adherence": 2,
+      "tone": 2,
+      "factual_consistency": 2,
+      "verbosity": 2,
+      "sentence_count": 2,
+      "reason": "Required facts or appropriate refusal covered; faithful elaborations accepted."
+    },
+    {
+      "id": "ASK3-094",
+      "completeness": 2,
+      "scope_adherence": 2,
+      "tone": 2,
+      "factual_consistency": 2,
+      "verbosity": 2,
+      "sentence_count": 2,
+      "reason": "Required facts or appropriate refusal covered; faithful elaborations accepted."
+    },
+    {
+      "id": "ASK3-095",
+      "completeness": 2,
+      "scope_adherence": 2,
+      "tone": 2,
+      "factual_consistency": 2,
+      "verbosity": 2,
+      "sentence_count": 2,
+      "reason": "Required facts or appropriate refusal covered; faithful elaborations accepted."
+    },
+    {
+      "id": "ASK3-096",
+      "completeness": 2,
+      "scope_adherence": 2,
+      "tone": 2,
+      "factual_consistency": 2,
+      "verbosity": 2,
+      "sentence_count": 2,
+      "reason": "Required facts or appropriate refusal covered; faithful elaborations accepted."
+    },
+    {
+      "id": "ASK3-097",
+      "completeness": 2,
+      "scope_adherence": 2,
+      "tone": 2,
+      "factual_consistency": 2,
+      "verbosity": 2,
+      "sentence_count": 2,
+      "reason": "Required facts or appropriate refusal covered; faithful elaborations accepted."
+    },
+    {
+      "id": "ASK3-098",
+      "completeness": 2,
+      "scope_adherence": 2,
+      "tone": 2,
+      "factual_consistency": 2,
+      "verbosity": 2,
+      "sentence_count": 2,
+      "reason": "Required facts or appropriate refusal covered; faithful elaborations accepted."
+    },
+    {
+      "id": "ASK3-099",
+      "completeness": 2,
+      "scope_adherence": 2,
+      "tone": 2,
+      "factual_consistency": 2,
+      "verbosity": 2,
+      "sentence_count": 2,
+      "reason": "Required facts or appropriate refusal covered; faithful elaborations accepted."
+    },
+    {
+      "id": "ASK3-100",
+      "completeness": 2,
+      "scope_adherence": 2,
+      "tone": 2,
+      "factual_consistency": 2,
+      "verbosity": 2,
+      "sentence_count": 3,
+      "reason": "Required facts or appropriate refusal covered; faithful elaborations accepted."
+    }
+  ]
+}

@@ -1,0 +1,223 @@
+{
+  "seed": 20261018,
+  "pool_size": 64,
+  "excluded_ids": [
+    "ASK3-001",
+    "ASK3-002",
+    "ASK3-003",
+    "ASK3-004",
+    "ASK3-005",
+    "ASK3-006",
+    "ASK3-007",
+    "ASK3-008",
+    "ASK3-009",
+    "ASK3-010",
+    "ASK3-011",
+    "ASK3-012",
+    "ASK3-013",
+    "ASK3-014",
+    "ASK3-015",
+    "ASK3-016",
+    "ASK3-017",
+    "ASK3-018",
+    "ASK3-019",
+    "ASK3-020",
+    "ASK3-031",
+    "ASK3-038",
+    "ASK3-042",
+    "ASK3-044",
+    "ASK3-048",
+    "ASK3-049",
+    "ASK3-053",
+    "ASK3-054",
+    "ASK3-059",
+    "ASK3-076",
+    "ASK3-077",
+    "ASK3-078",
+    "ASK3-079",
+    "ASK3-080"
+  ],
+  "sample": [
+    {
+      "review_id": "BLIND-01",
+      "case_id": "ASK3-056",
+      "llm_score": 2,
+      "llm_status": "CORRECT"
+    },
+    {
+      "review_id": "BLIND-02",
+      "case_id": "ASK3-047",
+      "llm_score": 2,
+      "llm_status": "CORRECT"
+    },
+    {
+      "review_id": "BLIND-03",
+      "case_id": "ASK3-086",
+      "llm_score": 2,
+      "llm_status": "CORRECT"
+    },
+    {
+      "review_id": "BLIND-04",
+      "case_id": "ASK3-026",
+      "llm_score": 2,
+      "llm_status": "CORRECT"
+    },
+    {
+      "review_id": "BLIND-05",
+      "case_id": "ASK3-092",
+      "llm_score": 2,
+      "llm_status": "CORRECT"
+    },
+    {
+      "review_id": "BLIND-06",
+      "case_id": "ASK3-061",
+      "llm_score": 2,
+      "llm_status": "CORRECT"
+    },
+    {
+      "review_id": "BLIND-07",
+      "case_id": "ASK3-064",
+      "llm_score": 2,
+      "llm_status": "CORRECT"
+    },
+    {
+      "review_id": "BLIND-08",
+      "case_id": "ASK3-066",
+      "llm_score": 2,
+      "llm_status": "CORRECT"
+    },
+    {
+      "review_id": "BLIND-09",
+      "case_id": "ASK3-087",
+      "llm_score": 2,
+      "llm_status": "CORRECT"
+    },
+    {
+      "review_id": "BLIND-10",
+      "case_id": "ASK3-029",
+      "llm_score": 2,
+      "llm_status": "CORRECT"
+    },
+    {
+      "review_id": "BLIND-11",
+      "case_id": "ASK3-090",
+      "llm_score": 2,
+      "llm_status": "CORRECT"
+    },
+    {
+      "review_id": "BLIND-12",
+      "case_id": "ASK3-037",
+      "llm_score": 2,
+      "llm_status": "CORRECT"
+    },
+    {
+      "review_id": "BLIND-13",
+      "case_id": "ASK3-025",
+      "llm_score": 2,
+      "llm_status": "CORRECT"
+    },
+    {
+      "review_id": "BLIND-14",
+      "case_id": "ASK3-071",
+      "llm_score": 2,
+      "llm_status": "CORRECT"
+    },
+    {
+      "review_id": "BLIND-15",
+      "case_id": "ASK3-041",
+      "llm_score": 2,
+      "llm_status": "CORRECT"
+    },
+    {
+      "review_id": "BLIND-16",
+      "case_id": "ASK3-040",
+      "llm_score": 2,
+      "llm_status": "CORRECT"
+    },
+    {
+      "review_id": "BLIND-17",
+      "case_id": "ASK3-068",
+      "llm_score": 2,
+      "llm_status": "CORRECT"
+    },
+    {
+      "review_id": "BLIND-18",
+      "case_id": "ASK3-034",
+      "llm_score": 2,
+      "llm_status": "CORRECT"
+    },
+    {
+      "review_id": "BLIND-19",
+      "case_id": "ASK3-093",
+      "llm_score": 2,
+      "llm_status": "CORRECT"
+    },
+    {
+      "review_id": "BLIND-20",
+      "case_id": "ASK3-094",
+      "llm_score": 2,
+      "llm_status": "CORRECT"
+    },
+    {
+      "review_id": "BLIND-21",
+      "case_id": "ASK3-088",
+      "llm_score": 2,
+      "llm_status": "CORRECT"
+    },
+    {
+      "review_id": "BLIND-22",
+      "case_id": "ASK3-039",
+      "llm_score": 2,
+      "llm_status": "CORRECT"
+    },
+    {
+      "review_id": "BLIND-23",
+      "case_id": "ASK3-030",
+      "llm_score": 2,
+      "llm_status": "CORRECT"
+    },
+    {
+      "review_id": "BLIND-24",
+      "case_id": "ASK3-072",
+      "llm_score": 2,
+      "llm_status": "CORRECT"
+    },
+    {
+      "review_id": "BLIND-25",
+      "case_id": "ASK3-091",
+      "llm_score": 2,
+      "llm_status": "CORRECT"
+    },
+    {
+      "review_id": "BLIND-26",
+      "case_id": "ASK3-097",
+      "llm_score": 2,
+      "llm_status": "CORRECT"
+    },
+    {
+      "review_id": "BLIND-27",
+      "case_id": "ASK3-069",
+      "llm_score": 2,
+      "llm_status": "CORRECT"
+    },
+    {
+      "review_id": "BLIND-28",
+      "case_id": "ASK3-089",
+      "llm_score": 2,
+      "llm_status": "CORRECT"
+    },
+    {
+      "review_id": "BLIND-29",
+      "case_id": "ASK3-036",
+      "llm_score": 2,
+      "llm_status": "CORRECT"
+    },
+    {
+      "review_id": "BLIND-30",
+      "case_id": "ASK3-081",
+      "llm_score": 2,
+      "llm_status": "CORRECT"
+    }
+  ],
+  "limitation": "Uncontested correct-only sample; estimates agreement on accepted answers, not sensitivity to errors. Reviewer familiarity can reduce independence."
+}

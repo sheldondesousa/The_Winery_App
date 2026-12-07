@@ -19,7 +19,7 @@ internal object BottleAskEvalRunner {
         fun start(responder: GemmaConversationResponder, wine: WineSuggestion, record: (AskExtras) -> AskExtras, recordFacts: (String) -> Unit): GemmaConversationResponder.WineDiscussion
     }
 
-    private class RecordingExtras(private val inner: AskExtras) : AskExtras {
+    internal class RecordingExtras(private val inner: AskExtras) : AskExtras {
         var lookup: AskLookup? = null
         override suspend fun lookup(query: String): AskLookup = inner.lookup(query).also { lookup = it }
         override suspend fun forQuestion(query: String): String? = inner.forQuestion(query)
@@ -33,23 +33,35 @@ internal object BottleAskEvalRunner {
         assetName: String = "bottle_ask_v3.json",
         runIndex: Int = 1,
         outputDirectory: File? = null,
+        resumeFile: File? = null,
+        sampler: GemmaConversationResponder.Companion.SamplerOverride? = null,
+        tag: String = "",
         onProgress: (EvalProgress) -> Unit,
     ): File {
         check(BuildConfig.DEBUG) { "Evaluation is available only in debug builds." }
-        require(assetName in setOf("bottle_ask_v3.json", "bottle_ask_v4.json", "bottle_ask_v5.json", "bottle_ask_v6.json", "bottle_ask_v7.json"))
+        require(assetName in setOf("bottle_ask_v3.json", "bottle_ask_v4.json", "bottle_ask_v5.json", "bottle_ask_v6.json", "bottle_ask_v7.json", "bottle_ask_v8.json", "bottle_ask_v7_hedge.json", "bottle_ask_v7_review.json", "bottle_ask_v7_200.json", "bottle_ask_place.json", "bottle_ask_production.json"))
         val datasetBytes = context.assets.open("eval/$assetName").use { it.readBytes() }
         val set = JSONObject(datasetBytes.toString(Charsets.UTF_8))
         val cases = set.getJSONArray("cases")
         val manager = ModelFileManager(context.applicationContext)
         check(manager.isModelReady()) { "The on-device model isn't downloaded yet." }
         val directory = (outputDirectory ?: File(context.getExternalFilesDir(null), "eval")).apply { mkdirs() }
-        val prefix = assetName.removeSuffix(".json").replace('_', '-')
-        val output = File(directory, "$prefix-run$runIndex-${System.currentTimeMillis()}.jsonl")
+        val prefix = assetName.removeSuffix(".json").replace('_', '-') + tag
+        // A run that was cut short (the phone's native engine crashed, the app was closed) is continued in its own file:
+        // questions already saved are skipped, so the answers of the finished questions are never asked or written twice.
+        val output = resumeFile ?: File(directory, "$prefix-run$runIndex-${System.currentTimeMillis()}.jsonl")
+        val alreadyDone = completedIds(output)
         val promptHash = sha256(context.assets.open("prompts/wine_discussion_instruction.txt").use { it.readBytes() })
+        GemmaConversationResponder.askSamplerOverride = sampler
+        try {
         GemmaConversationResponder(context.applicationContext, manager.modelFile).use { responder ->
             responder.prepare()
             for (index in 0 until cases.length()) {
                 val case = cases.getJSONObject(index)
+                if (case.getString("id") in alreadyDone) {
+                    onProgress(EvalProgress(index + 1, cases.length(), case.getString("id")))
+                    continue
+                }
                 val selected = case.getJSONObject("bottle")
                 val wine = WineSuggestion(name = selected.getString("name"), variety = selected.getString("variety"),
                     country = selected.getString("country"), province = selected.getString("province"))
@@ -99,6 +111,10 @@ internal object BottleAskEvalRunner {
                         .put("gemma_initial_answer", audit?.initialModelText ?: JSONObject.NULL)
                         .put("gemma_answer", audit?.lastModelText ?: JSONObject.NULL)
                         .put("output_source", outputSource)
+                        .put("sampler", JSONObject()
+                            .put("top_k", sampler?.topK ?: GemmaConversationResponder.DETAIL_TOP_K)
+                            .put("top_p", sampler?.topP ?: GemmaConversationResponder.DETAIL_TOP_P)
+                            .put("temperature", sampler?.temperature ?: GemmaConversationResponder.DETAIL_TEMPERATURE))
                         .put("reply_check_retried", audit?.retryAttempted ?: false)
                         .put("reply_check_context", audit?.checkContext ?: JSONObject.NULL)
                         .put("elapsed_ms", SystemClock.elapsedRealtime() - start)
@@ -108,6 +124,9 @@ internal object BottleAskEvalRunner {
                 }
                 onProgress(EvalProgress(index + 1, cases.length(), case.getString("id")))
             }
+        }
+        } finally {
+            GemmaConversationResponder.askSamplerOverride = null
         }
         return output
     }
@@ -145,11 +164,49 @@ internal object BottleAskEvalRunner {
      * One pass over a held-out set: v5 (300 questions in equal thirds) or v6 (300 grape-knowledge questions, half on the
      * extracted table). v4 gave near-identical output on repeat runs, so one pass is enough.
      */
-    suspend fun runOnce(context: Context, bottle: BottleFactory, assetName: String, onProgress: (EvalProgress) -> Unit): File {
+    suspend fun runOnce(
+        context: Context,
+        bottle: BottleFactory,
+        assetName: String,
+        sampler: GemmaConversationResponder.Companion.SamplerOverride? = null,
+        tag: String = "",
+        onProgress: (EvalProgress) -> Unit,
+    ): File {
         check(BuildConfig.DEBUG) { "Evaluation is available only in debug builds." }
-        require(assetName in setOf("bottle_ask_v5.json", "bottle_ask_v6.json", "bottle_ask_v7.json"))
-        val directory = File(context.getExternalFilesDir(null), "eval/${assetName.removeSuffix(".json").replace('_', '-')}-${System.currentTimeMillis()}").apply { mkdirs() }
-        return run(context, bottle, assetName, 1, directory, onProgress)
+        require(assetName in setOf("bottle_ask_v5.json", "bottle_ask_v6.json", "bottle_ask_v7.json", "bottle_ask_v8.json", "bottle_ask_v7_hedge.json", "bottle_ask_v7_review.json", "bottle_ask_v7_200.json", "bottle_ask_place.json", "bottle_ask_production.json"))
+        val prefix = assetName.removeSuffix(".json").replace('_', '-') + tag
+        val unfinished = unfinishedRun(context, assetName, prefix)
+        val directory = unfinished?.parentFile
+            ?: File(context.getExternalFilesDir(null), "eval/$prefix-${System.currentTimeMillis()}").apply { mkdirs() }
+        return run(context, bottle, assetName, 1, directory, unfinished, sampler, tag, onProgress)
+    }
+
+    /**
+     * The newest run folder for this dataset, if its answers file stopped before the last question and was made with the same
+     * dataset and the same prompt as now. Starting the run again then carries on from the first question not yet saved.
+     */
+    private fun unfinishedRun(context: Context, assetName: String, prefix: String): File? {
+        val root = File(context.getExternalFilesDir(null), "eval")
+        val newest = root.listFiles { file -> file.isDirectory && file.name.startsWith("$prefix-") }?.maxByOrNull { it.lastModified() } ?: return null
+        val file = newest.listFiles { f -> f.name.startsWith("$prefix-run1-") && f.name.endsWith(".jsonl") }?.maxByOrNull { it.lastModified() } ?: return null
+        val datasetBytes = context.assets.open("eval/$assetName").use { it.readBytes() }
+        val total = JSONObject(datasetBytes.toString(Charsets.UTF_8)).getJSONArray("cases").length()
+        val promptHash = sha256(context.assets.open("prompts/wine_discussion_instruction.txt").use { it.readBytes() })
+        val last = validLines(file).lastOrNull()?.let { runCatching { JSONObject(it) }.getOrNull() } ?: return null
+        val sameRun = last.optString("dataset_sha256") == sha256(datasetBytes) && last.optString("prompt_sha256") == promptHash
+        return file.takeIf { sameRun && completedIds(it).size < total }
+    }
+
+    /** The lines of [file] that are whole JSON records; a half-written last line from a crash is dropped. */
+    private fun validLines(file: File): List<String> =
+        if (!file.exists()) emptyList() else file.readLines().filter { line -> line.isNotBlank() && runCatching { JSONObject(line) }.isSuccess }
+
+    /** Ids of the questions already saved in [file]. A half-written last line is removed first so new rows append cleanly. */
+    private fun completedIds(file: File): Set<String> {
+        if (!file.exists()) return emptySet()
+        val lines = validLines(file)
+        if (lines.size != file.readLines().count { it.isNotBlank() }) file.writeText(lines.joinToString("") { it + "\n" })
+        return lines.map { JSONObject(it).getString("id") }.toSet()
     }
 
     private fun sha256(bytes: ByteArray): String = java.security.MessageDigest.getInstance("SHA-256")

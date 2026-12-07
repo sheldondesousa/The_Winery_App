@@ -86,12 +86,23 @@ class GrapeProfileInternal(entries: List<InternalGrapeProfile>) {
             for (start in 0..tokens.size - length) {
                 if ((start until start + length).any { used[it] }) continue
                 val phrase = tokens.subList(start, start + length).joinToString(" ")
-                val grape = index[phrase] ?: singleGrape(phrase) ?: continue
+                val grape = index[phrase] ?: singleGrape(phrase)
+                if (grape == null) {
+                    // A grape named in full that has no notes ("Malvasia Nera") must not fall back to the shorter
+                    // grape that is only part of its name ("Malvasia"), so its words are used up here.
+                    if (length > 1 && phrase in knownGrapeNames) (start until start + length).forEach { used[it] = true }
+                    continue
+                }
                 (start until start + length).forEach { used[it] = true }
                 found.putIfAbsent(grape.grape, grape)
             }
         }
         return found.values.toList()
+    }
+
+    /** Every grape name and database spelling of more than one word, as [normalize] writes it. */
+    private val knownGrapeNames: Set<String> by lazy {
+        GrapeVarieties.all.flatMap { it.databaseNames + it.name.split(" / ") }.map(::normalize).filter { ' ' in it }.toSet()
     }
 
     private fun singleGrape(name: String): InternalGrapeProfile? {
@@ -115,7 +126,7 @@ class GrapeProfileInternal(entries: List<InternalGrapeProfile>) {
         fun fromJsonLines(text: String): GrapeProfileInternal = GrapeProfileInternal(
             text.lineSequence().filter { it.isNotBlank() }.map { line ->
                 val json = JSONObject(line)
-                fun str(key: String) = json.optString(key).trim()
+                fun str(key: String) = MissingData.text(json.optString(key).trim())
                 InternalGrapeProfile(
                     grape = str("grape"),
                     alsoKnownAs = str("also_known_as"),
@@ -129,7 +140,7 @@ class GrapeProfileInternal(entries: List<InternalGrapeProfile>) {
                     flavours = str("flavours"),
                     foodPairings = str("food_pairings"),
                     ageing = str("ageing_potential"),
-                    origin = listOf(str("origin_region"), str("origin_country")).filter { it.isNotBlank() }.joinToString(", "),
+                    origin = listOf(str("origin_region"), str("origin_country")).filter(MissingData::isKnown).joinToString(", ").let(MissingData::text),
                     keyRegions = str("key_regions"),
                     summary = str("summary"),
                 )
@@ -171,7 +182,7 @@ class GrapeProfileInternal(entries: List<InternalGrapeProfile>) {
         private fun keysOf(entry: InternalGrapeProfile): List<String> {
             val names = listOf(entry.grape) + entry.grape.split("/") +
                 entry.alsoKnownAs.split(";", ",").map { it.replace(Regex("\\(.*?\\)"), "") }
-            return names.map { normalize(it) }.filter { it.isNotBlank() }
+            return names.filter(MissingData::isKnown).map { normalize(it) }.filter { it.isNotBlank() }
         }
     }
 }

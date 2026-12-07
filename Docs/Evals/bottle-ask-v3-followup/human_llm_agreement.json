@@ -1,0 +1,13 @@
+{
+  "responses": 30,
+  "exact_matches": 30,
+  "agreement": 1.0,
+  "human_points": 60.0,
+  "maximum_points": 60,
+  "human_weighted_sample_score": 1.0,
+  "llm_points": 60.0,
+  "disagreements": [],
+  "scale_note": "Scores use a 0\u20132 scale; any fractional human marks are preserved without rounding. Exact agreement compares numeric scores. Weighted sample score is not an agreement rate.",
+  "baseline_scores_changed": false,
+  "limitation": "Sample excludes known disputed cases and samples previously accepted answers. It does not estimate error-detection sensitivity. Chance-adjusted agreement is not informative when every saved LLM grade in this subset is identical. No baseline scores are changed automatically; any differences require review before changing them."
+}

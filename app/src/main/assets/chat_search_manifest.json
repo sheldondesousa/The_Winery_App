@@ -1,0 +1,18 @@
+{
+  "complete": true,
+  "sha256": "115c74b26bfbe9eae75899fc8d9d108cf8b30a89e28100cd4a0bc09f34c59340",
+  "bytes": 18227200,
+  "sources": {
+    "grape_profile_kaggle_extracted.json": "f10fa063103f37c076b10808e95b9b61b03f17bff3975fc6df706081d811756d",
+    "knowledge/french_wine_production.json": "c2ce54678787bf8e3d84b4199350bbc78c4ab8d83691810f202255dc1f358c41",
+    "knowledge/grape_profile_internal.jsonl": "79cf06965cafadafb40998900a5531e98c298f76514d5ff8165f6462d697434b"
+  },
+  "model_sha256": "2d079ee2f6f066b1f368e8d7c819f55214eaef1d0513b312321901f30ab286fb",
+  "dimensions": 768,
+  "source_types": [
+    "grape_profile",
+    "regional_profile",
+    "production"
+  ],
+  "records": 4192
+}

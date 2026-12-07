@@ -1,0 +1,53 @@
+[
+  {
+    "source_type": "grape_profile",
+    "source_record_id": "Cabernet Sauvignon",
+    "source_hash": "8f9ff599508ff6ffb19fa60f1c2ae5db537446798fe4981468d593e18a4b1dd5",
+    "metadata": {
+      "grape": "Cabernet Sauvignon"
+    }
+  },
+  {
+    "source_type": "regional_profile",
+    "source_record_id": "[\"Argentina\",\"Mendoza Province\",\"Bonarda\"]",
+    "source_hash": "283b05a0d87878763dfd0b06e262e7612f3907c92fd79c93302d8420eebeb3ba",
+    "metadata": {
+      "grape": "Bonarda",
+      "country": "Argentina",
+      "province": "Mendoza Province"
+    }
+  },
+  {
+    "source_type": "winery",
+    "source_record_id": "[\"Argentina\",\"San Juan\",\"9 de Julio\",\"Bodega Bubica\"]",
+    "source_hash": "14c7c0d6bcb946ba506c804cde82c79a716a190b968b1b9d2a0c71e8817692a5",
+    "metadata": {
+      "winery": "Bodega Bubica",
+      "country": "Argentina",
+      "province": "San Juan",
+      "sub_region": "9 de Julio"
+    }
+  },
+  {
+    "source_type": "production",
+    "source_record_id": "FR-MERLOT-001",
+    "source_hash": "eb4e37ac1eea996e7199efcd2a950be309da0a298e124dfb82fd147e20655af4",
+    "metadata": {
+      "grape": "Merlot",
+      "country": "France"
+    }
+  },
+  {
+    "source_type": "wine_review",
+    "source_record_id": "0",
+    "source_hash": "d86621a7c6d88eb4446ac7591fe193304727e28eb1399bc1a099117d00c3afa5",
+    "metadata": {
+      "wine_name": "1+1=3 2008 Rosé Cabernet Sauvignon (Penedès)",
+      "winery": "1+1=3",
+      "grape": "Cabernet Sauvignon",
+      "country": "Spain",
+      "province": "Catalonia",
+      "rating": 82
+    }
+  }
+]

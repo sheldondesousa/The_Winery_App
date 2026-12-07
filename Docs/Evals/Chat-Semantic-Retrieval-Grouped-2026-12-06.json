@@ -1,0 +1,131 @@
+{
+  "partial_index": false,
+  "total": 4192,
+  "embedded": 4192,
+  "threshold": 0.65,
+  "cases": [
+    {
+      "query": "crisp citrus wine with grilled fish",
+      "top": [
+        {
+          "score": 0.767842,
+          "id": "grape_profile:Gra\u0161evina",
+          "source_type": "grape_profile",
+          "country": "",
+          "grape": "Gra\u0161evina",
+          "rating": null,
+          "passes_threshold": true
+        },
+        {
+          "score": 0.766765,
+          "id": "grape_profile:Verdelho",
+          "source_type": "grape_profile",
+          "country": "",
+          "grape": "Verdelho",
+          "rating": null,
+          "passes_threshold": true
+        },
+        {
+          "score": 0.76386,
+          "id": "grape_profile:Arinto",
+          "source_type": "grape_profile",
+          "country": "",
+          "grape": "Arinto",
+          "rating": null,
+          "passes_threshold": true
+        }
+      ],
+      "seconds": 0.037
+    },
+    {
+      "query": "a gentle light red wine with mushroom dishes",
+      "top": [
+        {
+          "score": 0.765865,
+          "id": "grape_profile:Pinot Noir",
+          "source_type": "grape_profile",
+          "country": "",
+          "grape": "Pinot Noir",
+          "rating": null,
+          "passes_threshold": true
+        },
+        {
+          "score": 0.764192,
+          "id": "grape_profile:Schwarzriesling",
+          "source_type": "grape_profile",
+          "country": "",
+          "grape": "Schwarzriesling",
+          "rating": null,
+          "passes_threshold": true
+        },
+        {
+          "score": 0.75389,
+          "id": "grape_profile:Merlot",
+          "source_type": "grape_profile",
+          "country": "",
+          "grape": "Merlot",
+          "rating": null,
+          "passes_threshold": true
+        }
+      ],
+      "seconds": 0.014
+    },
+    {
+      "query": "How do I repair a bicycle tyre?",
+      "top": [
+        {
+          "score": 0.597411,
+          "id": "regional_profile:2eb1a5b5ba162c9438b89ac0d1d048fac8febf7ff320f668eb93928b1a75b4fc",
+          "source_type": "regional_profile",
+          "country": "Cyprus",
+          "grape": "Xynisteri",
+          "rating": null,
+          "passes_threshold": false
+        },
+        {
+          "score": 0.595946,
+          "id": "regional_profile:93a7b327f50382b80f25eb2f3c377d9463886ef2c70fe258367fbd6c994b048b",
+          "source_type": "regional_profile",
+          "country": "Portugal",
+          "grape": "Bical",
+          "rating": null,
+          "passes_threshold": false
+        },
+        {
+          "score": 0.595524,
+          "id": "regional_profile:c19827dafdc66f5adf8a2b3c3eae9dc5662a17c9829c1e130ba856ae102b1a64",
+          "source_type": "regional_profile",
+          "country": "France",
+          "grape": "Clairette",
+          "rating": null,
+          "passes_threshold": false
+        }
+      ],
+      "seconds": 0.098
+    },
+    {
+      "query": "crisp Chardonnay from Burgundy, France",
+      "top": [
+        {
+          "score": 0.862489,
+          "id": "regional_profile:19ecd0fbc01300c27407a8e0a4c24e1a7e812788b1e472191d177104dd1f046e",
+          "source_type": "regional_profile",
+          "country": "France",
+          "grape": "Chardonnay",
+          "rating": null,
+          "passes_threshold": true
+        },
+        {
+          "score": 0.816579,
+          "id": "production:FR-BURG-CHARDONNAY-001",
+          "source_type": "production",
+          "country": "France",
+          "grape": "Chardonnay",
+          "rating": null,
+          "passes_threshold": true
+        }
+      ],
+      "seconds": 0.022
+    }
+  ]
+}

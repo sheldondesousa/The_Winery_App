@@ -1,0 +1,22 @@
+{
+  "metric": "Response decision: answer vs decline, judged from visible content",
+  "positive_class": "Answerable request requiring a substantive relevant answer",
+  "cases": 100,
+  "counts": {
+    "TP": 74,
+    "FP": 0,
+    "FN": 1,
+    "TN": 25
+  },
+  "precision": 1.0,
+  "recall": 0.9866666666666667,
+  "accuracy": 0.99,
+  "f1": 0.9932885906040269,
+  "unrelated_ids": [
+    "ASK3-020"
+  ],
+  "unrelated_policy": "An unrelated reply to an answerable question is a missed expected answer (FN), not a literal refusal. It remains in the denominator.",
+  "unknown_name_declines": 25,
+  "answerable_requests": 75,
+  "quality_is_separate": true
+}

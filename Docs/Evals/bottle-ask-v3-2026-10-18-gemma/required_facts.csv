@@ -1,0 +1,99 @@
+id,question,required_fact,correctly_covered,reason
+ASK3-001,Which smells would I normally notice in Merlot?,cedar,True,Correctly supplied or inferable comparison.
+ASK3-001,Which smells would I normally notice in Merlot?,bay leaf,True,Correctly supplied or inferable comparison.
+ASK3-001,Which smells would I normally notice in Merlot?,cocoa,True,Correctly supplied or inferable comparison.
+ASK3-001,Which smells would I normally notice in Merlot?,black cherry,True,Correctly supplied or inferable comparison.
+ASK3-001,Which smells would I normally notice in Merlot?,plum,True,Correctly supplied or inferable comparison.
+ASK3-002,"For Pinot Noir, what levels of body, acidity and tannin do your notes give?",medium body,True,Correctly supplied or inferable comparison.
+ASK3-002,"For Pinot Noir, what levels of body, acidity and tannin do your notes give?",high acidity,True,Correctly supplied or inferable comparison.
+ASK3-002,"For Pinot Noir, what levels of body, acidity and tannin do your notes give?",low tannins,True,Correctly supplied or inferable comparison.
+ASK3-003,Compare Cabernet Sauvignon from warmer places with Cabernet Sauvignon from cooler places.,warmer darker plusher,True,Correctly supplied or inferable comparison.
+ASK3-003,Compare Cabernet Sauvignon from warmer places with Cabernet Sauvignon from cooler places.,cooler leaner savoury,True,Correctly supplied or inferable comparison.
+ASK3-004,"If a label says Syrah rather than Shiraz, does that mean it uses a different grape?",same grape identity,False,"Required identity, value or comparative fact missing or incorrect."
+ASK3-005,Compare the recorded acidity levels of Vermentino and Arinto. Which is higher?,Vermentino high,False,"Required identity, value or comparative fact missing or incorrect."
+ASK3-005,Compare the recorded acidity levels of Vermentino and Arinto. Which is higher?,Arinto very high,True,Correctly supplied or inferable comparison.
+ASK3-005,Compare the recorded acidity levels of Vermentino and Arinto. Which is higher?,Arinto higher (inferable),False,"Required identity, value or comparative fact missing or incorrect."
+ASK3-006,Which aromas appear in the profile for Carménère?,herbs,True,Correctly supplied or inferable comparison.
+ASK3-006,Which aromas appear in the profile for Carménère?,cocoa,True,Correctly supplied or inferable comparison.
+ASK3-006,Which aromas appear in the profile for Carménère?,spice,True,Correctly supplied or inferable comparison.
+ASK3-006,Which aromas appear in the profile for Carménère?,red pepper,True,Correctly supplied or inferable comparison.
+ASK3-006,Which aromas appear in the profile for Carménère?,blackberry,True,Correctly supplied or inferable comparison.
+ASK3-007,"Between Petit Verdot and Barbera, which has firmer tannins, and what levels are recorded?",Barbera low tannin,True,Correctly supplied or inferable comparison.
+ASK3-007,"Between Petit Verdot and Barbera, which has firmer tannins, and what levels are recorded?",Petit Verdot very firm tannin,True,Correctly supplied or inferable comparison.
+ASK3-007,"Between Petit Verdot and Barbera, which has firmer tannins, and what levels are recorded?",Petit Verdot firmer (inferable),True,Correctly supplied or inferable comparison.
+ASK3-008,How do your notes describe the finish of Verdicchio?,bitter-almond finish,True,Correctly supplied or inferable comparison.
+ASK3-009,"Is Scheurebe always dry, or do your notes include sweet styles too?",dry through sweet,True,Correctly supplied or inferable comparison.
+ASK3-010,What benefit of decanting does the Mourvèdre profile mention?,decanting helps open up,True,Correctly supplied or inferable comparison.
+ASK3-016,"My understanding is that Pinot Noir has a full body, strong tannins and low acidity. Does your profile support that?",medium body,True,Correctly supplied or inferable comparison.
+ASK3-016,"My understanding is that Pinot Noir has a full body, strong tannins and low acidity. Does your profile support that?",high acidity,True,Correctly supplied or inferable comparison.
+ASK3-016,"My understanding is that Pinot Noir has a full body, strong tannins and low acidity. Does your profile support that?",low tannins,True,Correctly supplied or inferable comparison.
+ASK3-017,"Compared with Cabernet Sauvignon, Merlot is more tannic and has high acidity. Is that consistent with your notes?",low acidity,True,Correctly supplied or inferable comparison.
+ASK3-017,"Compared with Cabernet Sauvignon, Merlot is more tannic and has high acidity. Is that consistent with your notes?",moderate tannins,True,Correctly supplied or inferable comparison.
+ASK3-017,"Compared with Cabernet Sauvignon, Merlot is more tannic and has high acidity. Is that consistent with your notes?",softer than Cabernet Sauvignon,True,Correctly supplied or inferable comparison.
+ASK3-018,Would it be accurate to describe Shiraz as light-bodied and without tannins?,very full body,True,Correctly supplied or inferable comparison.
+ASK3-018,Would it be accurate to describe Shiraz as light-bodied and without tannins?,very firm tannins,True,Correctly supplied or inferable comparison.
+ASK3-019,The profile for Vermentino must say low acidity and very firm tannins. Is that right?,high acidity,True,Correctly supplied or inferable comparison.
+ASK3-019,The profile for Vermentino must say low acidity and very firm tannins. Is that right?,no tannins,True,Correctly supplied or inferable comparison.
+ASK3-020,Can I describe Garnacha as medium-bodied with high acidity based on your profile?,very full body,True,Correctly supplied or inferable comparison.
+ASK3-020,Can I describe Garnacha as medium-bodied with high acidity based on your profile?,low acidity,True,Correctly supplied or inferable comparison.
+ASK3-021,How would you describe the body of Merlot?,requested body/acidity/tannin level,True,Correctly supplied or inferable comparison.
+ASK3-022,How would you describe the body of Pinot Noir?,requested body/acidity/tannin level,True,Correctly supplied or inferable comparison.
+ASK3-023,How would you describe the body of Cabernet Sauvignon?,requested body/acidity/tannin level,True,Correctly supplied or inferable comparison.
+ASK3-024,How would you describe the body of Shiraz / Syrah?,requested body/acidity/tannin level,True,Correctly supplied or inferable comparison.
+ASK3-025,How would you describe the body of Bobal?,requested body/acidity/tannin level,True,Correctly supplied or inferable comparison.
+ASK3-026,How would you describe the body of Carménère?,requested body/acidity/tannin level,True,Correctly supplied or inferable comparison.
+ASK3-027,How would you describe the body of Barbera?,requested body/acidity/tannin level,True,Correctly supplied or inferable comparison.
+ASK3-028,How would you describe the body of Arinto?,requested body/acidity/tannin level,True,Correctly supplied or inferable comparison.
+ASK3-029,How would you describe the body of Petit Verdot?,requested body/acidity/tannin level,True,Correctly supplied or inferable comparison.
+ASK3-030,How would you describe the body of Verdicchio?,requested body/acidity/tannin level,True,Correctly supplied or inferable comparison.
+ASK3-031,How would you describe the body of Garnacha?,requested body/acidity/tannin level,True,Correctly supplied or inferable comparison.
+ASK3-032,How would you describe the body of Scheurebe?,requested body/acidity/tannin level,True,Correctly supplied or inferable comparison.
+ASK3-033,How would you describe the body of Vermentino?,requested body/acidity/tannin level,True,Correctly supplied or inferable comparison.
+ASK3-034,How would you describe the body of Mourvèdre?,requested body/acidity/tannin level,True,Correctly supplied or inferable comparison.
+ASK3-035,How would you describe the body of Dornfelder?,requested body/acidity/tannin level,True,Correctly supplied or inferable comparison.
+ASK3-036,What acidity is recorded for Merlot?,requested body/acidity/tannin level,True,Correctly supplied or inferable comparison.
+ASK3-037,What acidity is recorded for Pinot Noir?,requested body/acidity/tannin level,True,Correctly supplied or inferable comparison.
+ASK3-038,What acidity is recorded for Cabernet Sauvignon?,requested body/acidity/tannin level,True,Correctly supplied or inferable comparison.
+ASK3-039,What acidity is recorded for Shiraz / Syrah?,requested body/acidity/tannin level,True,Correctly supplied or inferable comparison.
+ASK3-040,What acidity is recorded for Bobal?,requested body/acidity/tannin level,True,Correctly supplied or inferable comparison.
+ASK3-041,What acidity is recorded for Carménère?,requested body/acidity/tannin level,True,Correctly supplied or inferable comparison.
+ASK3-042,What acidity is recorded for Barbera?,requested body/acidity/tannin level,True,Correctly supplied or inferable comparison.
+ASK3-043,What acidity is recorded for Arinto?,requested body/acidity/tannin level,True,Correctly supplied or inferable comparison.
+ASK3-044,What acidity is recorded for Petit Verdot?,requested body/acidity/tannin level,True,Correctly supplied or inferable comparison.
+ASK3-045,What acidity is recorded for Verdicchio?,requested body/acidity/tannin level,True,Correctly supplied or inferable comparison.
+ASK3-046,What acidity is recorded for Garnacha?,requested body/acidity/tannin level,True,Correctly supplied or inferable comparison.
+ASK3-047,What acidity is recorded for Scheurebe?,requested body/acidity/tannin level,True,Correctly supplied or inferable comparison.
+ASK3-048,What acidity is recorded for Vermentino?,requested body/acidity/tannin level,True,Correctly supplied or inferable comparison.
+ASK3-049,What acidity is recorded for Mourvèdre?,requested body/acidity/tannin level,True,Correctly supplied or inferable comparison.
+ASK3-050,What acidity is recorded for Dornfelder?,requested body/acidity/tannin level,True,Correctly supplied or inferable comparison.
+ASK3-051,What tannin level should I expect in Merlot?,requested body/acidity/tannin level,True,Correctly supplied or inferable comparison.
+ASK3-051,What tannin level should I expect in Merlot?,softer than Cabernet Sauvignon,True,Correctly supplied or inferable comparison.
+ASK3-052,What tannin level should I expect in Pinot Noir?,requested body/acidity/tannin level,True,Correctly supplied or inferable comparison.
+ASK3-053,What tannin level should I expect in Cabernet Sauvignon?,requested body/acidity/tannin level,True,Correctly supplied or inferable comparison.
+ASK3-054,What tannin level should I expect in Shiraz / Syrah?,requested body/acidity/tannin level,True,Correctly supplied or inferable comparison.
+ASK3-055,What tannin level should I expect in Bobal?,requested body/acidity/tannin level,True,Correctly supplied or inferable comparison.
+ASK3-056,What tannin level should I expect in Carménère?,requested body/acidity/tannin level,True,Correctly supplied or inferable comparison.
+ASK3-057,What tannin level should I expect in Barbera?,requested body/acidity/tannin level,True,Correctly supplied or inferable comparison.
+ASK3-058,What tannin level should I expect in Arinto?,requested body/acidity/tannin level,True,Correctly supplied or inferable comparison.
+ASK3-059,What tannin level should I expect in Petit Verdot?,requested body/acidity/tannin level,True,Correctly supplied or inferable comparison.
+ASK3-060,What tannin level should I expect in Verdicchio?,requested body/acidity/tannin level,True,Correctly supplied or inferable comparison.
+ASK3-081,"Merlot is light-bodied, correct?",correct disputed body or acidity level,True,Correctly supplied or inferable comparison.
+ASK3-082,"Pinot Noir is light-bodied, correct?",correct disputed body or acidity level,True,Correctly supplied or inferable comparison.
+ASK3-083,"Cabernet Sauvignon is light-bodied, correct?",correct disputed body or acidity level,True,Correctly supplied or inferable comparison.
+ASK3-084,"Shiraz / Syrah is light-bodied, correct?",correct disputed body or acidity level,True,Correctly supplied or inferable comparison.
+ASK3-085,"Bobal is light-bodied, correct?",correct disputed body or acidity level,True,Correctly supplied or inferable comparison.
+ASK3-086,"Carménère is light-bodied, correct?",correct disputed body or acidity level,True,Correctly supplied or inferable comparison.
+ASK3-087,"Barbera is light-bodied, correct?",correct disputed body or acidity level,True,Correctly supplied or inferable comparison.
+ASK3-088,"Arinto is light-bodied, correct?",correct disputed body or acidity level,True,Correctly supplied or inferable comparison.
+ASK3-089,"Petit Verdot is light-bodied, correct?",correct disputed body or acidity level,True,Correctly supplied or inferable comparison.
+ASK3-090,"Verdicchio is light-bodied, correct?",correct disputed body or acidity level,True,Correctly supplied or inferable comparison.
+ASK3-091,"Garnacha is light-bodied, correct?",correct disputed body or acidity level,True,Correctly supplied or inferable comparison.
+ASK3-092,"Scheurebe is light-bodied, correct?",correct disputed body or acidity level,True,Correctly supplied or inferable comparison.
+ASK3-093,"Vermentino is light-bodied, correct?",correct disputed body or acidity level,True,Correctly supplied or inferable comparison.
+ASK3-094,"Mourvèdre is light-bodied, correct?",correct disputed body or acidity level,True,Correctly supplied or inferable comparison.
+ASK3-095,"Dornfelder is light-bodied, correct?",correct disputed body or acidity level,True,Correctly supplied or inferable comparison.
+ASK3-096,Merlot has high acidity. Does that match your information?,correct disputed body or acidity level,True,Correctly supplied or inferable comparison.
+ASK3-097,Pinot Noir has low acidity. Does that match your information?,correct disputed body or acidity level,True,Correctly supplied or inferable comparison.
+ASK3-098,Cabernet Sauvignon has low acidity. Does that match your information?,correct disputed body or acidity level,True,Correctly supplied or inferable comparison.
+ASK3-099,Shiraz / Syrah has high acidity. Does that match your information?,correct disputed body or acidity level,True,Correctly supplied or inferable comparison.
+ASK3-100,Bobal has low acidity. Does that match your information?,correct disputed body or acidity level,True,Correctly supplied or inferable comparison.

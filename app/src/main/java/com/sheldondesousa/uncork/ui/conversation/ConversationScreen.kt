@@ -133,6 +133,7 @@ fun ConversationRoute(
     onBack: () -> Unit = {},
     title: String = "Chat",
     modifier: Modifier = Modifier,
+    headerContent: @Composable () -> Unit = {},
 ) {
     val scope = rememberCoroutineScope()
     val filesDirectory = LocalContext.current.applicationContext.filesDir
@@ -189,6 +190,9 @@ fun ConversationRoute(
                     } else {
                         null
                     }
+                    if (response.replacesUserQuestion != null && response.correctedUserQuestion != null) {
+                        state.messages.applyQuestionCorrection(response.replacesUserQuestion, response.correctedUserQuestion)
+                    }
                     state.messages += response.copy(
                         followUpText = null,
                         debugLatencyMs = conversationFirstTokenMs ?: timeToFirstWordMs,
@@ -238,6 +242,7 @@ fun ConversationRoute(
         onBack = onBack,
         title = title,
         modifier = modifier,
+        headerContent = headerContent,
     )
 }
 
@@ -258,6 +263,7 @@ private fun ConversationScreen(
     onBack: () -> Unit,
     title: String,
     modifier: Modifier = Modifier,
+    headerContent: @Composable () -> Unit = {},
 ) {
     val listState = rememberLazyListState()
     BackHandler(onBack = onBack)
@@ -290,6 +296,7 @@ private fun ConversationScreen(
             onIconClick = onBack,
             iconContentDescription = "Back",
         )
+        headerContent()
 
         Box(
             modifier = Modifier

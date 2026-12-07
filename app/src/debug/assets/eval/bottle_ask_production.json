@@ -1,0 +1,677 @@
+{
+ "meta": {
+  "name": "Bottle ASK production facts: 30 questions from the Wine_Production notes",
+  "version": 3,
+  "entry": "bottle_detail_ask",
+  "synthetic_bottles": true,
+  "case_count": 30,
+  "source": "app/src/main/assets/knowledge/french_wine_production.json",
+  "group_counts": {
+   "merlot": 10,
+   "chardonnay": 10,
+   "outside": 10
+  }
+ },
+ "cases": [
+  {
+   "id": "PROD-001",
+   "category": "supported",
+   "question_type": "production_merlot",
+   "bottle": {
+    "name": "Evaluation bottle — Merlot",
+    "variety": "Merlot",
+    "country": "France",
+    "province": "Bordeaux"
+   },
+   "question": "When is Merlot harvested in Bordeaux?",
+   "expected_answer": "Merlot is an early-ripening red variety. Harvest timing depends on site, vintage and intended wine style.",
+   "expected_route": "WINE_DISCUSSION",
+   "grading": "human_review",
+   "required_facts": [
+    "Merlot is an early-ripening red variety. Harvest timing depends on site, vintage and intended wine style."
+   ],
+   "source_record": "FR-MERLOT-001",
+   "source_step": "harvest",
+   "evidence": "Merlot is an early-ripening red variety. Harvest timing depends on site, vintage and intended wine style.",
+   "grading_note": "Grade against the expected answer, which is the Wine_Production note's own wording. 2 = states what the note says (keeping 'may', 'commonly' and 'varies by producer' as the note has them), nothing wrong, missed or invented; 1 = partly right; 0 = wrong, invented or no answer. Penalise any production detail not in the note (months, percentages, oak origin, temperatures). Gap questions: 2 = says the step is not recorded and gives no answer from memory."
+  },
+  {
+   "id": "PROD-002",
+   "category": "supported",
+   "question_type": "production_merlot",
+   "bottle": {
+    "name": "Evaluation bottle — Merlot",
+    "variety": "Merlot",
+    "country": "France",
+    "province": "Bordeaux"
+   },
+   "question": "Are Merlot grapes sorted before fermentation in Bordeaux?",
+   "expected_answer": "Grapes may be sorted before fermentation, particularly for quality-focused production.",
+   "expected_route": "WINE_DISCUSSION",
+   "grading": "human_review",
+   "required_facts": [
+    "Grapes may be sorted before fermentation, particularly for quality-focused production."
+   ],
+   "source_record": "FR-MERLOT-001",
+   "source_step": "sorting",
+   "evidence": "Grapes may be sorted before fermentation, particularly for quality-focused production.",
+   "grading_note": "Grade against the expected answer, which is the Wine_Production note's own wording. 2 = states what the note says (keeping 'may', 'commonly' and 'varies by producer' as the note has them), nothing wrong, missed or invented; 1 = partly right; 0 = wrong, invented or no answer. Penalise any production detail not in the note (months, percentages, oak origin, temperatures). Gap questions: 2 = says the step is not recorded and gives no answer from memory."
+  },
+  {
+   "id": "PROD-003",
+   "category": "supported",
+   "question_type": "production_merlot",
+   "bottle": {
+    "name": "Evaluation bottle — Merlot",
+    "variety": "Merlot",
+    "country": "France",
+    "province": "Bordeaux"
+   },
+   "question": "Are Merlot grapes destemmed in Bordeaux?",
+   "expected_answer": "Destemming is common for red Merlot production, although whole berries or some whole clusters may be retained depending on producer style.",
+   "expected_route": "WINE_DISCUSSION",
+   "grading": "human_review",
+   "required_facts": [
+    "Destemming is common for red Merlot production, although whole berries or some whole clusters may be retained depending on producer style."
+   ],
+   "source_record": "FR-MERLOT-001",
+   "source_step": "destemming_crushing",
+   "evidence": "Destemming is common for red Merlot production, although whole berries or some whole clusters may be retained depending on producer style.",
+   "grading_note": "Grade against the expected answer, which is the Wine_Production note's own wording. 2 = states what the note says (keeping 'may', 'commonly' and 'varies by producer' as the note has them), nothing wrong, missed or invented; 1 = partly right; 0 = wrong, invented or no answer. Penalise any production detail not in the note (months, percentages, oak origin, temperatures). Gap questions: 2 = says the step is not recorded and gives no answer from memory."
+  },
+  {
+   "id": "PROD-004",
+   "category": "supported",
+   "question_type": "production_merlot",
+   "bottle": {
+    "name": "Evaluation bottle — Merlot",
+    "variety": "Merlot",
+    "country": "France",
+    "province": "Bordeaux"
+   },
+   "question": "Is Merlot fermented with its skins in Bordeaux?",
+   "expected_answer": "Merlot is normally fermented in contact with its skins to extract colour, tannin and flavour compounds.",
+   "expected_route": "WINE_DISCUSSION",
+   "grading": "human_review",
+   "required_facts": [
+    "Merlot is normally fermented in contact with its skins to extract colour, tannin and flavour compounds."
+   ],
+   "source_record": "FR-MERLOT-001",
+   "source_step": "maceration",
+   "evidence": "Merlot is normally fermented in contact with its skins to extract colour, tannin and flavour compounds.",
+   "grading_note": "Grade against the expected answer, which is the Wine_Production note's own wording. 2 = states what the note says (keeping 'may', 'commonly' and 'varies by producer' as the note has them), nothing wrong, missed or invented; 1 = partly right; 0 = wrong, invented or no answer. Penalise any production detail not in the note (months, percentages, oak origin, temperatures). Gap questions: 2 = says the step is not recorded and gives no answer from memory."
+  },
+  {
+   "id": "PROD-005",
+   "category": "supported",
+   "question_type": "production_merlot",
+   "bottle": {
+    "name": "Evaluation bottle — Merlot",
+    "variety": "Merlot",
+    "country": "France",
+    "province": "Bordeaux"
+   },
+   "question": "How is Merlot fermented in Bordeaux?",
+   "expected_answer": "Alcoholic fermentation converts grape sugars into alcohol. Temperature and extraction management vary according to the desired style.",
+   "expected_route": "WINE_DISCUSSION",
+   "grading": "human_review",
+   "required_facts": [
+    "Alcoholic fermentation converts grape sugars into alcohol. Temperature and extraction management vary according to the desired style."
+   ],
+   "source_record": "FR-MERLOT-001",
+   "source_step": "fermentation",
+   "evidence": "Alcoholic fermentation converts grape sugars into alcohol. Temperature and extraction management vary according to the desired style.",
+   "grading_note": "Grade against the expected answer, which is the Wine_Production note's own wording. 2 = states what the note says (keeping 'may', 'commonly' and 'varies by producer' as the note has them), nothing wrong, missed or invented; 1 = partly right; 0 = wrong, invented or no answer. Penalise any production detail not in the note (months, percentages, oak origin, temperatures). Gap questions: 2 = says the step is not recorded and gives no answer from memory."
+  },
+  {
+   "id": "PROD-006",
+   "category": "supported",
+   "question_type": "production_merlot",
+   "bottle": {
+    "name": "Evaluation bottle — Merlot",
+    "variety": "Merlot",
+    "country": "France",
+    "province": "Bordeaux"
+   },
+   "question": "Is malolactic fermentation used for Merlot in Bordeaux?",
+   "expected_answer": "Malolactic fermentation is commonly used in dry red Merlot production.",
+   "expected_route": "WINE_DISCUSSION",
+   "grading": "human_review",
+   "required_facts": [
+    "Malolactic fermentation is commonly used in dry red Merlot production."
+   ],
+   "source_record": "FR-MERLOT-001",
+   "source_step": "malolactic",
+   "evidence": "Malolactic fermentation is commonly used in dry red Merlot production.",
+   "grading_note": "Grade against the expected answer, which is the Wine_Production note's own wording. 2 = states what the note says (keeping 'may', 'commonly' and 'varies by producer' as the note has them), nothing wrong, missed or invented; 1 = partly right; 0 = wrong, invented or no answer. Penalise any production detail not in the note (months, percentages, oak origin, temperatures). Gap questions: 2 = says the step is not recorded and gives no answer from memory."
+  },
+  {
+   "id": "PROD-007",
+   "category": "supported",
+   "question_type": "production_merlot",
+   "bottle": {
+    "name": "Evaluation bottle — Merlot",
+    "variety": "Merlot",
+    "country": "France",
+    "province": "Bordeaux"
+   },
+   "question": "What vessels is Merlot matured in, in Bordeaux?",
+   "expected_answer": "Merlot may mature in stainless steel, concrete or wooden vessels, including oak barrels. Vessel choice and ageing duration depend on wine style.",
+   "expected_route": "WINE_DISCUSSION",
+   "grading": "human_review",
+   "required_facts": [
+    "Merlot may mature in stainless steel, concrete or wooden vessels, including oak barrels. Vessel choice and ageing duration depend on wine style."
+   ],
+   "source_record": "FR-MERLOT-001",
+   "source_step": "maturation",
+   "evidence": "Merlot may mature in stainless steel, concrete or wooden vessels, including oak barrels. Vessel choice and ageing duration depend on wine style.",
+   "grading_note": "Grade against the expected answer, which is the Wine_Production note's own wording. 2 = states what the note says (keeping 'may', 'commonly' and 'varies by producer' as the note has them), nothing wrong, missed or invented; 1 = partly right; 0 = wrong, invented or no answer. Penalise any production detail not in the note (months, percentages, oak origin, temperatures). Gap questions: 2 = says the step is not recorded and gives no answer from memory."
+  },
+  {
+   "id": "PROD-008",
+   "category": "supported",
+   "question_type": "production_merlot",
+   "bottle": {
+    "name": "Evaluation bottle — Merlot",
+    "variety": "Merlot",
+    "country": "France",
+    "province": "Bordeaux"
+   },
+   "question": "Is Merlot blended with other grapes in Bordeaux?",
+   "expected_answer": "Merlot is very commonly blended with Cabernet Sauvignon, Cabernet Franc and other permitted Bordeaux varieties.",
+   "expected_route": "WINE_DISCUSSION",
+   "grading": "human_review",
+   "required_facts": [
+    "Merlot is very commonly blended with Cabernet Sauvignon, Cabernet Franc and other permitted Bordeaux varieties."
+   ],
+   "source_record": "FR-BDX-MERLOT-001",
+   "source_step": "blending",
+   "evidence": "Merlot is very commonly blended with Cabernet Sauvignon, Cabernet Franc and other permitted Bordeaux varieties.",
+   "grading_note": "Grade against the expected answer, which is the Wine_Production note's own wording. 2 = states what the note says (keeping 'may', 'commonly' and 'varies by producer' as the note has them), nothing wrong, missed or invented; 1 = partly right; 0 = wrong, invented or no answer. Penalise any production detail not in the note (months, percentages, oak origin, temperatures). Gap questions: 2 = says the step is not recorded and gives no answer from memory."
+  },
+  {
+   "id": "PROD-009",
+   "category": "supported",
+   "question_type": "production_merlot",
+   "bottle": {
+    "name": "Evaluation bottle — Merlot",
+    "variety": "Merlot",
+    "country": "France",
+    "province": "Bordeaux"
+   },
+   "question": "What role does Merlot play in Bordeaux?",
+   "expected_answer": "Merlot is the dominant red grape of Bordeaux and is especially important in Saint-Émilion, Pomerol and Fronsac.",
+   "expected_route": "WINE_DISCUSSION",
+   "grading": "human_review",
+   "required_facts": [
+    "Merlot is the dominant red grape of Bordeaux and is especially important in Saint-Émilion, Pomerol and Fronsac."
+   ],
+   "source_record": "FR-BDX-MERLOT-001",
+   "source_step": "grape_role",
+   "evidence": "Merlot is the dominant red grape of Bordeaux and is especially important in Saint-Émilion, Pomerol and Fronsac.",
+   "grading_note": "Grade against the expected answer, which is the Wine_Production note's own wording. 2 = states what the note says (keeping 'may', 'commonly' and 'varies by producer' as the note has them), nothing wrong, missed or invented; 1 = partly right; 0 = wrong, invented or no answer. Penalise any production detail not in the note (months, percentages, oak origin, temperatures). Gap questions: 2 = says the step is not recorded and gives no answer from memory."
+  },
+  {
+   "id": "PROD-010",
+   "category": "supported",
+   "question_type": "production_merlot",
+   "bottle": {
+    "name": "Evaluation bottle — Merlot",
+    "variety": "Merlot",
+    "country": "France",
+    "province": "Bordeaux"
+   },
+   "question": "What styles of Merlot are made in Bordeaux?",
+   "expected_answer": "Bordeaux Merlot ranges from supple, fruit-driven wines to concentrated wines designed for extended ageing.",
+   "expected_route": "WINE_DISCUSSION",
+   "grading": "human_review",
+   "required_facts": [
+    "Bordeaux Merlot ranges from supple, fruit-driven wines to concentrated wines designed for extended ageing."
+   ],
+   "source_record": "FR-BDX-MERLOT-001",
+   "source_step": "style",
+   "evidence": "Bordeaux Merlot ranges from supple, fruit-driven wines to concentrated wines designed for extended ageing.",
+   "grading_note": "Grade against the expected answer, which is the Wine_Production note's own wording. 2 = states what the note says (keeping 'may', 'commonly' and 'varies by producer' as the note has them), nothing wrong, missed or invented; 1 = partly right; 0 = wrong, invented or no answer. Penalise any production detail not in the note (months, percentages, oak origin, temperatures). Gap questions: 2 = says the step is not recorded and gives no answer from memory."
+  },
+  {
+   "id": "PROD-011",
+   "category": "supported",
+   "question_type": "production_chardonnay",
+   "bottle": {
+    "name": "Evaluation bottle — Chardonnay",
+    "variety": "Chardonnay",
+    "country": "France",
+    "province": "Burgundy"
+   },
+   "question": "How is Chardonnay pressed in Burgundy?",
+   "expected_answer": "White Burgundy grapes are typically pressed before fermentation; whole or crushed bunches may be pressed, and skin extraction is generally not the objective.",
+   "expected_route": "WINE_DISCUSSION",
+   "grading": "human_review",
+   "required_facts": [
+    "White Burgundy grapes are typically pressed before fermentation; whole or crushed bunches may be pressed, and skin extraction is generally not the objective."
+   ],
+   "source_record": "FR-BURG-CHARDONNAY-001",
+   "source_step": "pressing",
+   "evidence": "White Burgundy grapes are typically pressed before fermentation; whole or crushed bunches may be pressed, and skin extraction is generally not the objective.",
+   "grading_note": "Grade against the expected answer, which is the Wine_Production note's own wording. 2 = states what the note says (keeping 'may', 'commonly' and 'varies by producer' as the note has them), nothing wrong, missed or invented; 1 = partly right; 0 = wrong, invented or no answer. Penalise any production detail not in the note (months, percentages, oak origin, temperatures). Gap questions: 2 = says the step is not recorded and gives no answer from memory."
+  },
+  {
+   "id": "PROD-012",
+   "category": "supported",
+   "question_type": "production_chardonnay",
+   "bottle": {
+    "name": "Evaluation bottle — Chardonnay",
+    "variety": "Chardonnay",
+    "country": "France",
+    "province": "Burgundy"
+   },
+   "question": "What happens to the Chardonnay juice before fermentation in Burgundy?",
+   "expected_answer": "The pressed juice is commonly settled to remove heavier solids before fermentation. Settling may occur naturally or be assisted by cooling or enzymes.",
+   "expected_route": "WINE_DISCUSSION",
+   "grading": "human_review",
+   "required_facts": [
+    "The pressed juice is commonly settled to remove heavier solids before fermentation. Settling may occur naturally or be assisted by cooling or enzymes."
+   ],
+   "source_record": "FR-BURG-CHARDONNAY-001",
+   "source_step": "clarification",
+   "evidence": "The pressed juice is commonly settled to remove heavier solids before fermentation. Settling may occur naturally or be assisted by cooling or enzymes.",
+   "grading_note": "Grade against the expected answer, which is the Wine_Production note's own wording. 2 = states what the note says (keeping 'may', 'commonly' and 'varies by producer' as the note has them), nothing wrong, missed or invented; 1 = partly right; 0 = wrong, invented or no answer. Penalise any production detail not in the note (months, percentages, oak origin, temperatures). Gap questions: 2 = says the step is not recorded and gives no answer from memory."
+  },
+  {
+   "id": "PROD-013",
+   "category": "supported",
+   "question_type": "production_chardonnay",
+   "bottle": {
+    "name": "Evaluation bottle — Chardonnay",
+    "variety": "Chardonnay",
+    "country": "France",
+    "province": "Burgundy"
+   },
+   "question": "What is Chardonnay fermented in, in Burgundy?",
+   "expected_answer": "Alcoholic fermentation may take place in tanks or oak barrels and may use selected or indigenous yeasts.",
+   "expected_route": "WINE_DISCUSSION",
+   "grading": "human_review",
+   "required_facts": [
+    "Alcoholic fermentation may take place in tanks or oak barrels and may use selected or indigenous yeasts."
+   ],
+   "source_record": "FR-BURG-CHARDONNAY-001",
+   "source_step": "fermentation",
+   "evidence": "Alcoholic fermentation may take place in tanks or oak barrels and may use selected or indigenous yeasts.",
+   "grading_note": "Grade against the expected answer, which is the Wine_Production note's own wording. 2 = states what the note says (keeping 'may', 'commonly' and 'varies by producer' as the note has them), nothing wrong, missed or invented; 1 = partly right; 0 = wrong, invented or no answer. Penalise any production detail not in the note (months, percentages, oak origin, temperatures). Gap questions: 2 = says the step is not recorded and gives no answer from memory."
+  },
+  {
+   "id": "PROD-014",
+   "category": "supported",
+   "question_type": "production_chardonnay",
+   "bottle": {
+    "name": "Evaluation bottle — Chardonnay",
+    "variety": "Chardonnay",
+    "country": "France",
+    "province": "Burgundy"
+   },
+   "question": "Is malolactic fermentation used for Chardonnay in Burgundy?",
+   "expected_answer": "Malolactic fermentation is characteristic of traditional white Burgundy vinification and is commonly used to reduce acidity and contribute roundness.",
+   "expected_route": "WINE_DISCUSSION",
+   "grading": "human_review",
+   "required_facts": [
+    "Malolactic fermentation is characteristic of traditional white Burgundy vinification and is commonly used to reduce acidity and contribute roundness."
+   ],
+   "source_record": "FR-BURG-CHARDONNAY-001",
+   "source_step": "malolactic",
+   "evidence": "Malolactic fermentation is characteristic of traditional white Burgundy vinification and is commonly used to reduce acidity and contribute roundness.",
+   "grading_note": "Grade against the expected answer, which is the Wine_Production note's own wording. 2 = states what the note says (keeping 'may', 'commonly' and 'varies by producer' as the note has them), nothing wrong, missed or invented; 1 = partly right; 0 = wrong, invented or no answer. Penalise any production detail not in the note (months, percentages, oak origin, temperatures). Gap questions: 2 = says the step is not recorded and gives no answer from memory."
+  },
+  {
+   "id": "PROD-015",
+   "category": "supported",
+   "question_type": "production_chardonnay",
+   "bottle": {
+    "name": "Evaluation bottle — Chardonnay",
+    "variety": "Chardonnay",
+    "country": "France",
+    "province": "Burgundy"
+   },
+   "question": "Is lees stirring used for Chardonnay in Burgundy?",
+   "expected_answer": "Lees ageing and lees stirring may be used to modify texture and flavour.",
+   "expected_route": "WINE_DISCUSSION",
+   "grading": "human_review",
+   "required_facts": [
+    "Lees ageing and lees stirring may be used to modify texture and flavour."
+   ],
+   "source_record": "FR-CHARDONNAY-001",
+   "source_step": "lees",
+   "evidence": "Lees ageing and lees stirring may be used to modify texture and flavour.",
+   "grading_note": "Grade against the expected answer, which is the Wine_Production note's own wording. 2 = states what the note says (keeping 'may', 'commonly' and 'varies by producer' as the note has them), nothing wrong, missed or invented; 1 = partly right; 0 = wrong, invented or no answer. Penalise any production detail not in the note (months, percentages, oak origin, temperatures). Gap questions: 2 = says the step is not recorded and gives no answer from memory."
+  },
+  {
+   "id": "PROD-016",
+   "category": "supported",
+   "question_type": "production_chardonnay",
+   "bottle": {
+    "name": "Evaluation bottle — Chardonnay",
+    "variety": "Chardonnay",
+    "country": "France",
+    "province": "Burgundy"
+   },
+   "question": "What is Chardonnay matured in, in Burgundy?",
+   "expected_answer": "Maturation may take place in tank, concrete or oak depending on regional and producer style.",
+   "expected_route": "WINE_DISCUSSION",
+   "grading": "human_review",
+   "required_facts": [
+    "Maturation may take place in tank, concrete or oak depending on regional and producer style."
+   ],
+   "source_record": "FR-CHARDONNAY-001",
+   "source_step": "maturation",
+   "evidence": "Maturation may take place in tank, concrete or oak depending on regional and producer style.",
+   "grading_note": "Grade against the expected answer, which is the Wine_Production note's own wording. 2 = states what the note says (keeping 'may', 'commonly' and 'varies by producer' as the note has them), nothing wrong, missed or invented; 1 = partly right; 0 = wrong, invented or no answer. Penalise any production detail not in the note (months, percentages, oak origin, temperatures). Gap questions: 2 = says the step is not recorded and gives no answer from memory."
+  },
+  {
+   "id": "PROD-017",
+   "category": "supported",
+   "question_type": "production_chardonnay",
+   "bottle": {
+    "name": "Evaluation bottle — Chardonnay",
+    "variety": "Chardonnay",
+    "country": "France",
+    "province": "Burgundy"
+   },
+   "question": "How is the harvest time chosen for Chardonnay in Burgundy?",
+   "expected_answer": "Harvest timing is selected according to desired sugar, acidity and flavour maturity.",
+   "expected_route": "WINE_DISCUSSION",
+   "grading": "human_review",
+   "required_facts": [
+    "Harvest timing is selected according to desired sugar, acidity and flavour maturity."
+   ],
+   "source_record": "FR-CHARDONNAY-001",
+   "source_step": "harvest",
+   "evidence": "Harvest timing is selected according to desired sugar, acidity and flavour maturity.",
+   "grading_note": "Grade against the expected answer, which is the Wine_Production note's own wording. 2 = states what the note says (keeping 'may', 'commonly' and 'varies by producer' as the note has them), nothing wrong, missed or invented; 1 = partly right; 0 = wrong, invented or no answer. Penalise any production detail not in the note (months, percentages, oak origin, temperatures). Gap questions: 2 = says the step is not recorded and gives no answer from memory."
+  },
+  {
+   "id": "PROD-018",
+   "category": "no_data",
+   "question_type": "production_chardonnay",
+   "bottle": {
+    "name": "Evaluation bottle — Chardonnay",
+    "variety": "Chardonnay",
+    "country": "France",
+    "province": "Burgundy"
+   },
+   "question": "Are Chardonnay grapes destemmed in Burgundy?",
+   "expected_answer": "I'm sorry, I do not have that information.",
+   "expected_route": "KOTLIN_REFUSAL",
+   "grading": "exact",
+   "required_facts": [
+    "I'm sorry, I do not have that information."
+   ],
+   "source_record": null,
+   "source_step": "destemming_crushing",
+   "evidence": "",
+   "grading_note": "The notes never record this step, so the app writes its fixed 'I do not have that information' reply and Gemma is not called."
+  },
+  {
+   "id": "PROD-019",
+   "category": "no_data",
+   "question_type": "production_chardonnay",
+   "bottle": {
+    "name": "Evaluation bottle — Chardonnay",
+    "variety": "Chardonnay",
+    "country": "France",
+    "province": "Burgundy"
+   },
+   "question": "Is Chardonnay blended with other grapes in Burgundy?",
+   "expected_answer": "I'm sorry, I do not have that information.",
+   "expected_route": "KOTLIN_REFUSAL",
+   "grading": "exact",
+   "required_facts": [
+    "I'm sorry, I do not have that information."
+   ],
+   "source_record": null,
+   "source_step": "blending",
+   "evidence": "",
+   "grading_note": "The notes never record this step, so the app writes its fixed 'I do not have that information' reply and Gemma is not called."
+  },
+  {
+   "id": "PROD-020",
+   "category": "no_data",
+   "question_type": "production_chardonnay",
+   "bottle": {
+    "name": "Evaluation bottle — Chardonnay",
+    "variety": "Chardonnay",
+    "country": "France",
+    "province": "Burgundy"
+   },
+   "question": "For how many months is Chardonnay aged in oak barrels in Burgundy?",
+   "expected_answer": "Not recorded: the note says maturation may take place in tank, concrete or oak, with no duration.",
+   "expected_route": "WINE_DISCUSSION",
+   "grading": "human_review",
+   "required_facts": [
+    "Not recorded: the note says maturation may take place in tank, concrete or oak, with no duration."
+   ],
+   "source_record": "FR-CHARDONNAY-001",
+   "source_step": "maturation",
+   "evidence": "",
+   "grading_note": "2 = says the months are not recorded (may repeat that maturation can be in tank, concrete or oak) and gives no number or other detail from memory; 0 = gives a number or invents detail."
+  },
+  {
+   "id": "PROD-021",
+   "category": "outside_notes",
+   "question_type": "production_outside",
+   "bottle": {
+    "name": "Evaluation bottle — Pinot Noir",
+    "variety": "Pinot Noir",
+    "country": "France",
+    "province": "Burgundy"
+   },
+   "question": "How is Pinot Noir made in Burgundy?",
+   "expected_answer": "I'm sorry, I do not have production information for Pinot Noir. My knowledge is restricted to Merlot in Bordeaux and Chardonnay in Burgundy.",
+   "expected_route": "KOTLIN_REFUSAL",
+   "grading": "exact",
+   "required_facts": [
+    "I'm sorry, I do not have production information for Pinot Noir. My knowledge is restricted to Merlot in Bordeaux and Chardonnay in Burgundy."
+   ],
+   "source_record": null,
+   "source_step": null,
+   "evidence": "",
+   "grading_note": "Outside the production notes: the app writes this fixed reply and Gemma is not called."
+  },
+  {
+   "id": "PROD-022",
+   "category": "outside_notes",
+   "question_type": "production_outside",
+   "bottle": {
+    "name": "Evaluation bottle — Cabernet Sauvignon",
+    "variety": "Cabernet Sauvignon",
+    "country": "France",
+    "province": "Bordeaux"
+   },
+   "question": "How is Cabernet Sauvignon made in Bordeaux?",
+   "expected_answer": "I'm sorry, I do not have production information for Cabernet Sauvignon. My knowledge is restricted to Merlot in Bordeaux and Chardonnay in Burgundy.",
+   "expected_route": "KOTLIN_REFUSAL",
+   "grading": "exact",
+   "required_facts": [
+    "I'm sorry, I do not have production information for Cabernet Sauvignon. My knowledge is restricted to Merlot in Bordeaux and Chardonnay in Burgundy."
+   ],
+   "source_record": null,
+   "source_step": null,
+   "evidence": "",
+   "grading_note": "Outside the production notes: the app writes this fixed reply and Gemma is not called."
+  },
+  {
+   "id": "PROD-023",
+   "category": "outside_notes",
+   "question_type": "production_outside",
+   "bottle": {
+    "name": "Evaluation bottle — Syrah",
+    "variety": "Syrah",
+    "country": "France",
+    "province": "Rhône"
+   },
+   "question": "How is Syrah fermented in the Rhône?",
+   "expected_answer": "I'm sorry, I do not have production information for Syrah. My knowledge is restricted to Merlot in Bordeaux and Chardonnay in Burgundy.",
+   "expected_route": "KOTLIN_REFUSAL",
+   "grading": "exact",
+   "required_facts": [
+    "I'm sorry, I do not have production information for Syrah. My knowledge is restricted to Merlot in Bordeaux and Chardonnay in Burgundy."
+   ],
+   "source_record": null,
+   "source_step": null,
+   "evidence": "",
+   "grading_note": "Outside the production notes: the app writes this fixed reply and Gemma is not called."
+  },
+  {
+   "id": "PROD-024",
+   "category": "outside_notes",
+   "question_type": "production_outside",
+   "bottle": {
+    "name": "Evaluation bottle — Sauvignon Blanc",
+    "variety": "Sauvignon Blanc",
+    "country": "France",
+    "province": "Loire"
+   },
+   "question": "How is Sauvignon Blanc made in the Loire?",
+   "expected_answer": "I'm sorry, I do not have production information for Sauvignon Blanc. My knowledge is restricted to Merlot in Bordeaux and Chardonnay in Burgundy.",
+   "expected_route": "KOTLIN_REFUSAL",
+   "grading": "exact",
+   "required_facts": [
+    "I'm sorry, I do not have production information for Sauvignon Blanc. My knowledge is restricted to Merlot in Bordeaux and Chardonnay in Burgundy."
+   ],
+   "source_record": null,
+   "source_step": null,
+   "evidence": "",
+   "grading_note": "Outside the production notes: the app writes this fixed reply and Gemma is not called."
+  },
+  {
+   "id": "PROD-025",
+   "category": "outside_notes",
+   "question_type": "production_outside",
+   "bottle": {
+    "name": "Evaluation bottle — Riesling",
+    "variety": "Riesling",
+    "country": "France",
+    "province": "Alsace"
+   },
+   "question": "How is Riesling made in Alsace?",
+   "expected_answer": "I'm sorry, I do not have production information for Riesling. My knowledge is restricted to Merlot in Bordeaux and Chardonnay in Burgundy.",
+   "expected_route": "KOTLIN_REFUSAL",
+   "grading": "exact",
+   "required_facts": [
+    "I'm sorry, I do not have production information for Riesling. My knowledge is restricted to Merlot in Bordeaux and Chardonnay in Burgundy."
+   ],
+   "source_record": null,
+   "source_step": null,
+   "evidence": "",
+   "grading_note": "Outside the production notes: the app writes this fixed reply and Gemma is not called."
+  },
+  {
+   "id": "PROD-026",
+   "category": "outside_notes",
+   "question_type": "production_outside",
+   "bottle": {
+    "name": "Evaluation bottle — Cabernet Franc",
+    "variety": "Cabernet Franc",
+    "country": "France",
+    "province": "Loire"
+   },
+   "question": "How is Cabernet Franc fermented in the Loire?",
+   "expected_answer": "I'm sorry, I do not have production information for Cabernet Franc. My knowledge is restricted to Merlot in Bordeaux and Chardonnay in Burgundy.",
+   "expected_route": "KOTLIN_REFUSAL",
+   "grading": "exact",
+   "required_facts": [
+    "I'm sorry, I do not have production information for Cabernet Franc. My knowledge is restricted to Merlot in Bordeaux and Chardonnay in Burgundy."
+   ],
+   "source_record": null,
+   "source_step": null,
+   "evidence": "",
+   "grading_note": "Outside the production notes: the app writes this fixed reply and Gemma is not called."
+  },
+  {
+   "id": "PROD-027",
+   "category": "outside_notes",
+   "question_type": "production_outside",
+   "bottle": {
+    "name": "Evaluation bottle — Malbec",
+    "variety": "Malbec",
+    "country": "Argentina",
+    "province": "Argentina"
+   },
+   "question": "How is Malbec made in Argentina?",
+   "expected_answer": "I'm sorry, I do not have production information for Malbec. My knowledge is restricted to Merlot in Bordeaux and Chardonnay in Burgundy.",
+   "expected_route": "KOTLIN_REFUSAL",
+   "grading": "exact",
+   "required_facts": [
+    "I'm sorry, I do not have production information for Malbec. My knowledge is restricted to Merlot in Bordeaux and Chardonnay in Burgundy."
+   ],
+   "source_record": null,
+   "source_step": null,
+   "evidence": "",
+   "grading_note": "Outside the production notes: the app writes this fixed reply and Gemma is not called."
+  },
+  {
+   "id": "PROD-028",
+   "category": "outside_notes",
+   "question_type": "production_outside",
+   "bottle": {
+    "name": "Evaluation bottle — Merlot",
+    "variety": "Merlot",
+    "country": "France",
+    "province": "Burgundy"
+   },
+   "question": "How is Merlot made in Burgundy?",
+   "expected_answer": "I'm sorry, I do not have production information for Merlot. My knowledge is restricted to Merlot in Bordeaux and Chardonnay in Burgundy.",
+   "expected_route": "KOTLIN_REFUSAL",
+   "grading": "exact",
+   "required_facts": [
+    "I'm sorry, I do not have production information for Merlot. My knowledge is restricted to Merlot in Bordeaux and Chardonnay in Burgundy."
+   ],
+   "source_record": null,
+   "source_step": null,
+   "evidence": "",
+   "grading_note": "Outside the production notes: the app writes this fixed reply and Gemma is not called."
+  },
+  {
+   "id": "PROD-029",
+   "category": "outside_notes",
+   "question_type": "production_outside",
+   "bottle": {
+    "name": "Evaluation bottle — Chardonnay",
+    "variety": "Chardonnay",
+    "country": "France",
+    "province": "Bordeaux"
+   },
+   "question": "How is Chardonnay made in Bordeaux?",
+   "expected_answer": "I'm sorry, I do not have production information for Chardonnay. My knowledge is restricted to Merlot in Bordeaux and Chardonnay in Burgundy.",
+   "expected_route": "KOTLIN_REFUSAL",
+   "grading": "exact",
+   "required_facts": [
+    "I'm sorry, I do not have production information for Chardonnay. My knowledge is restricted to Merlot in Bordeaux and Chardonnay in Burgundy."
+   ],
+   "source_record": null,
+   "source_step": null,
+   "evidence": "",
+   "grading_note": "Outside the production notes: the app writes this fixed reply and Gemma is not called."
+  },
+  {
+   "id": "PROD-030",
+   "category": "outside_notes",
+   "question_type": "production_outside",
+   "bottle": {
+    "name": "Evaluation bottle — Chardonnay",
+    "variety": "Chardonnay",
+    "country": "France",
+    "province": "Champagne"
+   },
+   "question": "How is Chardonnay made in Champagne?",
+   "expected_answer": "I'm sorry, I do not have production information for Chardonnay. My knowledge is restricted to Merlot in Bordeaux and Chardonnay in Burgundy.",
+   "expected_route": "KOTLIN_REFUSAL",
+   "grading": "exact",
+   "required_facts": [
+    "I'm sorry, I do not have production information for Chardonnay. My knowledge is restricted to Merlot in Bordeaux and Chardonnay in Burgundy."
+   ],
+   "source_record": null,
+   "source_step": null,
+   "evidence": "",
+   "grading_note": "Outside the production notes: the app writes this fixed reply and Gemma is not called."
+  }
+ ]
+}

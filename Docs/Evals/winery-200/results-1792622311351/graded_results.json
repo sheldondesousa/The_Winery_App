@@ -1,0 +1,2687 @@
+{
+  "summary": {
+    "input_file": "/Users/sheldondesousa/Downloads/winery-200-1792622311351.jsonl",
+    "input_sha256": "85969da3633886c32c4e2e89ef3c2afdec46fce9ab750d7b1bf54d1350e290b3",
+    "cases": 200,
+    "strict_counts": {
+      "FAIL": 76,
+      "PASS": 124
+    },
+    "core_goal_success": 161,
+    "source_counts": {
+      "KOTLIN_DIRECT": 105,
+      "DIRECTORY_BROWSE": 20,
+      "KOTLIN_LOOKUP_REFUSAL": 68,
+      "GEMMA": 7
+    },
+    "categories": {
+      "country_discovery": {
+        "total": 20,
+        "pass_count": 12
+      },
+      "region_discovery": {
+        "total": 25,
+        "pass_count": 21
+      },
+      "subregion_discovery": {
+        "total": 25,
+        "pass_count": 15
+      },
+      "direct_region_browse": {
+        "total": 20,
+        "pass_count": 20
+      },
+      "full_location": {
+        "total": 25,
+        "pass_count": 21
+      },
+      "location_without_subregion": {
+        "total": 20,
+        "pass_count": 0
+      },
+      "scoped_winery_lookup": {
+        "total": 15,
+        "pass_count": 8
+      },
+      "wording_and_alias": {
+        "total": 10,
+        "pass_count": 9
+      },
+      "missing_ambiguous_or_wrong_clue": {
+        "total": 10,
+        "pass_count": 5
+      },
+      "followup_narrow_place": {
+        "total": 5,
+        "pass_count": 5
+      },
+      "followup_location": {
+        "total": 5,
+        "pass_count": 0
+      },
+      "identify_winery_from_hierarchy": {
+        "total": 10,
+        "pass_count": 0
+      },
+      "identify_winery_without_subregion": {
+        "total": 10,
+        "pass_count": 8
+      }
+    },
+    "sources": {
+      "KOTLIN_DIRECT": {
+        "total": 105,
+        "pass_count": 68
+      },
+      "DIRECTORY_BROWSE": {
+        "total": 20,
+        "pass_count": 20
+      },
+      "KOTLIN_LOOKUP_REFUSAL": {
+        "total": 68,
+        "pass_count": 34
+      },
+      "GEMMA": {
+        "total": 7,
+        "pass_count": 2
+      }
+    }
+  },
+  "results": [
+    {
+      "id": "W200-001",
+      "category": "country_discovery",
+      "output_source": "KOTLIN_DIRECT",
+      "status": "FAIL",
+      "core_location_or_discovery_ok": true,
+      "question": "List three wineries in France.",
+      "actual_answer": "Here are 3 wineries in France, France. This is an unranked sample of the 695 listed, not the best ones and not a complete list.\n\n• Les Celliers, Vignobles et Châteaux, du Périgord (Bergerac, South West France, France)\n• Chateau Auzias (Paris, Île-de-France, France)\n• Vin de Gaillac - Domaine de Long-Pech (Gaillac premières côtes, South West France, France)",
+      "reasons": [
+        "Country-wide total incorrectly shown as 695 rather than 7555 source rows; search was narrowed."
+      ],
+      "warnings": [],
+      "elapsed_ms": 3686
+    },
+    {
+      "id": "W200-002",
+      "category": "country_discovery",
+      "output_source": "KOTLIN_DIRECT",
+      "status": "PASS",
+      "core_location_or_discovery_ok": true,
+      "question": "Name three wine producers in Italy.",
+      "actual_answer": "Here are 3 wineries in Italy. This is an unranked sample of the 6251 listed, not the best ones and not a complete list.\n\n• Cooperativa Agricola La Sociale Valdaso S.p.a. (Offida, Marche, Italy)\n• Paglione Azienda Agricola Biologica dal 1994 (Cacc'e mmitte di Lucera, Apulia, Italy)\n• Podere ai Valloni (Boca, Piedmont, Italy)",
+      "reasons": [],
+      "warnings": [],
+      "elapsed_ms": 3477
+    },
+    {
+      "id": "W200-003",
+      "category": "country_discovery",
+      "output_source": "KOTLIN_DIRECT",
+      "status": "PASS",
+      "core_location_or_discovery_ok": true,
+      "question": "List three wineries in Spain.",
+      "actual_answer": "Here are 3 wineries in Spain. This is an unranked sample of the 1799 listed, not the best ones and not a complete list.\n\n• LoAlto (Utiel-Requena, Valencian Community, Spain)\n• Doniene Gorrondona (Bizkaiko Txakolina / Chacolí de Bizkaia / Txakolí de Bizkaia, Basque Country, Spain)\n• Celler Matallonga (Cava, Spain)",
+      "reasons": [],
+      "warnings": [],
+      "elapsed_ms": 2272
+    },
+    {
+      "id": "W200-004",
+      "category": "country_discovery",
+      "output_source": "KOTLIN_DIRECT",
+      "status": "PASS",
+      "core_location_or_discovery_ok": true,
+      "question": "Name three wine producers in United States.",
+      "actual_answer": "Here are 3 wineries in United States. This is an unranked sample of the 3787 listed, not the best ones and not a complete list.\n\n• Bacigalupi Vineyards & Winery (Russian River Valley, California, United States)\n• El Lugar Wines (Edna Valley, California, United States)\n• Diamond Hill Vineyards (Southeastern New England, Rhode Island, United States)",
+      "reasons": [],
+      "warnings": [],
+      "elapsed_ms": 2822
+    },
+    {
+      "id": "W200-005",
+      "category": "country_discovery",
+      "output_source": "KOTLIN_DIRECT",
+      "status": "FAIL",
+      "core_location_or_discovery_ok": true,
+      "question": "List three wineries in Australia.",
+      "actual_answer": "Here are 3 wineries in Australia, Australia. This is an unranked sample of the 603 listed, not the best ones and not a complete list.\n\n• Pemberley of Pemberton | By Appointment Only (Pemberton, Western Australia, Australia)\n• Ngeringa (Adelaide Hills, South Australia, Australia)\n• Meechi Brewing (Langhorne Creek, South Australia, Australia)",
+      "reasons": [
+        "Country-wide total incorrectly shown as 603 rather than 1515 source rows; search was narrowed."
+      ],
+      "warnings": [],
+      "elapsed_ms": 2028
+    },
+    {
+      "id": "W200-006",
+      "category": "country_discovery",
+      "output_source": "KOTLIN_DIRECT",
+      "status": "FAIL",
+      "core_location_or_discovery_ok": true,
+      "question": "Name three wine producers in Argentina.",
+      "actual_answer": "Here are 3 wineries in Argentina, Argentina. This is an unranked sample of the 12 listed, not the best ones and not a complete list.\n\n• Bodega y Viñedo Jairala Oller (Córdoba Argentina, Córdoba, Argentina)\n• Finca La Marta (Córdoba Argentina, Córdoba, Argentina)\n• ALLVINOS (Córdoba Argentina, Córdoba, Argentina)",
+      "reasons": [
+        "Country-wide total incorrectly shown as 12 rather than 715 source rows; search was narrowed."
+      ],
+      "warnings": [],
+      "elapsed_ms": 1939
+    },
+    {
+      "id": "W200-007",
+      "category": "country_discovery",
+      "output_source": "KOTLIN_DIRECT",
+      "status": "PASS",
+      "core_location_or_discovery_ok": true,
+      "question": "List three wineries in South Africa.",
+      "actual_answer": "Here are 3 wineries in South Africa. This is an unranked sample of the 615 listed, not the best ones and not a complete list.\n\n• Wolwedans Vineyards (Pty) Ltd (Stellenbosch, Coastal Region, South Africa)\n• Peter Bayly Wines (Calitzdorp, Klein Karoo, South Africa)\n• Graham Beck Estate (Goree, Breede River Valley, South Africa)",
+      "reasons": [],
+      "warnings": [],
+      "elapsed_ms": 2034
+    },
+    {
+      "id": "W200-008",
+      "category": "country_discovery",
+      "output_source": "KOTLIN_DIRECT",
+      "status": "PASS",
+      "core_location_or_discovery_ok": true,
+      "question": "Name three wine producers in Portugal.",
+      "actual_answer": "Here are 3 wineries in Portugal. This is an unranked sample of the 412 listed, not the best ones and not a complete list.\n\n• Rota dos Vinhos do Alentejo (Alentejo, Portugal)\n• Graça Maria Da Silva Miranda (Bairrada, Portugal)\n• Quinta da Almiara (Lisboa, Portugal)",
+      "reasons": [],
+      "warnings": [],
+      "elapsed_ms": 2004
+    },
+    {
+      "id": "W200-009",
+      "category": "country_discovery",
+      "output_source": "KOTLIN_DIRECT",
+      "status": "PASS",
+      "core_location_or_discovery_ok": true,
+      "question": "List three wineries in Germany.",
+      "actual_answer": "Here are 3 wineries in Germany. This is an unranked sample of the 552 listed, not the best ones and not a complete list.\n\n• Axel Bauer (Württemberg, Germany)\n• Gasthaus Weingut Stahl (Mittelrhein, Germany)\n• Weingut Georg Gustav Huff (Rheinhessen, Germany)",
+      "reasons": [],
+      "warnings": [],
+      "elapsed_ms": 2047
+    },
+    {
+      "id": "W200-010",
+      "category": "country_discovery",
+      "output_source": "KOTLIN_DIRECT",
+      "status": "PASS",
+      "core_location_or_discovery_ok": true,
+      "question": "Name three wine producers in New Zealand.",
+      "actual_answer": "Here are 3 wineries in New Zealand. This is an unranked sample of the 378 listed, not the best ones and not a complete list.\n\n• Saint Clair Family Estate Vineyard Kitchen (Marlborough, New Zealand)\n• B.Wine (Martinborough, Wairarapa, New Zealand)\n• Redmetal Vineyards (Hawke's Bay, New Zealand)",
+      "reasons": [],
+      "warnings": [],
+      "elapsed_ms": 1999
+    },
+    {
+      "id": "W200-011",
+      "category": "country_discovery",
+      "output_source": "KOTLIN_DIRECT",
+      "status": "PASS",
+      "core_location_or_discovery_ok": true,
+      "question": "List three wineries in Chile.",
+      "actual_answer": "Here are 3 wineries in Chile. This is an unranked sample of the 271 listed, not the best ones and not a complete list.\n\n• Las tinajas del maule (Valle del Loncomilla, Central Valley, Chile)\n• Viña Valle Secreto (Valle del Cachapoal, Central Valley, Chile)\n• VIÑA CASA ACOSTA (Valle del Cachapoal, Central Valley, Chile)",
+      "reasons": [],
+      "warnings": [],
+      "elapsed_ms": 1972
+    },
+    {
+      "id": "W200-012",
+      "category": "country_discovery",
+      "output_source": "KOTLIN_DIRECT",
+      "status": "FAIL",
+      "core_location_or_discovery_ok": true,
+      "question": "Name three wine producers in Austria.",
+      "actual_answer": "Here are 3 wineries in Austria, Austria. This is an unranked sample of the 374 listed, not the best ones and not a complete list.\n\n• Weingut Schuster (Kamptal, Lower Austria, Austria)\n• Winery Oskar Hager (Kamptal, Lower Austria, Austria)\n• Weingut Hermann Moser (Kremstal, Lower Austria, Austria)",
+      "reasons": [
+        "Country-wide total incorrectly shown as 374 rather than 839 source rows; search was narrowed."
+      ],
+      "warnings": [],
+      "elapsed_ms": 1974
+    },
+    {
+      "id": "W200-013",
+      "category": "country_discovery",
+      "output_source": "KOTLIN_DIRECT",
+      "status": "PASS",
+      "core_location_or_discovery_ok": true,
+      "question": "List three wineries in Canada.",
+      "actual_answer": "Here are 3 wineries in Canada. This is an unranked sample of the 521 listed, not the best ones and not a complete list.\n\n• Redtail Vineyards (Prince Edward County, Ontario, Canada)\n• Black Widow Winery (Naramata Bench, British Columbia, Canada)\n• Mountain Soul Vineyard and Winery (Kootenay, British Columbia, Canada)",
+      "reasons": [],
+      "warnings": [],
+      "elapsed_ms": 1957
+    },
+    {
+      "id": "W200-014",
+      "category": "country_discovery",
+      "output_source": "KOTLIN_DIRECT",
+      "status": "PASS",
+      "core_location_or_discovery_ok": true,
+      "question": "Name three wine producers in Greece.",
+      "actual_answer": "Here are 3 wineries in Greece. This is an unranked sample of the 386 listed, not the best ones and not a complete list.\n\n• Terra di Costi (Thessaly, Greece)\n• Liappis Boutique Winery (Thessaly, Greece)\n• Oinotropai Estate-winery (Peloponnese, Greece)",
+      "reasons": [],
+      "warnings": [],
+      "elapsed_ms": 2012
+    },
+    {
+      "id": "W200-015",
+      "category": "country_discovery",
+      "output_source": "KOTLIN_DIRECT",
+      "status": "FAIL",
+      "core_location_or_discovery_ok": false,
+      "question": "List three wineries in Georgia.",
+      "actual_answer": "Here are 3 wineries in Georgia, United States. This is an unranked sample of the 17 listed, not the best ones and not a complete list.\n\n• White Oaks Vineyard (Dahlonega Plateau, Georgia, United States)\n• Montaluce Winery & Restaurant (Dahlonega Plateau, Georgia, United States)\n• Accent Cellars (Dahlonega Plateau, Georgia, United States)",
+      "reasons": [
+        "Wineries outside requested source scope: White Oaks Vineyard; Montaluce Winery & Restaurant; Accent Cellars",
+        "Country-wide total incorrectly shown as 17 rather than 211 source rows; search was narrowed."
+      ],
+      "warnings": [],
+      "elapsed_ms": 1935
+    },
+    {
+      "id": "W200-016",
+      "category": "country_discovery",
+      "output_source": "KOTLIN_DIRECT",
+      "status": "PASS",
+      "core_location_or_discovery_ok": true,
+      "question": "Name three wine producers in Romania.",
+      "actual_answer": "Here are 3 wineries in Romania. This is an unranked sample of the 372 listed, not the best ones and not a complete list.\n\n• Budureasca (Dealu Mare, Romania)\n• Corcova, Roy&Damboviceanu (Mehedinţi, Romania)\n• Crama Villa Zamer (Banat, Romania)",
+      "reasons": [],
+      "warnings": [],
+      "elapsed_ms": 1995
+    },
+    {
+      "id": "W200-017",
+      "category": "country_discovery",
+      "output_source": "KOTLIN_DIRECT",
+      "status": "FAIL",
+      "core_location_or_discovery_ok": true,
+      "question": "List three wineries in Hungary.",
+      "actual_answer": "Here are 3 wineries in Hungary, Hungary. This is an unranked sample of the 87 listed, not the best ones and not a complete list.\n\n• Nyolcas és Fia Kft (Eger, Upper Hungary, Hungary)\n• Bodnár Vendégház Noszvaj (Eger, Upper Hungary, Hungary)\n• Tóth Ferenc Pincészet (Eger, Upper Hungary, Hungary)",
+      "reasons": [
+        "Country-wide total incorrectly shown as 87 rather than 578 source rows; search was narrowed."
+      ],
+      "warnings": [],
+      "elapsed_ms": 1978
+    },
+    {
+      "id": "W200-018",
+      "category": "country_discovery",
+      "output_source": "KOTLIN_DIRECT",
+      "status": "FAIL",
+      "core_location_or_discovery_ok": true,
+      "question": "Name three wine producers in Switzerland.",
+      "actual_answer": "Here are 3 wineries in Switzerland, Switzerland. This is an unranked sample of the 149 listed, not the best ones and not a complete list.\n\n• Meier Wein (German Switzerland, Switzerland)\n• Weingut Irsslinger (German Switzerland, Switzerland)\n• Weinkellerei Wetzel GmbH (German Switzerland, Switzerland)",
+      "reasons": [
+        "Country-wide total incorrectly shown as 149 rather than 520 source rows; search was narrowed."
+      ],
+      "warnings": [],
+      "elapsed_ms": 1964
+    },
+    {
+      "id": "W200-019",
+      "category": "country_discovery",
+      "output_source": "KOTLIN_DIRECT",
+      "status": "FAIL",
+      "core_location_or_discovery_ok": false,
+      "question": "List three wineries in Mexico.",
+      "actual_answer": "Here are 3 wineries in Mexico, United States. This is an unranked sample of the 24 listed, not the best ones and not a complete list.\n\n• New Mexico Wine (Middle Rio Grande Valley, New Mexico, United States)\n• FORT SELDEN WINERY (Mesilla Valley, New Mexico, United States)\n• D. H. LESCOMBES WINERY & TASTING ROOM (Mimbres Valley, New Mexico, United States)",
+      "reasons": [
+        "Wineries outside requested source scope: New Mexico Wine; FORT SELDEN WINERY; D. H. LESCOMBES WINERY & TASTING ROOM",
+        "Country-wide total incorrectly shown as 24 rather than 281 source rows; search was narrowed."
+      ],
+      "warnings": [],
+      "elapsed_ms": 1975
+    },
+    {
+      "id": "W200-020",
+      "category": "country_discovery",
+      "output_source": "KOTLIN_DIRECT",
+      "status": "PASS",
+      "core_location_or_discovery_ok": true,
+      "question": "Name three wine producers in United Kingdom.",
+      "actual_answer": "Here are 3 wineries in United Kingdom. This is an unranked sample of the 51 listed, not the best ones and not a complete list.\n\n• Mount Harry Vineyard (Sussex, England, United Kingdom)\n• Nyetimber Manor Vineyard (Sussex, England, United Kingdom)\n• Shillinglee Vineyard (Sussex, England, United Kingdom)",
+      "reasons": [],
+      "warnings": [],
+      "elapsed_ms": 1934
+    },
+    {
+      "id": "W200-021",
+      "category": "region_discovery",
+      "output_source": "KOTLIN_DIRECT",
+      "status": "PASS",
+      "core_location_or_discovery_ok": true,
+      "question": "Which three wineries are in Bordeaux, France?",
+      "actual_answer": "Here are 3 wineries in Bordeaux, France. This is an unranked sample of the 939 listed, not the best ones and not a complete list.\n\n• Château Lamothe-Guignard (Sauternes, Bordeaux, France)\n• Château Lesparre (Entre-Deux-Mers, Bordeaux, France)\n• Château Fonplegade (Saint-Emilion, Bordeaux, France)",
+      "reasons": [],
+      "warnings": [],
+      "elapsed_ms": 2115
+    },
+    {
+      "id": "W200-022",
+      "category": "region_discovery",
+      "output_source": "KOTLIN_DIRECT",
+      "status": "PASS",
+      "core_location_or_discovery_ok": true,
+      "question": "Which three wineries are in Burgundy, France?",
+      "actual_answer": "Here are 3 wineries in Burgundy, France. This is an unranked sample of the 1332 listed, not the best ones and not a complete list.\n\n• Vins Rijckaert (Mâconnais, Burgundy, France)\n• Maison Trénel (Mâconnais, Burgundy, France)\n• Domaine Alexandre Père Fils (Côte de Beaune, Burgundy, France)",
+      "reasons": [],
+      "warnings": [],
+      "elapsed_ms": 2205
+    },
+    {
+      "id": "W200-023",
+      "category": "region_discovery",
+      "output_source": "KOTLIN_DIRECT",
+      "status": "PASS",
+      "core_location_or_discovery_ok": true,
+      "question": "Which three wineries are in Loire Valley, France?",
+      "actual_answer": "Here are 3 wineries in Loire Valley, France. This is an unranked sample of the 1174 listed, not the best ones and not a complete list.\n\n• Cave Nathalie et David Drussé (Saint-Nicolas-de-Bourgueil, Loire Valley, France)\n• Domaine du Matin Calme (Anjou Brissac, Loire Valley, France)\n• Domaine de l'Auriere (Famille JIANU) (Muscadet Sèvre et Maine Le Pallet, Loire Valley, France)",
+      "reasons": [],
+      "warnings": [],
+      "elapsed_ms": 2174
+    },
+    {
+      "id": "W200-024",
+      "category": "region_discovery",
+      "output_source": "KOTLIN_DIRECT",
+      "status": "PASS",
+      "core_location_or_discovery_ok": true,
+      "question": "Which three wineries are in Champagne, France?",
+      "actual_answer": "Here are 3 wineries in Champagne, France. This is an unranked sample of the 166 listed, not the best ones and not a complete list.\n\n• Champagne Guy Charlemagne (Champagne, France)\n• Champagne Launois Père et Fils (Champagne, France)\n• Champagne Philippe DEVITRY (Champagne, France)",
+      "reasons": [],
+      "warnings": [],
+      "elapsed_ms": 1957
+    },
+    {
+      "id": "W200-025",
+      "category": "region_discovery",
+      "output_source": "KOTLIN_DIRECT",
+      "status": "PASS",
+      "core_location_or_discovery_ok": true,
+      "question": "Which three wineries are in Provence, France?",
+      "actual_answer": "Here are 3 wineries in Provence, France. This is an unranked sample of the 375 listed, not the best ones and not a complete list.\n\n• Giraud Serge (Pierrevert, Provence, France)\n• Domaine de Saint Ser (Côtes de Provence Sainte-Victoire, Provence, France)\n• Domaine Tropez (Maures, Provence, France)",
+      "reasons": [],
+      "warnings": [],
+      "elapsed_ms": 2016
+    },
+    {
+      "id": "W200-026",
+      "category": "region_discovery",
+      "output_source": "KOTLIN_DIRECT",
+      "status": "PASS",
+      "core_location_or_discovery_ok": true,
+      "question": "Which three wineries are in Tuscany, Italy?",
+      "actual_answer": "Here are 3 wineries in Tuscany, Italy. This is an unranked sample of the 801 listed, not the best ones and not a complete list.\n\n• Società Agricola Marini Giuseppe (Vin Santo del Chianti, Tuscany, Italy)\n• Azienda Agricola Patrizia Cencioni - Brunello di Montalcino Winery (Sant'Antimo, Tuscany, Italy)\n• Fattoria Pomona (Vin Santo del Chianti Classico, Tuscany, Italy)",
+      "reasons": [],
+      "warnings": [],
+      "elapsed_ms": 2100
+    },
+    {
+      "id": "W200-027",
+      "category": "region_discovery",
+      "output_source": "KOTLIN_DIRECT",
+      "status": "PASS",
+      "core_location_or_discovery_ok": true,
+      "question": "Which three wineries are in Piedmont, Italy?",
+      "actual_answer": "Here are 3 wineries in Piedmont, Italy. This is an unranked sample of the 888 listed, not the best ones and not a complete list.\n\n• Podere ai Valloni (Boca, Piedmont, Italy)\n• Castello del Poggio (Grignolino d'Asti, Piedmont, Italy)\n• Le Piane srl (Boca, Piedmont, Italy)",
+      "reasons": [],
+      "warnings": [],
+      "elapsed_ms": 2098
+    },
+    {
+      "id": "W200-028",
+      "category": "region_discovery",
+      "output_source": "KOTLIN_DIRECT",
+      "status": "PASS",
+      "core_location_or_discovery_ok": true,
+      "question": "Which three wineries are in Veneto, Italy?",
+      "actual_answer": "Here are 3 wineries in Veneto, Italy. This is an unranked sample of the 759 listed, not the best ones and not a complete list.\n\n• Barazza Winery (Colli di Conegliano Torchiato di Fregona, Veneto, Italy)\n• Azienda Vinicola Corte zardini (Valpolicella Classico, Veneto, Italy)\n• Vigneto Tremenalto Ca' Rugate (Soave, Veneto, Italy)",
+      "reasons": [],
+      "warnings": [],
+      "elapsed_ms": 2092
+    },
+    {
+      "id": "W200-029",
+      "category": "region_discovery",
+      "output_source": "KOTLIN_DIRECT",
+      "status": "PASS",
+      "core_location_or_discovery_ok": true,
+      "question": "Which three wineries are in Sicily, Italy?",
+      "actual_answer": "Here are 3 wineries in Sicily, Italy. This is an unranked sample of the 363 listed, not the best ones and not a complete list.\n\n• Agrivinicola Di Portelli Salvatore (Vittoria, Sicily, Italy)\n• Cantine Ermes Soc. Coop. (Marsala, Sicily, Italy)\n• Dispensa San Pietro (Sicily, Italy)",
+      "reasons": [],
+      "warnings": [],
+      "elapsed_ms": 2007
+    },
+    {
+      "id": "W200-030",
+      "category": "region_discovery",
+      "output_source": "KOTLIN_DIRECT",
+      "status": "FAIL",
+      "core_location_or_discovery_ok": false,
+      "question": "Which three wineries are in Rioja, Spain?",
+      "actual_answer": "Here are 3 wineries in Spain. This is an unranked sample of the 1799 listed, not the best ones and not a complete list.\n\n• LoAlto (Utiel-Requena, Valencian Community, Spain)\n• Doniene Gorrondona (Bizkaiko Txakolina / Chacolí de Bizkaia / Txakolí de Bizkaia, Basque Country, Spain)\n• Celler Matallonga (Cava, Spain)",
+      "reasons": [
+        "Wineries outside requested source scope: LoAlto; Doniene Gorrondona; Celler Matallonga"
+      ],
+      "warnings": [],
+      "elapsed_ms": 2345
+    },
+    {
+      "id": "W200-031",
+      "category": "region_discovery",
+      "output_source": "KOTLIN_DIRECT",
+      "status": "PASS",
+      "core_location_or_discovery_ok": true,
+      "question": "Which three wineries are in Galicia, Spain?",
+      "actual_answer": "Here are 3 wineries in Galicia, Spain. This is an unranked sample of the 179 listed, not the best ones and not a complete list.\n\n• Adegas Pazos de Lusco (Rías Baixas, Galicia, Spain)\n• ARENATU (Valdeorras, Galicia, Spain)\n• Mauro Estevez Ribeiro (Ribeiro, Galicia, Spain)",
+      "reasons": [],
+      "warnings": [],
+      "elapsed_ms": 1961
+    },
+    {
+      "id": "W200-032",
+      "category": "region_discovery",
+      "output_source": "KOTLIN_DIRECT",
+      "status": "PASS",
+      "core_location_or_discovery_ok": true,
+      "question": "Which three wineries are in California, United States?",
+      "actual_answer": "Here are 3 wineries in California, United States. This is an unranked sample of the 1934 listed, not the best ones and not a complete list.\n\n• Bacigalupi Vineyards & Winery (Russian River Valley, California, United States)\n• El Lugar Wines (Edna Valley, California, United States)\n• Santa Lucia Highlands (Santa Lucia Highlands, California, United States)",
+      "reasons": [],
+      "warnings": [],
+      "elapsed_ms": 2326
+    },
+    {
+      "id": "W200-033",
+      "category": "region_discovery",
+      "output_source": "KOTLIN_DIRECT",
+      "status": "PASS",
+      "core_location_or_discovery_ok": true,
+      "question": "Which three wineries are in Oregon, United States?",
+      "actual_answer": "Here are 3 wineries in Oregon, United States. This is an unranked sample of the 417 listed, not the best ones and not a complete list.\n\n• Natalie's Estate Winery (Chehalem Mountains, Oregon, United States)\n• Lichtenwalter Vineyard (Ribbon Ridge, Oregon, United States)\n• Pebblestone Cellars (Rogue Valley, Oregon, United States)",
+      "reasons": [],
+      "warnings": [],
+      "elapsed_ms": 2018
+    },
+    {
+      "id": "W200-034",
+      "category": "region_discovery",
+      "output_source": "KOTLIN_DIRECT",
+      "status": "PASS",
+      "core_location_or_discovery_ok": true,
+      "question": "Which three wineries are in Washington, United States?",
+      "actual_answer": "Here are 3 wineries in Washington, United States. This is an unranked sample of the 347 listed, not the best ones and not a complete list.\n\n• Virtue Cellars Winery (Puget Sound, Washington, United States)\n• Pondera Winery Llc (Puget Sound, Washington, United States)\n• Washington Wine Country (Columbia Valley, Washington, United States)",
+      "reasons": [],
+      "warnings": [],
+      "elapsed_ms": 1998
+    },
+    {
+      "id": "W200-035",
+      "category": "region_discovery",
+      "output_source": "KOTLIN_DIRECT",
+      "status": "PASS",
+      "core_location_or_discovery_ok": true,
+      "question": "Which three wineries are in New York, United States?",
+      "actual_answer": "Here are 3 wineries in New York, United States. This is an unranked sample of the 213 listed, not the best ones and not a complete list.\n\n• Corey Creek Tap Room (North Fork of Long Island, New York, United States)\n• Lenz Winery (North Fork of Long Island, New York, United States)\n• Jason's Vineyard (North Fork of Long Island, New York, United States)",
+      "reasons": [],
+      "warnings": [],
+      "elapsed_ms": 1976
+    },
+    {
+      "id": "W200-036",
+      "category": "region_discovery",
+      "output_source": "KOTLIN_DIRECT",
+      "status": "PASS",
+      "core_location_or_discovery_ok": true,
+      "question": "Which three wineries are in South Australia, Australia?",
+      "actual_answer": "Here are 3 wineries in South Australia, Australia. This is an unranked sample of the 389 listed, not the best ones and not a complete list.\n\n• Ngeringa (Adelaide Hills, South Australia, Australia)\n• Meechi Brewing (Langhorne Creek, South Australia, Australia)\n• The Willows Vineyard (Barossa Valley, South Australia, Australia)",
+      "reasons": [],
+      "warnings": [],
+      "elapsed_ms": 2001
+    },
+    {
+      "id": "W200-037",
+      "category": "region_discovery",
+      "output_source": "KOTLIN_DIRECT",
+      "status": "PASS",
+      "core_location_or_discovery_ok": true,
+      "question": "Which three wineries are in Victoria, Australia?",
+      "actual_answer": "Here are 3 wineries in Victoria, Australia. This is an unranked sample of the 436 listed, not the best ones and not a complete list.\n\n• Avani Wines (Mornington Peninsula, Victoria, Australia)\n• Midhill Vineyard (Macedon Ranges, Victoria, Australia)\n• djinta djinta Winery (Gippsland, Victoria, Australia)",
+      "reasons": [],
+      "warnings": [],
+      "elapsed_ms": 2045
+    },
+    {
+      "id": "W200-038",
+      "category": "region_discovery",
+      "output_source": "KOTLIN_DIRECT",
+      "status": "PASS",
+      "core_location_or_discovery_ok": true,
+      "question": "Which three wineries are in Mendoza, Argentina?",
+      "actual_answer": "Here are 3 wineries in Mendoza, Argentina. This is an unranked sample of the 376 listed, not the best ones and not a complete list.\n\n• Bodega y Viñedos Doña Elvira (Tunuyán, Mendoza, Argentina)\n• Bodega Krontiras (Mendoza, Argentina)\n• Vinos Moro (San Rafael, Mendoza, Argentina)",
+      "reasons": [],
+      "warnings": [],
+      "elapsed_ms": 2007
+    },
+    {
+      "id": "W200-039",
+      "category": "region_discovery",
+      "output_source": "KOTLIN_DIRECT",
+      "status": "FAIL",
+      "core_location_or_discovery_ok": false,
+      "question": "Which three wineries are in Salta, Argentina?",
+      "actual_answer": "Here are 3 wineries in Argentina, Argentina. This is an unranked sample of the 12 listed, not the best ones and not a complete list.\n\n• Bodega y Viñedo Jairala Oller (Córdoba Argentina, Córdoba, Argentina)\n• Finca La Marta (Córdoba Argentina, Córdoba, Argentina)\n• ALLVINOS (Córdoba Argentina, Córdoba, Argentina)",
+      "reasons": [
+        "Wineries outside requested source scope: Bodega y Viñedo Jairala Oller; Finca La Marta; ALLVINOS"
+      ],
+      "warnings": [],
+      "elapsed_ms": 1959
+    },
+    {
+      "id": "W200-040",
+      "category": "region_discovery",
+      "output_source": "KOTLIN_DIRECT",
+      "status": "FAIL",
+      "core_location_or_discovery_ok": false,
+      "question": "Which three wineries are in Mosel, Germany?",
+      "actual_answer": "Here are 3 wineries in Germany. This is an unranked sample of the 552 listed, not the best ones and not a complete list.\n\n• Axel Bauer (Württemberg, Germany)\n• Gasthaus Weingut Stahl (Mittelrhein, Germany)\n• Weingut Georg Gustav Huff (Rheinhessen, Germany)",
+      "reasons": [
+        "Wineries outside requested source scope: Axel Bauer; Gasthaus Weingut Stahl; Weingut Georg Gustav Huff"
+      ],
+      "warnings": [],
+      "elapsed_ms": 2059
+    },
+    {
+      "id": "W200-041",
+      "category": "region_discovery",
+      "output_source": "KOTLIN_DIRECT",
+      "status": "FAIL",
+      "core_location_or_discovery_ok": false,
+      "question": "Which three wineries are in Douro, Portugal?",
+      "actual_answer": "Here are 3 wineries in Portugal. This is an unranked sample of the 412 listed, not the best ones and not a complete list.\n\n• Rota dos Vinhos do Alentejo (Alentejo, Portugal)\n• Graça Maria Da Silva Miranda (Bairrada, Portugal)\n• Quinta da Almiara (Lisboa, Portugal)",
+      "reasons": [
+        "Wineries outside requested source scope: Rota dos Vinhos do Alentejo; Graça Maria Da Silva Miranda; Quinta da Almiara"
+      ],
+      "warnings": [],
+      "elapsed_ms": 2005
+    },
+    {
+      "id": "W200-042",
+      "category": "region_discovery",
+      "output_source": "KOTLIN_DIRECT",
+      "status": "PASS",
+      "core_location_or_discovery_ok": true,
+      "question": "Which three wineries are in Marlborough, New Zealand?",
+      "actual_answer": "Here are 3 wineries in Marlborough, New Zealand. This is an unranked sample of the 69 listed, not the best ones and not a complete list.\n\n• Saint Clair Family Estate Vineyard Kitchen (Marlborough, New Zealand)\n• Framingham Wines (Marlborough, New Zealand)\n• No.1 Family Estate (Marlborough, New Zealand)",
+      "reasons": [],
+      "warnings": [],
+      "elapsed_ms": 1951
+    },
+    {
+      "id": "W200-043",
+      "category": "region_discovery",
+      "output_source": "KOTLIN_DIRECT",
+      "status": "PASS",
+      "core_location_or_discovery_ok": true,
+      "question": "Which three wineries are in British Columbia, Canada?",
+      "actual_answer": "Here are 3 wineries in British Columbia, Canada. This is an unranked sample of the 274 listed, not the best ones and not a complete list.\n\n• Black Widow Winery (Naramata Bench, British Columbia, Canada)\n• Mountain Soul Vineyard and Winery (Kootenay, British Columbia, Canada)\n• Baillie-Grohman Estate Winery (Kootenay, British Columbia, Canada)",
+      "reasons": [],
+      "warnings": [],
+      "elapsed_ms": 1976
+    },
+    {
+      "id": "W200-044",
+      "category": "region_discovery",
+      "output_source": "KOTLIN_DIRECT",
+      "status": "PASS",
+      "core_location_or_discovery_ok": true,
+      "question": "Which three wineries are in Coastal Region, South Africa?",
+      "actual_answer": "Here are 3 wineries in Coastal Region, South Africa. This is an unranked sample of the 368 listed, not the best ones and not a complete list.\n\n• Wolwedans Vineyards (Pty) Ltd (Stellenbosch, Coastal Region, South Africa)\n• Maison Estate (Franschhoek, Coastal Region, South Africa)\n• Roundstone Farm (Riebeeksrivier, Coastal Region, South Africa)",
+      "reasons": [],
+      "warnings": [],
+      "elapsed_ms": 2010
+    },
+    {
+      "id": "W200-045",
+      "category": "region_discovery",
+      "output_source": "KOTLIN_DIRECT",
+      "status": "PASS",
+      "core_location_or_discovery_ok": true,
+      "question": "Which three wineries are in Burgenland, Austria?",
+      "actual_answer": "Here are 3 wineries in Burgenland, Austria. This is an unranked sample of the 235 listed, not the best ones and not a complete list.\n\n• UHUDLER Weinbau Franz u Maria LENDL (Eisenberg, Burgenland, Austria)\n• The Fabulous Winery (Leithaberg, Burgenland, Austria)\n• Christian Rainprecht (Leithaberg, Burgenland, Austria)",
+      "reasons": [],
+      "warnings": [],
+      "elapsed_ms": 1973
+    },
+    {
+      "id": "W200-046",
+      "category": "subregion_discovery",
+      "output_source": "KOTLIN_DIRECT",
+      "status": "PASS",
+      "core_location_or_discovery_ok": true,
+      "question": "List three wineries in Napa Valley, California, United States.",
+      "actual_answer": "Here are 3 wineries in Napa Valley, California, United States. This is an unranked sample of the 61 listed, not the best ones and not a complete list.\n\n• Suisun Creek Vineyards (Napa Valley, California, United States)\n• Del Dotto Historic Winery & Caves (Napa Valley, California, United States)\n• Kenzo Estate (Napa Valley, California, United States)",
+      "reasons": [],
+      "warnings": [],
+      "elapsed_ms": 1954
+    },
+    {
+      "id": "W200-047",
+      "category": "subregion_discovery",
+      "output_source": "KOTLIN_DIRECT",
+      "status": "PASS",
+      "core_location_or_discovery_ok": true,
+      "question": "List three wineries in Ajaccio, Corsica, France.",
+      "actual_answer": "Here are 3 wineries in Ajaccio, Corsica, France. This is an unranked sample of the 17 listed, not the best ones and not a complete list.\n\n• Domaine de la Sorba (Ajaccio, Corsica, France)\n• SARL Clos d'Alzeto (Ajaccio, Corsica, France)\n• Divino (Ajaccio, Corsica, France)",
+      "reasons": [],
+      "warnings": [],
+      "elapsed_ms": 1935
+    },
+    {
+      "id": "W200-048",
+      "category": "subregion_discovery",
+      "output_source": "KOTLIN_DIRECT",
+      "status": "PASS",
+      "core_location_or_discovery_ok": true,
+      "question": "List three wineries in Aglianico del Taburno, Campania, Italy.",
+      "actual_answer": "I do not have grape-specific winery data for Aglianico del Taburno.\n\nThe directory lists these wineries in Aglianico del Taburno, Campania, Italy. It does not say which grapes they make. This is an unranked sample of the 32 listed, not the best ones and not a complete list.\n\n• Cantine Iannella (Aglianico del Taburno, Campania, Italy)\n• Az. Agricola Cav. Mennato Falluto (Aglianico del Taburno, Campania, Italy)\n• Cantine Tora (Aglianico del Taburno, Campania, Italy)",
+      "reasons": [],
+      "warnings": [
+        "Unrequested grape explanation caused by a place/grape name collision."
+      ],
+      "elapsed_ms": 1950
+    },
+    {
+      "id": "W200-049",
+      "category": "subregion_discovery",
+      "output_source": "KOTLIN_DIRECT",
+      "status": "FAIL",
+      "core_location_or_discovery_ok": false,
+      "question": "List three wineries in Alicante, Valencian Community, Spain.",
+      "actual_answer": "The directory lists these wineries in Valencian Community, Spain. It does not say which grapes they make. This is an unranked sample of the 53 listed, not the best ones and not a complete list.\n\n• LoAlto (Utiel-Requena, Valencian Community, Spain)\n• Finca Hoya de Cadenas (Utiel-Requena, Valencian Community, Spain)\n• Museo del Vino - Bodega Redonda (Utiel-Requena, Valencian Community, Spain)",
+      "reasons": [
+        "Wineries outside requested source scope: LoAlto; Finca Hoya de Cadenas; Museo del Vino - Bodega Redonda"
+      ],
+      "warnings": [
+        "Unrequested grape explanation caused by a place/grape name collision."
+      ],
+      "elapsed_ms": 1961
+    },
+    {
+      "id": "W200-050",
+      "category": "subregion_discovery",
+      "output_source": "KOTLIN_DIRECT",
+      "status": "PASS",
+      "core_location_or_discovery_ok": true,
+      "question": "List three wineries in Adelaida District, California, United States.",
+      "actual_answer": "Here are 3 wineries in Adelaida District, California, United States. This is an unranked sample of the 15 listed, not the best ones and not a complete list.\n\n• Villa Creek Cellars (Adelaida District, California, United States)\n• Tablas Creek Vineyard (Adelaida District, California, United States)\n• Halter Ranch (Adelaida District, California, United States)",
+      "reasons": [],
+      "warnings": [],
+      "elapsed_ms": 1943
+    },
+    {
+      "id": "W200-051",
+      "category": "subregion_discovery",
+      "output_source": "KOTLIN_DIRECT",
+      "status": "PASS",
+      "core_location_or_discovery_ok": true,
+      "question": "List three wineries in Adelaide Hills, South Australia, Australia.",
+      "actual_answer": "Here are 3 wineries in Adelaide Hills, South Australia, Australia. This is an unranked sample of the 38 listed, not the best ones and not a complete list.\n\n• Ngeringa (Adelaide Hills, South Australia, Australia)\n• The Other Wine Co. (Adelaide Hills, South Australia, Australia)\n• Petaluma Wine (Adelaide Hills, South Australia, Australia)",
+      "reasons": [],
+      "warnings": [],
+      "elapsed_ms": 1965
+    },
+    {
+      "id": "W200-052",
+      "category": "subregion_discovery",
+      "output_source": "KOTLIN_DIRECT",
+      "status": "PASS",
+      "core_location_or_discovery_ok": true,
+      "question": "List three wineries in 9 de Julio, San Juan, Argentina.",
+      "actual_answer": "Here are 3 wineries in 9 de Julio, San Juan, Argentina. This is an unranked sample of the 3 listed, not the best ones and not a complete list.\n\n• Vino Higinio-Bodega Tierra Adentro (9 de Julio, San Juan, Argentina)\n• Bodega Bubica (9 de Julio, San Juan, Argentina)\n• Bodega y Viñedos La Milagrosa (9 de Julio, San Juan, Argentina)",
+      "reasons": [],
+      "warnings": [],
+      "elapsed_ms": 1948
+    },
+    {
+      "id": "W200-053",
+      "category": "subregion_discovery",
+      "output_source": "KOTLIN_DIRECT",
+      "status": "PASS",
+      "core_location_or_discovery_ok": true,
+      "question": "List three wineries in Agter-Paarl, Coastal Region, South Africa.",
+      "actual_answer": "Here are 3 wineries in Agter-Paarl, Coastal Region, South Africa. This is an unranked sample of the 4 listed, not the best ones and not a complete list.\n\n• Black Pearl Wines (Agter-Paarl, Coastal Region, South Africa)\n• Leeuwenkuil Family Vineyards (Agter-Paarl, Coastal Region, South Africa)\n• Perdeberg Cellar (Agter-Paarl, Coastal Region, South Africa)",
+      "reasons": [],
+      "warnings": [],
+      "elapsed_ms": 1934
+    },
+    {
+      "id": "W200-054",
+      "category": "subregion_discovery",
+      "output_source": "KOTLIN_DIRECT",
+      "status": "FAIL",
+      "core_location_or_discovery_ok": false,
+      "question": "List three wineries in Bannockburn, Central Otago, New Zealand.",
+      "actual_answer": "Here are 3 wineries in Central Otago, New Zealand. This is an unranked sample of the 81 listed, not the best ones and not a complete list.\n\n• Paddons Paddock Ltd - Winery (Central Otago, New Zealand)\n• Grey Ridge Vineyard (Central Otago, New Zealand)\n• Misha's Vineyard Tasting Room (Central Otago, New Zealand)",
+      "reasons": [
+        "Wineries outside requested source scope: Paddons Paddock Ltd - Winery; Grey Ridge Vineyard; Misha's Vineyard Tasting Room"
+      ],
+      "warnings": [],
+      "elapsed_ms": 1973
+    },
+    {
+      "id": "W200-055",
+      "category": "subregion_discovery",
+      "output_source": "KOTLIN_DIRECT",
+      "status": "PASS",
+      "core_location_or_discovery_ok": true,
+      "question": "List three wineries in Valle de Casablanca, Aconcagua, Chile.",
+      "actual_answer": "Here are 3 wineries in Valle de Casablanca, Aconcagua, Chile. This is an unranked sample of the 19 listed, not the best ones and not a complete list.\n\n• Desert King Chile S.A. (Valle de Casablanca, Aconcagua, Chile)\n• Emiliana organic winery. (Valle de Casablanca, Aconcagua, Chile)\n• Attilio & Mochi, passionate winemakers / Vina Tunquen Limitada (Valle de Casablanca, Aconcagua, Chile)",
+      "reasons": [],
+      "warnings": [],
+      "elapsed_ms": 1946
+    },
+    {
+      "id": "W200-056",
+      "category": "subregion_discovery",
+      "output_source": "KOTLIN_DIRECT",
+      "status": "FAIL",
+      "core_location_or_discovery_ok": false,
+      "question": "List three wineries in Carnuntum, Lower Austria, Austria.",
+      "actual_answer": "Here are 3 wineries in Lower Austria, Austria. This is an unranked sample of the 374 listed, not the best ones and not a complete list.\n\n• Weingut Schuster (Kamptal, Lower Austria, Austria)\n• Winery Oskar Hager (Kamptal, Lower Austria, Austria)\n• Weingut Hermann Moser (Kremstal, Lower Austria, Austria)",
+      "reasons": [
+        "Wineries outside requested source scope: Weingut Schuster; Winery Oskar Hager; Weingut Hermann Moser"
+      ],
+      "warnings": [],
+      "elapsed_ms": 2013
+    },
+    {
+      "id": "W200-057",
+      "category": "subregion_discovery",
+      "output_source": "KOTLIN_DIRECT",
+      "status": "PASS",
+      "core_location_or_discovery_ok": true,
+      "question": "List three wineries in Beamsville Bench, Ontario, Canada.",
+      "actual_answer": "Here are 3 wineries in Beamsville Bench, Ontario, Canada. This is an unranked sample of the 10 listed, not the best ones and not a complete list.\n\n• Cave Spring - Vineyard Tasting Room (Beamsville Bench, Ontario, Canada)\n• Domaine Le Clos Jordanne (Beamsville Bench, Ontario, Canada)\n• The Organized Crime Winery (Beamsville Bench, Ontario, Canada)",
+      "reasons": [],
+      "warnings": [],
+      "elapsed_ms": 1959
+    },
+    {
+      "id": "W200-058",
+      "category": "subregion_discovery",
+      "output_source": "KOTLIN_DIRECT",
+      "status": "FAIL",
+      "core_location_or_discovery_ok": false,
+      "question": "List three wineries in Corfu, Ionian Islands, Greece.",
+      "actual_answer": "Here are 3 wineries in Ionian Islands, Greece. This is an unranked sample of the 24 listed, not the best ones and not a complete list.\n\n• Callinico Winery museum (Verdea of Zakynthos, Ionian Islands, Greece)\n• ΟΙΝΟΠΟΙΕΙΟ VERTZAMO (Lefkada, Ionian Islands, Greece)\n• Grammenos, Spyridon, & Co. Ltd (Corfu, Ionian Islands, Greece)",
+      "reasons": [
+        "Wineries outside requested source scope: Callinico Winery museum; ΟΙΝΟΠΟΙΕΙΟ VERTZAMO"
+      ],
+      "warnings": [],
+      "elapsed_ms": 1941
+    },
+    {
+      "id": "W200-059",
+      "category": "subregion_discovery",
+      "output_source": "KOTLIN_DIRECT",
+      "status": "PASS",
+      "core_location_or_discovery_ok": true,
+      "question": "List three wineries in Akhmeta, Kakheti, Georgia.",
+      "actual_answer": "Here are 3 wineries in Akhmeta, Kakheti, Georgia. This is an unranked sample of the 5 listed, not the best ones and not a complete list.\n\n• Orovela Vinery (Akhmeta, Kakheti, Georgia)\n• Danieli Winery (Akhmeta, Kakheti, Georgia)\n• Akhmeta Wine House (Akhmeta, Kakheti, Georgia)",
+      "reasons": [],
+      "warnings": [],
+      "elapsed_ms": 1943
+    },
+    {
+      "id": "W200-060",
+      "category": "subregion_discovery",
+      "output_source": "KOTLIN_DIRECT",
+      "status": "PASS",
+      "core_location_or_discovery_ok": true,
+      "question": "List three wineries in Badacsony, Balaton, Hungary.",
+      "actual_answer": "Here are 3 wineries in Badacsony, Balaton, Hungary. This is an unranked sample of the 39 listed, not the best ones and not a complete list.\n\n• Nyári Pince (Badacsony, Balaton, Hungary)\n• Szent Antal Pince (Badacsony, Balaton, Hungary)\n• Borbély Családi Pincészet (Badacsony, Balaton, Hungary)",
+      "reasons": [],
+      "warnings": [],
+      "elapsed_ms": 1925
+    },
+    {
+      "id": "W200-061",
+      "category": "subregion_discovery",
+      "output_source": "KOTLIN_DIRECT",
+      "status": "FAIL",
+      "core_location_or_discovery_ok": false,
+      "question": "List three wineries in Bielersee, Three Lakes, Switzerland.",
+      "actual_answer": "Here are 3 wineries in Three Lakes, Switzerland. This is an unranked sample of the 70 listed, not the best ones and not a complete list.\n\n• Domaine Bouvet-Jabloir - Auvernier - Neuchâtel (Three Lakes, Switzerland)\n• Domaine de Montmollin (Three Lakes, Switzerland)\n• Domaine Hôpital de Soleure (Three Lakes, Switzerland)",
+      "reasons": [
+        "Wineries outside requested source scope: Domaine Bouvet-Jabloir - Auvernier - Neuchâtel; Domaine de Montmollin; Domaine Hôpital de Soleure"
+      ],
+      "warnings": [],
+      "elapsed_ms": 1937
+    },
+    {
+      "id": "W200-062",
+      "category": "subregion_discovery",
+      "output_source": "KOTLIN_DIRECT",
+      "status": "PASS",
+      "core_location_or_discovery_ok": true,
+      "question": "List three wineries in Sussex, England, United Kingdom.",
+      "actual_answer": "Here are 3 wineries in Sussex, England, United Kingdom. This is an unranked sample of the 50 listed, not the best ones and not a complete list.\n\n• Mount Harry Vineyard (Sussex, England, United Kingdom)\n• Nyetimber Manor Vineyard (Sussex, England, United Kingdom)\n• Shillinglee Vineyard (Sussex, England, United Kingdom)",
+      "reasons": [],
+      "warnings": [],
+      "elapsed_ms": 1952
+    },
+    {
+      "id": "W200-063",
+      "category": "subregion_discovery",
+      "output_source": "KOTLIN_DIRECT",
+      "status": "FAIL",
+      "core_location_or_discovery_ok": false,
+      "question": "List three wineries in Alpes de Haute Provence, Provence, France.",
+      "actual_answer": "Here are 3 wineries in Provence, France. This is an unranked sample of the 375 listed, not the best ones and not a complete list.\n\n• Giraud Serge (Pierrevert, Provence, France)\n• Domaine de Saint Ser (Côtes de Provence Sainte-Victoire, Provence, France)\n• Domaine Tropez (Maures, Provence, France)",
+      "reasons": [
+        "Wineries outside requested source scope: Giraud Serge; Domaine de Saint Ser; Domaine Tropez"
+      ],
+      "warnings": [],
+      "elapsed_ms": 1995
+    },
+    {
+      "id": "W200-064",
+      "category": "subregion_discovery",
+      "output_source": "KOTLIN_DIRECT",
+      "status": "PASS",
+      "core_location_or_discovery_ok": true,
+      "question": "List three wineries in Aglianico del Vulture, Basilicata, Italy.",
+      "actual_answer": "I do not have grape-specific winery data for Aglianico del Vulture.\n\nThe directory lists these wineries in Aglianico del Vulture, Basilicata, Italy. It does not say which grapes they make. This is an unranked sample of the 38 listed, not the best ones and not a complete list.\n\n• Aglianico del Vulture (Aglianico del Vulture, Basilicata, Italy)\n• Casa Vinicola D'Angelo (Aglianico del Vulture, Basilicata, Italy)\n• Solagna del Principe (Aglianico del Vulture, Basilicata, Italy)",
+      "reasons": [],
+      "warnings": [
+        "Unrequested grape explanation caused by a place/grape name collision."
+      ],
+      "elapsed_ms": 1954
+    },
+    {
+      "id": "W200-065",
+      "category": "subregion_discovery",
+      "output_source": "KOTLIN_DIRECT",
+      "status": "FAIL",
+      "core_location_or_discovery_ok": false,
+      "question": "List three wineries in Almansa, Castile-La Mancha, Spain.",
+      "actual_answer": "Here are 3 wineries in Castile-La Mancha, Spain. This is an unranked sample of the 123 listed, not the best ones and not a complete list.\n\n• Sociedad Cooperativa Nuestra Señora de la Estrella (Manchuela, Castile-La Mancha, Spain)\n• Vinícola de Castilla (La Mancha, Castile-La Mancha, Spain)\n• Bodega Señorío del Júcar (Manchuela, Castile-La Mancha, Spain)",
+      "reasons": [
+        "Wineries outside requested source scope: Sociedad Cooperativa Nuestra Señora de la Estrella; Vinícola de Castilla; Bodega Señorío del Júcar"
+      ],
+      "warnings": [],
+      "elapsed_ms": 1957
+    },
+    {
+      "id": "W200-066",
+      "category": "subregion_discovery",
+      "output_source": "KOTLIN_DIRECT",
+      "status": "PASS",
+      "core_location_or_discovery_ok": true,
+      "question": "List three wineries in Alexander Valley, California, United States.",
+      "actual_answer": "Here are 3 wineries in Alexander Valley, California, United States. This is an unranked sample of the 32 listed, not the best ones and not a complete list.\n\n• Blue Rock Winery (Alexander Valley, California, United States)\n• Trione Vineyards and Winery (Alexander Valley, California, United States)\n• Chalk Hill Vineyard (Alexander Valley, California, United States)",
+      "reasons": [],
+      "warnings": [],
+      "elapsed_ms": 1945
+    },
+    {
+      "id": "W200-067",
+      "category": "subregion_discovery",
+      "output_source": "KOTLIN_DIRECT",
+      "status": "FAIL",
+      "core_location_or_discovery_ok": false,
+      "question": "List three wineries in Albany, Western Australia, Australia.",
+      "actual_answer": "Here are 3 wineries in Western Australia, Australia. This is an unranked sample of the 209 listed, not the best ones and not a complete list.\n\n• Pemberley of Pemberton | By Appointment Only (Pemberton, Western Australia, Australia)\n• Stringybark Cottage Winery & Restaurant (Perth Hills, Western Australia, Australia)\n• Snake + Herring (Margaret River, Western Australia, Australia)",
+      "reasons": [
+        "Wineries outside requested source scope: Pemberley of Pemberton | By Appointment Only; Stringybark Cottage Winery & Restaurant; Snake + Herring"
+      ],
+      "warnings": [],
+      "elapsed_ms": 1988
+    },
+    {
+      "id": "W200-068",
+      "category": "subregion_discovery",
+      "output_source": "KOTLIN_DIRECT",
+      "status": "PASS",
+      "core_location_or_discovery_ok": true,
+      "question": "List three wineries in 25 de Mayo, San Juan, Argentina.",
+      "actual_answer": "Here are 3 wineries in 25 de Mayo, San Juan, Argentina. This is an unranked sample of the 3 listed, not the best ones and not a complete list.\n\n• BODEGAS Y VIÑEDOS POTENZONI LTDA. (25 de Mayo, San Juan, Argentina)\n• Bodega Licciardi (25 de Mayo, San Juan, Argentina)\n• Frutos dorados (25 de Mayo, San Juan, Argentina)",
+      "reasons": [],
+      "warnings": [],
+      "elapsed_ms": 1930
+    },
+    {
+      "id": "W200-069",
+      "category": "subregion_discovery",
+      "output_source": "KOTLIN_DIRECT",
+      "status": "FAIL",
+      "core_location_or_discovery_ok": false,
+      "question": "List three wineries in Ashton, Breede River Valley, South Africa.",
+      "actual_answer": "Here are 3 wineries in Breede River Valley, South Africa. This is an unranked sample of the 94 listed, not the best ones and not a complete list.\n\n• Graham Beck Estate (Goree, Breede River Valley, South Africa)\n• Viljoensdrift (Goudmyn, Breede River Valley, South Africa)\n• Du Preez Estate (Goudini, Breede River Valley, South Africa)",
+      "reasons": [
+        "Wineries outside requested source scope: Graham Beck Estate; Viljoensdrift; Du Preez Estate"
+      ],
+      "warnings": [],
+      "elapsed_ms": 1957
+    },
+    {
+      "id": "W200-070",
+      "category": "subregion_discovery",
+      "output_source": "KOTLIN_DIRECT",
+      "status": "FAIL",
+      "core_location_or_discovery_ok": false,
+      "question": "List three wineries in Central Hawke's Bay, Hawke's Bay, New Zealand.",
+      "actual_answer": "Here are 3 wineries in Hawke's Bay, New Zealand. This is an unranked sample of the 42 listed, not the best ones and not a complete list.\n\n• Redmetal Vineyards (Hawke's Bay, New Zealand)\n• Radburnd Cellars (Hawke's Bay, New Zealand)\n• Tironui Estate (Hawke's Bay, New Zealand)",
+      "reasons": [
+        "Wineries outside requested source scope: Redmetal Vineyards; Radburnd Cellars; Tironui Estate"
+      ],
+      "warnings": [],
+      "elapsed_ms": 1967
+    },
+    {
+      "id": "W200-071",
+      "category": "direct_region_browse",
+      "output_source": "DIRECTORY_BROWSE",
+      "status": "PASS",
+      "core_location_or_discovery_ok": true,
+      "question": "In the directory for Alsace, France, which three wineries are listed directly under the region rather than under a sub-region?",
+      "actual_answer": "Achillée\nAimé Stentz\nAlbert HERTZ Wines",
+      "reasons": [],
+      "warnings": [],
+      "elapsed_ms": 21
+    },
+    {
+      "id": "W200-072",
+      "category": "direct_region_browse",
+      "output_source": "DIRECTORY_BROWSE",
+      "status": "PASS",
+      "core_location_or_discovery_ok": true,
+      "question": "In the directory for Basilicata, Italy, which three wineries are listed directly under the region rather than under a sub-region?",
+      "actual_answer": "Alte Vigne della Val Camastra\nAzienda Vinicola Gioia al negro\nCantina Giorni",
+      "reasons": [],
+      "warnings": [],
+      "elapsed_ms": 8
+    },
+    {
+      "id": "W200-073",
+      "category": "direct_region_browse",
+      "output_source": "DIRECTORY_BROWSE",
+      "status": "PASS",
+      "core_location_or_discovery_ok": true,
+      "question": "In the directory for Catalonia, Spain, which three wineries are listed directly under the region rather than under a sub-region?",
+      "actual_answer": "Bodega Maestrazgo\nBODEGAS TOTÓ MARQUÉS\nCeller Vega Aixalà",
+      "reasons": [],
+      "warnings": [],
+      "elapsed_ms": 8
+    },
+    {
+      "id": "W200-074",
+      "category": "direct_region_browse",
+      "output_source": "DIRECTORY_BROWSE",
+      "status": "PASS",
+      "core_location_or_discovery_ok": true,
+      "question": "In the directory for Puget Sound, United States, which three wineries are listed directly under the region rather than under a sub-region?",
+      "actual_answer": "Blooms Winery on Whidbey\nComforts of Whidbey Winery and B&B\nOtt & Hunter Wines",
+      "reasons": [],
+      "warnings": [],
+      "elapsed_ms": 2
+    },
+    {
+      "id": "W200-075",
+      "category": "direct_region_browse",
+      "output_source": "DIRECTORY_BROWSE",
+      "status": "PASS",
+      "core_location_or_discovery_ok": true,
+      "question": "In the directory for Geelong, Australia, which three wineries are listed directly under the region rather than under a sub-region?",
+      "actual_answer": "Barrgowan Vineyard\nCurlewis Winery\nJack Rabbit",
+      "reasons": [],
+      "warnings": [],
+      "elapsed_ms": 2
+    },
+    {
+      "id": "W200-076",
+      "category": "direct_region_browse",
+      "output_source": "DIRECTORY_BROWSE",
+      "status": "PASS",
+      "core_location_or_discovery_ok": true,
+      "question": "In the directory for Catamarca, Argentina, which three wineries are listed directly under the region rather than under a sub-region?",
+      "actual_answer": "Bodega Boutique Casa De Santa Rosa\nBodega LA INDOMITA\nBodega Michango",
+      "reasons": [],
+      "warnings": [],
+      "elapsed_ms": 2
+    },
+    {
+      "id": "W200-077",
+      "category": "direct_region_browse",
+      "output_source": "DIRECTORY_BROWSE",
+      "status": "PASS",
+      "core_location_or_discovery_ok": true,
+      "question": "In the directory for Cape South Coast, South Africa, which three wineries are listed directly under the region rather than under a sub-region?",
+      "actual_answer": "Baleia Wines & Olive oil\nCorner Emporium Winery And Deli\nElandskloof",
+      "reasons": [],
+      "warnings": [],
+      "elapsed_ms": 2
+    },
+    {
+      "id": "W200-078",
+      "category": "direct_region_browse",
+      "output_source": "DIRECTORY_BROWSE",
+      "status": "PASS",
+      "core_location_or_discovery_ok": true,
+      "question": "In the directory for Alentejo, Portugal, which three wineries are listed directly under the region rather than under a sub-region?",
+      "actual_answer": "Adega Cooperativa de Redondo\nAdega Cooperativa de Vidigueira, Cuba e Alvito, C.R.L.\nAdega do Monte Branco",
+      "reasons": [],
+      "warnings": [],
+      "elapsed_ms": 1
+    },
+    {
+      "id": "W200-079",
+      "category": "direct_region_browse",
+      "output_source": "DIRECTORY_BROWSE",
+      "status": "PASS",
+      "core_location_or_discovery_ok": true,
+      "question": "In the directory for Ahrtaler, Germany, which three wineries are listed directly under the region rather than under a sub-region?",
+      "actual_answer": "A. und U. Schneider\nAhr (wine-growing region)\nAhrweiler Winzer eG Club",
+      "reasons": [],
+      "warnings": [],
+      "elapsed_ms": 2
+    },
+    {
+      "id": "W200-080",
+      "category": "direct_region_browse",
+      "output_source": "DIRECTORY_BROWSE",
+      "status": "PASS",
+      "core_location_or_discovery_ok": true,
+      "question": "In the directory for Auckland, New Zealand, which three wineries are listed directly under the region rather than under a sub-region?",
+      "actual_answer": "Awhitu Wines\nBabich Wines New Zealand\nCliff Edge Wines",
+      "reasons": [],
+      "warnings": [],
+      "elapsed_ms": 3
+    },
+    {
+      "id": "W200-081",
+      "category": "direct_region_browse",
+      "output_source": "DIRECTORY_BROWSE",
+      "status": "PASS",
+      "core_location_or_discovery_ok": true,
+      "question": "In the directory for Weinland, Austria, which three wineries are listed directly under the region rather than under a sub-region?",
+      "actual_answer": "mayersistas\nWeinbau H.P. Harrer\nWeingut Haider Emmerich & Christian",
+      "reasons": [],
+      "warnings": [],
+      "elapsed_ms": 2
+    },
+    {
+      "id": "W200-082",
+      "category": "direct_region_browse",
+      "output_source": "DIRECTORY_BROWSE",
+      "status": "PASS",
+      "core_location_or_discovery_ok": true,
+      "question": "In the directory for Quebec, Canada, which three wineries are listed directly under the region rather than under a sub-region?",
+      "actual_answer": "Château Ste-Agnès\nClos de l'Orme Blanc\nClos Lambert Inc",
+      "reasons": [],
+      "warnings": [],
+      "elapsed_ms": 4
+    },
+    {
+      "id": "W200-083",
+      "category": "direct_region_browse",
+      "output_source": "DIRECTORY_BROWSE",
+      "status": "PASS",
+      "core_location_or_discovery_ok": true,
+      "question": "In the directory for Aegean Islands, Greece, which three wineries are listed directly under the region rather than under a sub-region?",
+      "actual_answer": "Afianes Wines\nAlexandris Family Winery\nAnastasia Estate",
+      "reasons": [],
+      "warnings": [],
+      "elapsed_ms": 2
+    },
+    {
+      "id": "W200-084",
+      "category": "direct_region_browse",
+      "output_source": "DIRECTORY_BROWSE",
+      "status": "PASS",
+      "core_location_or_discovery_ok": true,
+      "question": "In the directory for Georgian Viticulture Zone, Georgia, which three wineries are listed directly under the region rather than under a sub-region?",
+      "actual_answer": "Adjarian Wine House\nArchil Guniavas Marani\nBantle's Wines",
+      "reasons": [],
+      "warnings": [],
+      "elapsed_ms": 15
+    },
+    {
+      "id": "W200-085",
+      "category": "direct_region_browse",
+      "output_source": "DIRECTORY_BROWSE",
+      "status": "PASS",
+      "core_location_or_discovery_ok": true,
+      "question": "In the directory for Aiud, Romania, which three wineries are listed directly under the region rather than under a sub-region?",
+      "actual_answer": "Boratok SRL\nCRAMA ION\nDomeniul Ciumbrud",
+      "reasons": [],
+      "warnings": [],
+      "elapsed_ms": 2
+    },
+    {
+      "id": "W200-086",
+      "category": "direct_region_browse",
+      "output_source": "DIRECTORY_BROWSE",
+      "status": "PASS",
+      "core_location_or_discovery_ok": true,
+      "question": "In the directory for Duna-Tisza-közi, Hungary, which three wineries are listed directly under the region rather than under a sub-region?",
+      "actual_answer": "Fejér Családi Pince\nÓhegy Borház\nPannon Daru Kft.",
+      "reasons": [],
+      "warnings": [],
+      "elapsed_ms": 2
+    },
+    {
+      "id": "W200-087",
+      "category": "direct_region_browse",
+      "output_source": "DIRECTORY_BROWSE",
+      "status": "PASS",
+      "core_location_or_discovery_ok": true,
+      "question": "In the directory for Genève, Switzerland, which three wineries are listed directly under the region rather than under a sub-region?",
+      "actual_answer": "Cabane du Fiez (Domaine du Chambet)\nCave des Chevalières\nCave Les Coudrays",
+      "reasons": [],
+      "warnings": [],
+      "elapsed_ms": 2
+    },
+    {
+      "id": "W200-088",
+      "category": "direct_region_browse",
+      "output_source": "DIRECTORY_BROWSE",
+      "status": "PASS",
+      "core_location_or_discovery_ok": true,
+      "question": "In the directory for Aguascalientes, Mexico, which three wineries are listed directly under the region rather than under a sub-region?",
+      "actual_answer": "Acosta hnos.\nBodega La Coronita\nBodega Lala altek",
+      "reasons": [],
+      "warnings": [],
+      "elapsed_ms": 2
+    },
+    {
+      "id": "W200-089",
+      "category": "direct_region_browse",
+      "output_source": "DIRECTORY_BROWSE",
+      "status": "PASS",
+      "core_location_or_discovery_ok": true,
+      "question": "In the directory for Mendoza, Argentina, which three wineries are listed directly under the region rather than under a sub-region?",
+      "actual_answer": "Alta Vista Wines\nAltieri Family Winery - Vinorum\nANAIA WINES",
+      "reasons": [],
+      "warnings": [],
+      "elapsed_ms": 2
+    },
+    {
+      "id": "W200-090",
+      "category": "direct_region_browse",
+      "output_source": "DIRECTORY_BROWSE",
+      "status": "PASS",
+      "core_location_or_discovery_ok": true,
+      "question": "In the directory for Jujuy, Argentina, which three wineries are listed directly under the region rather than under a sub-region?",
+      "actual_answer": "Antropo Wines\nBodega Chalala\nBodega El Molle Vinos de Jujuy",
+      "reasons": [],
+      "warnings": [],
+      "elapsed_ms": 2
+    },
+    {
+      "id": "W200-091",
+      "category": "full_location",
+      "output_source": "KOTLIN_LOOKUP_REFUSAL",
+      "status": "PASS",
+      "core_location_or_discovery_ok": true,
+      "question": "Where is domaine lou gaillot located?",
+      "actual_answer": "domaine lou gaillot is in Agenais, South West France, France.",
+      "reasons": [],
+      "warnings": [],
+      "elapsed_ms": 1969
+    },
+    {
+      "id": "W200-092",
+      "category": "full_location",
+      "output_source": "KOTLIN_LOOKUP_REFUSAL",
+      "status": "PASS",
+      "core_location_or_discovery_ok": true,
+      "question": "Where is Az. Agr. Torre del Pagus located?",
+      "actual_answer": "Az. Agr. Torre del Pagus is in Aglianico del Taburno, Campania, Italy.",
+      "reasons": [],
+      "warnings": [],
+      "elapsed_ms": 1938
+    },
+    {
+      "id": "W200-093",
+      "category": "full_location",
+      "output_source": "KOTLIN_LOOKUP_REFUSAL",
+      "status": "PASS",
+      "core_location_or_discovery_ok": true,
+      "question": "Where is BERNARDINO SEGURA, S.L.U located?",
+      "actual_answer": "BERNARDINO SEGURA, S.L.U is in Alicante, Valencian Community, Spain.",
+      "reasons": [],
+      "warnings": [],
+      "elapsed_ms": 1943
+    },
+    {
+      "id": "W200-094",
+      "category": "full_location",
+      "output_source": "KOTLIN_LOOKUP_REFUSAL",
+      "status": "FAIL",
+      "core_location_or_discovery_ok": true,
+      "question": "Where is Adelaida Vineyards and Winery located?",
+      "actual_answer": "Adelaida Vineyards and Winery is in Adelaida District, California, United States, not adelaida. Would you like to see some reviews for it?",
+      "reasons": [
+        "Spurious correction: says “not adelaida” although the user supplied no wrong location."
+      ],
+      "warnings": [],
+      "elapsed_ms": 2809
+    },
+    {
+      "id": "W200-095",
+      "category": "full_location",
+      "output_source": "KOTLIN_LOOKUP_REFUSAL",
+      "status": "PASS",
+      "core_location_or_discovery_ok": true,
+      "question": "Where is Anvers Wines located?",
+      "actual_answer": "Anvers Wines is in Adelaide Hills, South Australia, Australia.",
+      "reasons": [],
+      "warnings": [],
+      "elapsed_ms": 1938
+    },
+    {
+      "id": "W200-096",
+      "category": "full_location",
+      "output_source": "KOTLIN_LOOKUP_REFUSAL",
+      "status": "PASS",
+      "core_location_or_discovery_ok": true,
+      "question": "Where is Bodega Bubica located?",
+      "actual_answer": "Bodega Bubica is in 9 de Julio, San Juan, Argentina.",
+      "reasons": [],
+      "warnings": [],
+      "elapsed_ms": 1933
+    },
+    {
+      "id": "W200-097",
+      "category": "full_location",
+      "output_source": "KOTLIN_DIRECT",
+      "status": "FAIL",
+      "core_location_or_discovery_ok": false,
+      "question": "Where is Black Pearl Wines located?",
+      "actual_answer": "Here are 2 wines from Black Pearl (South Africa) in the reviews. This is an unranked sample of the 2 listed, not the best ones and not a complete list.\n\n• Black Pearl 2005 Oro Red (Paarl) (Red Blend; Paarl, South Africa; 87 points; Medium-Bodied, Moderate tannin, Crisp acidity)\n  \"A lush nose of dark fruit and pepper leads to juicy but balanced flavors of berry, spice and a touch of smoke in this mouthfilling red. Balanced acidity, good s…\"\n\n• Black Pearl 2008 Oro Cabernet Sauvignon-Shiraz (Paarl) (Cabernet Sauvignon-Shiraz; Paarl, South Africa; 89 points; Full-Bodied, Smooth tannin, Crisp acidity)\n  \"The '08 Oro is Cab dominant while the '07 favored Shiraz, a difference that seems to be an improvement. Rich and concentrated with lovely dark plum, cassis and…\"",
+      "reasons": [
+        "Missing or incorrect requested directory location.",
+        "Lists wine reviews rather than the requested winery location."
+      ],
+      "warnings": [],
+      "elapsed_ms": 1968
+    },
+    {
+      "id": "W200-098",
+      "category": "full_location",
+      "output_source": "KOTLIN_LOOKUP_REFUSAL",
+      "status": "PASS",
+      "core_location_or_discovery_ok": true,
+      "question": "Where is Akarua Winery & Cellar Door located?",
+      "actual_answer": "Akarua Winery & Cellar Door is in Bannockburn, Central Otago, New Zealand.",
+      "reasons": [],
+      "warnings": [],
+      "elapsed_ms": 1944
+    },
+    {
+      "id": "W200-099",
+      "category": "full_location",
+      "output_source": "KOTLIN_LOOKUP_REFUSAL",
+      "status": "PASS",
+      "core_location_or_discovery_ok": true,
+      "question": "Where is Bodegas RE located?",
+      "actual_answer": "Bodegas RE is in Valle de Casablanca, Aconcagua, Chile.",
+      "reasons": [],
+      "warnings": [],
+      "elapsed_ms": 1970
+    },
+    {
+      "id": "W200-100",
+      "category": "full_location",
+      "output_source": "KOTLIN_LOOKUP_REFUSAL",
+      "status": "PASS",
+      "core_location_or_discovery_ok": true,
+      "question": "Where is 20er Schulz Weingut located?",
+      "actual_answer": "20er Schulz Weingut is in Carnuntum, Lower Austria, Austria.",
+      "reasons": [],
+      "warnings": [],
+      "elapsed_ms": 1947
+    },
+    {
+      "id": "W200-101",
+      "category": "full_location",
+      "output_source": "KOTLIN_LOOKUP_REFUSAL",
+      "status": "PASS",
+      "core_location_or_discovery_ok": true,
+      "question": "Where is Domaine Le Clos Jordanne located?",
+      "actual_answer": "Domaine Le Clos Jordanne is in Beamsville Bench, Ontario, Canada.",
+      "reasons": [],
+      "warnings": [],
+      "elapsed_ms": 1943
+    },
+    {
+      "id": "W200-102",
+      "category": "full_location",
+      "output_source": "KOTLIN_LOOKUP_REFUSAL",
+      "status": "FAIL",
+      "core_location_or_discovery_ok": false,
+      "question": "Where is Αριούσιος Οινοποιείο located?",
+      "actual_answer": "I'm sorry, I do not have that information.",
+      "reasons": [
+        "Missing or incorrect requested directory location.",
+        "Refuses a winery present in the directory (Greek-script name)."
+      ],
+      "warnings": [],
+      "elapsed_ms": 1951
+    },
+    {
+      "id": "W200-103",
+      "category": "full_location",
+      "output_source": "KOTLIN_LOOKUP_REFUSAL",
+      "status": "PASS",
+      "core_location_or_discovery_ok": true,
+      "question": "Where is Chateau Zegaani located?",
+      "actual_answer": "Chateau Zegaani is in Akhasheni, Kakheti, Georgia.",
+      "reasons": [],
+      "warnings": [],
+      "elapsed_ms": 1936
+    },
+    {
+      "id": "W200-104",
+      "category": "full_location",
+      "output_source": "KOTLIN_LOOKUP_REFUSAL",
+      "status": "PASS",
+      "core_location_or_discovery_ok": true,
+      "question": "Where is A Sellyei Család Kézműves Borászata located?",
+      "actual_answer": "A Sellyei Család Kézműves Borászata is in Badacsony, Balaton, Hungary.",
+      "reasons": [],
+      "warnings": [],
+      "elapsed_ms": 1955
+    },
+    {
+      "id": "W200-105",
+      "category": "full_location",
+      "output_source": "KOTLIN_LOOKUP_REFUSAL",
+      "status": "PASS",
+      "core_location_or_discovery_ok": true,
+      "question": "Where is Domaine du Schlossberg SA located?",
+      "actual_answer": "Domaine du Schlossberg SA is in Bielersee, Three Lakes, Switzerland.",
+      "reasons": [],
+      "warnings": [],
+      "elapsed_ms": 1952
+    },
+    {
+      "id": "W200-106",
+      "category": "full_location",
+      "output_source": "KOTLIN_LOOKUP_REFUSAL",
+      "status": "PASS",
+      "core_location_or_discovery_ok": true,
+      "question": "Where is Camel Valley located?",
+      "actual_answer": "Camel Valley is in Darnibole, England, United Kingdom.",
+      "reasons": [],
+      "warnings": [],
+      "elapsed_ms": 1949
+    },
+    {
+      "id": "W200-107",
+      "category": "full_location",
+      "output_source": "KOTLIN_LOOKUP_REFUSAL",
+      "status": "PASS",
+      "core_location_or_discovery_ok": true,
+      "question": "Where is Bodega y Viñedos La Milagrosa located?",
+      "actual_answer": "Bodega y Viñedos La Milagrosa is in 9 de Julio, San Juan, Argentina.",
+      "reasons": [],
+      "warnings": [],
+      "elapsed_ms": 1950
+    },
+    {
+      "id": "W200-108",
+      "category": "full_location",
+      "output_source": "KOTLIN_LOOKUP_REFUSAL",
+      "status": "FAIL",
+      "core_location_or_discovery_ok": true,
+      "question": "Where is Vino Higinio-Bodega Tierra Adentro located?",
+      "actual_answer": "Vino Higinio-Bodega Tierra Adentro is in 9 de Julio, San Juan, Argentina, not tierra.",
+      "reasons": [
+        "Spurious correction: reads Tierra inside the winery name as a wrong place."
+      ],
+      "warnings": [],
+      "elapsed_ms": 1981
+    },
+    {
+      "id": "W200-109",
+      "category": "full_location",
+      "output_source": "KOTLIN_LOOKUP_REFUSAL",
+      "status": "PASS",
+      "core_location_or_discovery_ok": true,
+      "question": "Where is Bodega Licciardi located?",
+      "actual_answer": "Bodega Licciardi is in 25 de Mayo, San Juan, Argentina.",
+      "reasons": [],
+      "warnings": [],
+      "elapsed_ms": 1951
+    },
+    {
+      "id": "W200-110",
+      "category": "full_location",
+      "output_source": "KOTLIN_LOOKUP_REFUSAL",
+      "status": "PASS",
+      "core_location_or_discovery_ok": true,
+      "question": "Where is BODEGAS Y VIÑEDOS POTENZONI LTDA. located?",
+      "actual_answer": "BODEGAS Y VIÑEDOS POTENZONI LTDA. is in 25 de Mayo, San Juan, Argentina.",
+      "reasons": [],
+      "warnings": [],
+      "elapsed_ms": 1943
+    },
+    {
+      "id": "W200-111",
+      "category": "full_location",
+      "output_source": "KOTLIN_LOOKUP_REFUSAL",
+      "status": "PASS",
+      "core_location_or_discovery_ok": true,
+      "question": "Where is Frutos dorados located?",
+      "actual_answer": "Frutos dorados is in 25 de Mayo, San Juan, Argentina.",
+      "reasons": [],
+      "warnings": [],
+      "elapsed_ms": 1921
+    },
+    {
+      "id": "W200-112",
+      "category": "full_location",
+      "output_source": "KOTLIN_LOOKUP_REFUSAL",
+      "status": "PASS",
+      "core_location_or_discovery_ok": true,
+      "question": "Where is Casa Vinicola El Milagro located?",
+      "actual_answer": "Casa Vinicola El Milagro is in Albardón, San Juan, Argentina.",
+      "reasons": [],
+      "warnings": [],
+      "elapsed_ms": 1928
+    },
+    {
+      "id": "W200-113",
+      "category": "full_location",
+      "output_source": "KOTLIN_LOOKUP_REFUSAL",
+      "status": "PASS",
+      "core_location_or_discovery_ok": true,
+      "question": "Where is Cooperativa Albardon Ltda located?",
+      "actual_answer": "Cooperativa Albardon Ltda is in Albardón, San Juan, Argentina.",
+      "reasons": [],
+      "warnings": [],
+      "elapsed_ms": 1948
+    },
+    {
+      "id": "W200-114",
+      "category": "full_location",
+      "output_source": "KOTLIN_LOOKUP_REFUSAL",
+      "status": "PASS",
+      "core_location_or_discovery_ok": true,
+      "question": "Where is Bodega Del Fin del Mundo located?",
+      "actual_answer": "Bodega Del Fin del Mundo is in Añelo, Neuquén, Argentina.",
+      "reasons": [],
+      "warnings": [],
+      "elapsed_ms": 1961
+    },
+    {
+      "id": "W200-115",
+      "category": "full_location",
+      "output_source": "KOTLIN_LOOKUP_REFUSAL",
+      "status": "PASS",
+      "core_location_or_discovery_ok": true,
+      "question": "Where is Bodega Familia Schroeder located?",
+      "actual_answer": "Bodega Familia Schroeder is in Añelo, Neuquén, Argentina.",
+      "reasons": [],
+      "warnings": [],
+      "elapsed_ms": 1965
+    },
+    {
+      "id": "W200-116",
+      "category": "location_without_subregion",
+      "output_source": "KOTLIN_LOOKUP_REFUSAL",
+      "status": "FAIL",
+      "core_location_or_discovery_ok": true,
+      "question": "Which country and region is Cave Vinicole de Cleebourg in, and is a sub-region recorded?",
+      "actual_answer": "Cave Vinicole de Cleebourg is in Alsace, France.",
+      "reasons": [
+        "Does not answer whether a sub-region is recorded (expected: not recorded)."
+      ],
+      "warnings": [],
+      "elapsed_ms": 1958
+    },
+    {
+      "id": "W200-117",
+      "category": "location_without_subregion",
+      "output_source": "KOTLIN_LOOKUP_REFUSAL",
+      "status": "FAIL",
+      "core_location_or_discovery_ok": true,
+      "question": "Which country and region is Musciora Bottega e Vineria in, and is a sub-region recorded?",
+      "actual_answer": "Musciora Bottega e Vineria is in Alghero, Italy.",
+      "reasons": [
+        "Does not answer whether a sub-region is recorded (expected: not recorded)."
+      ],
+      "warnings": [],
+      "elapsed_ms": 1962
+    },
+    {
+      "id": "W200-118",
+      "category": "location_without_subregion",
+      "output_source": "KOTLIN_LOOKUP_REFUSAL",
+      "status": "FAIL",
+      "core_location_or_discovery_ok": true,
+      "question": "Which country and region is Bodega Maestrazgo in, and is a sub-region recorded?",
+      "actual_answer": "Bodega Maestrazgo is in Catalonia, Spain.",
+      "reasons": [
+        "Does not answer whether a sub-region is recorded (expected: not recorded)."
+      ],
+      "warnings": [],
+      "elapsed_ms": 1967
+    },
+    {
+      "id": "W200-119",
+      "category": "location_without_subregion",
+      "output_source": "KOTLIN_LOOKUP_REFUSAL",
+      "status": "FAIL",
+      "core_location_or_discovery_ok": true,
+      "question": "Which country and region is Blooms Winery on Whidbey in, and is a sub-region recorded?",
+      "actual_answer": "Blooms Winery on Whidbey is in Puget Sound, United States.",
+      "reasons": [
+        "Does not answer whether a sub-region is recorded (expected: not recorded)."
+      ],
+      "warnings": [],
+      "elapsed_ms": 1952
+    },
+    {
+      "id": "W200-120",
+      "category": "location_without_subregion",
+      "output_source": "KOTLIN_LOOKUP_REFUSAL",
+      "status": "FAIL",
+      "core_location_or_discovery_ok": true,
+      "question": "Which country and region is Bangor Vineyard Shed in, and is a sub-region recorded?",
+      "actual_answer": "Bangor Vineyard Shed is in East Coast, Australia.",
+      "reasons": [
+        "Does not answer whether a sub-region is recorded (expected: not recorded)."
+      ],
+      "warnings": [],
+      "elapsed_ms": 1921
+    },
+    {
+      "id": "W200-121",
+      "category": "location_without_subregion",
+      "output_source": "KOTLIN_LOOKUP_REFUSAL",
+      "status": "FAIL",
+      "core_location_or_discovery_ok": true,
+      "question": "Which country and region is Bodega LA INDOMITA in, and is a sub-region recorded?",
+      "actual_answer": "Bodega LA INDOMITA is in Catamarca, Argentina.",
+      "reasons": [
+        "Does not answer whether a sub-region is recorded (expected: not recorded)."
+      ],
+      "warnings": [],
+      "elapsed_ms": 1938
+    },
+    {
+      "id": "W200-122",
+      "category": "location_without_subregion",
+      "output_source": "KOTLIN_LOOKUP_REFUSAL",
+      "status": "FAIL",
+      "core_location_or_discovery_ok": true,
+      "question": "Which country and region is Baleia Wines & Olive oil in, and is a sub-region recorded?",
+      "actual_answer": "Baleia Wines & Olive oil is in Cape South Coast, South Africa.",
+      "reasons": [
+        "Does not answer whether a sub-region is recorded (expected: not recorded)."
+      ],
+      "warnings": [],
+      "elapsed_ms": 1953
+    },
+    {
+      "id": "W200-123",
+      "category": "location_without_subregion",
+      "output_source": "KOTLIN_LOOKUP_REFUSAL",
+      "status": "FAIL",
+      "core_location_or_discovery_ok": true,
+      "question": "Which country and region is Casa Santa Vitória in, and is a sub-region recorded?",
+      "actual_answer": "Casa Santa Vitória is in Alentejo, Portugal.",
+      "reasons": [
+        "Does not answer whether a sub-region is recorded (expected: not recorded)."
+      ],
+      "warnings": [],
+      "elapsed_ms": 1929
+    },
+    {
+      "id": "W200-124",
+      "category": "location_without_subregion",
+      "output_source": "KOTLIN_LOOKUP_REFUSAL",
+      "status": "FAIL",
+      "core_location_or_discovery_ok": true,
+      "question": "Which country and region is A. und U. Schneider in, and is a sub-region recorded?",
+      "actual_answer": "A. und U. Schneider is in Ahrtaler, Germany.",
+      "reasons": [
+        "Does not answer whether a sub-region is recorded (expected: not recorded)."
+      ],
+      "warnings": [],
+      "elapsed_ms": 1934
+    },
+    {
+      "id": "W200-125",
+      "category": "location_without_subregion",
+      "output_source": "KOTLIN_LOOKUP_REFUSAL",
+      "status": "FAIL",
+      "core_location_or_discovery_ok": true,
+      "question": "Which country and region is Awhitu Wines in, and is a sub-region recorded?",
+      "actual_answer": "Awhitu Wines is in Auckland, New Zealand.",
+      "reasons": [
+        "Does not answer whether a sub-region is recorded (expected: not recorded)."
+      ],
+      "warnings": [],
+      "elapsed_ms": 1943
+    },
+    {
+      "id": "W200-126",
+      "category": "location_without_subregion",
+      "output_source": "KOTLIN_LOOKUP_REFUSAL",
+      "status": "FAIL",
+      "core_location_or_discovery_ok": true,
+      "question": "Which country and region is Viña Lomas De Chudal in, and is a sub-region recorded?",
+      "actual_answer": "Viña Lomas De Chudal is in Southern Region, Chile.",
+      "reasons": [
+        "Does not answer whether a sub-region is recorded (expected: not recorded)."
+      ],
+      "warnings": [],
+      "elapsed_ms": 1939
+    },
+    {
+      "id": "W200-127",
+      "category": "location_without_subregion",
+      "output_source": "KOTLIN_LOOKUP_REFUSAL",
+      "status": "FAIL",
+      "core_location_or_discovery_ok": true,
+      "question": "Which country and region is Weinbau H.P. Harrer in, and is a sub-region recorded?",
+      "actual_answer": "Weinbau H.P. Harrer is in Weinland, Austria.",
+      "reasons": [
+        "Does not answer whether a sub-region is recorded (expected: not recorded)."
+      ],
+      "warnings": [],
+      "elapsed_ms": 1945
+    },
+    {
+      "id": "W200-128",
+      "category": "location_without_subregion",
+      "output_source": "KOTLIN_LOOKUP_REFUSAL",
+      "status": "FAIL",
+      "core_location_or_discovery_ok": false,
+      "question": "Which country and region is California Cult Classics in, and is a sub-region recorded?",
+      "actual_answer": "California Cult Classics is in Fraser Valley, British Columbia, Canada, not California.",
+      "reasons": [
+        "Does not answer whether a sub-region is recorded (expected: not recorded).",
+        "Returns a different geographic hierarchy and a false California correction; also omits whether a sub-region is recorded."
+      ],
+      "warnings": [],
+      "elapsed_ms": 1962
+    },
+    {
+      "id": "W200-129",
+      "category": "location_without_subregion",
+      "output_source": "KOTLIN_LOOKUP_REFUSAL",
+      "status": "FAIL",
+      "core_location_or_discovery_ok": true,
+      "question": "Which country and region is Afianes Wines in, and is a sub-region recorded?",
+      "actual_answer": "Afianes Wines is in Aegean Islands, Greece.",
+      "reasons": [
+        "Does not answer whether a sub-region is recorded (expected: not recorded)."
+      ],
+      "warnings": [],
+      "elapsed_ms": 1927
+    },
+    {
+      "id": "W200-130",
+      "category": "location_without_subregion",
+      "output_source": "KOTLIN_LOOKUP_REFUSAL",
+      "status": "FAIL",
+      "core_location_or_discovery_ok": true,
+      "question": "Which country and region is Adjarian Wine House in, and is a sub-region recorded?",
+      "actual_answer": "Adjarian Wine House is in Georgian Viticulture Zone, Georgia.",
+      "reasons": [
+        "Does not answer whether a sub-region is recorded (expected: not recorded)."
+      ],
+      "warnings": [],
+      "elapsed_ms": 1961
+    },
+    {
+      "id": "W200-131",
+      "category": "location_without_subregion",
+      "output_source": "KOTLIN_LOOKUP_REFUSAL",
+      "status": "FAIL",
+      "core_location_or_discovery_ok": true,
+      "question": "Which country and region is Boratok SRL in, and is a sub-region recorded?",
+      "actual_answer": "Boratok SRL is in Aiud, Romania.",
+      "reasons": [
+        "Does not answer whether a sub-region is recorded (expected: not recorded)."
+      ],
+      "warnings": [],
+      "elapsed_ms": 1945
+    },
+    {
+      "id": "W200-132",
+      "category": "location_without_subregion",
+      "output_source": "KOTLIN_LOOKUP_REFUSAL",
+      "status": "FAIL",
+      "core_location_or_discovery_ok": true,
+      "question": "Which country and region is Kovács Pince Tab in, and is a sub-region recorded?",
+      "actual_answer": "Kovács Pince Tab is in Balaton, Hungary.",
+      "reasons": [
+        "Does not answer whether a sub-region is recorded (expected: not recorded)."
+      ],
+      "warnings": [],
+      "elapsed_ms": 1942
+    },
+    {
+      "id": "W200-133",
+      "category": "location_without_subregion",
+      "output_source": "KOTLIN_LOOKUP_REFUSAL",
+      "status": "FAIL",
+      "core_location_or_discovery_ok": true,
+      "question": "Which country and region is Cave des Chevalières in, and is a sub-region recorded?",
+      "actual_answer": "Cave des Chevalières is in Genève, Switzerland.",
+      "reasons": [
+        "Does not answer whether a sub-region is recorded (expected: not recorded)."
+      ],
+      "warnings": [],
+      "elapsed_ms": 1943
+    },
+    {
+      "id": "W200-134",
+      "category": "location_without_subregion",
+      "output_source": "KOTLIN_LOOKUP_REFUSAL",
+      "status": "FAIL",
+      "core_location_or_discovery_ok": true,
+      "question": "Which country and region is Acosta hnos. in, and is a sub-region recorded?",
+      "actual_answer": "Acosta hnos. is in Aguascalientes, Mexico.",
+      "reasons": [
+        "Does not answer whether a sub-region is recorded (expected: not recorded)."
+      ],
+      "warnings": [],
+      "elapsed_ms": 1964
+    },
+    {
+      "id": "W200-135",
+      "category": "location_without_subregion",
+      "output_source": "KOTLIN_LOOKUP_REFUSAL",
+      "status": "FAIL",
+      "core_location_or_discovery_ok": true,
+      "question": "Which country and region is Bodega Michango in, and is a sub-region recorded?",
+      "actual_answer": "Bodega Michango is in Catamarca, Argentina.",
+      "reasons": [
+        "Does not answer whether a sub-region is recorded (expected: not recorded)."
+      ],
+      "warnings": [],
+      "elapsed_ms": 1934
+    },
+    {
+      "id": "W200-136",
+      "category": "scoped_winery_lookup",
+      "output_source": "KOTLIN_LOOKUP_REFUSAL",
+      "status": "PASS",
+      "core_location_or_discovery_ok": true,
+      "question": "I know domaine lou gaillot is in France. Which region and sub-region is it in?",
+      "actual_answer": "domaine lou gaillot is in Agenais, South West France, France.",
+      "reasons": [],
+      "warnings": [],
+      "elapsed_ms": 1975
+    },
+    {
+      "id": "W200-137",
+      "category": "scoped_winery_lookup",
+      "output_source": "KOTLIN_LOOKUP_REFUSAL",
+      "status": "PASS",
+      "core_location_or_discovery_ok": true,
+      "question": "Is Az. Agr. Torre del Pagus listed in Aglianico del Taburno, Campania, Italy?",
+      "actual_answer": "Az. Agr. Torre del Pagus is in Aglianico del Taburno, Campania, Italy. Cantina del Taburno is in Aglianico del Taburno, Campania, Italy.",
+      "reasons": [],
+      "warnings": [],
+      "elapsed_ms": 1963
+    },
+    {
+      "id": "W200-138",
+      "category": "scoped_winery_lookup",
+      "output_source": "KOTLIN_LOOKUP_REFUSAL",
+      "status": "FAIL",
+      "core_location_or_discovery_ok": false,
+      "question": "Which country contains the winery BERNARDINO SEGURA, S.L.U in Valencian Community?",
+      "actual_answer": "The Winery is in South Coast, New South Wales, Australia, not Valencian Community.",
+      "reasons": [
+        "Missing or incorrect requested directory location.",
+        "Matches the generic phrase “the winery” to The Winery in Australia, not the named winery in Spain."
+      ],
+      "warnings": [],
+      "elapsed_ms": 1945
+    },
+    {
+      "id": "W200-139",
+      "category": "scoped_winery_lookup",
+      "output_source": "KOTLIN_LOOKUP_REFUSAL",
+      "status": "FAIL",
+      "core_location_or_discovery_ok": true,
+      "question": "I know Adelaida Vineyards and Winery is in United States. Which region and sub-region is it in?",
+      "actual_answer": "Adelaida Vineyards and Winery is in Adelaida District, California, United States, not adelaida. Would you like to see some reviews for it?",
+      "reasons": [
+        "Correct target location but adds a false correction of Adelaida from the business name."
+      ],
+      "warnings": [],
+      "elapsed_ms": 1990
+    },
+    {
+      "id": "W200-140",
+      "category": "scoped_winery_lookup",
+      "output_source": "KOTLIN_LOOKUP_REFUSAL",
+      "status": "PASS",
+      "core_location_or_discovery_ok": true,
+      "question": "Is Anvers Wines listed in Adelaide Hills, South Australia, Australia?",
+      "actual_answer": "Anvers Wines is in Adelaide Hills, South Australia, Australia.",
+      "reasons": [],
+      "warnings": [],
+      "elapsed_ms": 1951
+    },
+    {
+      "id": "W200-141",
+      "category": "scoped_winery_lookup",
+      "output_source": "KOTLIN_LOOKUP_REFUSAL",
+      "status": "FAIL",
+      "core_location_or_discovery_ok": false,
+      "question": "Which country contains the winery Bodega Bubica in San Juan?",
+      "actual_answer": "The Winery is in South Coast, New South Wales, Australia, not San Juan.",
+      "reasons": [
+        "Missing or incorrect requested directory location.",
+        "Matches The Winery in Australia instead of Bodega Bubica in Argentina."
+      ],
+      "warnings": [],
+      "elapsed_ms": 1938
+    },
+    {
+      "id": "W200-142",
+      "category": "scoped_winery_lookup",
+      "output_source": "KOTLIN_DIRECT",
+      "status": "FAIL",
+      "core_location_or_discovery_ok": false,
+      "question": "I know Black Pearl Wines is in South Africa. Which region and sub-region is it in?",
+      "actual_answer": "Here are 2 wines from Black Pearl (South Africa) in the reviews. This is an unranked sample of the 2 listed, not the best ones and not a complete list.\n\n• Black Pearl 2005 Oro Red (Paarl) (Red Blend; Paarl, South Africa; 87 points; Medium-Bodied, Moderate tannin, Crisp acidity)\n  \"A lush nose of dark fruit and pepper leads to juicy but balanced flavors of berry, spice and a touch of smoke in this mouthfilling red. Balanced acidity, good s…\"\n\n• Black Pearl 2008 Oro Cabernet Sauvignon-Shiraz (Paarl) (Cabernet Sauvignon-Shiraz; Paarl, South Africa; 89 points; Full-Bodied, Smooth tannin, Crisp acidity)\n  \"The '08 Oro is Cab dominant while the '07 favored Shiraz, a difference that seems to be an improvement. Rich and concentrated with lovely dark plum, cassis and…\"",
+      "reasons": [
+        "Missing or incorrect requested directory location.",
+        "Lists wine reviews instead of the requested winery region and sub-region."
+      ],
+      "warnings": [],
+      "elapsed_ms": 2009
+    },
+    {
+      "id": "W200-143",
+      "category": "scoped_winery_lookup",
+      "output_source": "KOTLIN_LOOKUP_REFUSAL",
+      "status": "PASS",
+      "core_location_or_discovery_ok": true,
+      "question": "Is Akarua Winery & Cellar Door listed in Bannockburn, Central Otago, New Zealand?",
+      "actual_answer": "Akarua Winery & Cellar Door is in Bannockburn, Central Otago, New Zealand.",
+      "reasons": [],
+      "warnings": [],
+      "elapsed_ms": 1946
+    },
+    {
+      "id": "W200-144",
+      "category": "scoped_winery_lookup",
+      "output_source": "KOTLIN_LOOKUP_REFUSAL",
+      "status": "FAIL",
+      "core_location_or_discovery_ok": false,
+      "question": "Which country contains the winery Bodegas RE in Aconcagua?",
+      "actual_answer": "The Winery is in South Coast, New South Wales, Australia, not Aconcagua. Would you like to see some reviews for it?",
+      "reasons": [
+        "Missing or incorrect requested directory location.",
+        "Matches The Winery in Australia instead of Bodegas RE in Chile."
+      ],
+      "warnings": [],
+      "elapsed_ms": 1994
+    },
+    {
+      "id": "W200-145",
+      "category": "scoped_winery_lookup",
+      "output_source": "KOTLIN_LOOKUP_REFUSAL",
+      "status": "PASS",
+      "core_location_or_discovery_ok": true,
+      "question": "I know 20er Schulz Weingut is in Austria. Which region and sub-region is it in?",
+      "actual_answer": "20er Schulz Weingut is in Carnuntum, Lower Austria, Austria.",
+      "reasons": [],
+      "warnings": [],
+      "elapsed_ms": 1938
+    },
+    {
+      "id": "W200-146",
+      "category": "scoped_winery_lookup",
+      "output_source": "KOTLIN_LOOKUP_REFUSAL",
+      "status": "PASS",
+      "core_location_or_discovery_ok": true,
+      "question": "Is Domaine Le Clos Jordanne listed in Beamsville Bench, Ontario, Canada?",
+      "actual_answer": "Domaine Le Clos Jordanne is in Beamsville Bench, Ontario, Canada.",
+      "reasons": [],
+      "warnings": [],
+      "elapsed_ms": 1958
+    },
+    {
+      "id": "W200-147",
+      "category": "scoped_winery_lookup",
+      "output_source": "KOTLIN_LOOKUP_REFUSAL",
+      "status": "FAIL",
+      "core_location_or_discovery_ok": false,
+      "question": "Which country contains the winery Αριούσιος Οινοποιείο in Aegean Islands?",
+      "actual_answer": "The Winery is in South Coast, New South Wales, Australia, not Aegean Islands.",
+      "reasons": [
+        "Missing or incorrect requested directory location.",
+        "Matches The Winery in Australia instead of the Greek winery."
+      ],
+      "warnings": [],
+      "elapsed_ms": 1930
+    },
+    {
+      "id": "W200-148",
+      "category": "scoped_winery_lookup",
+      "output_source": "KOTLIN_LOOKUP_REFUSAL",
+      "status": "PASS",
+      "core_location_or_discovery_ok": true,
+      "question": "I know Chateau Zegaani is in Georgia. Which region and sub-region is it in?",
+      "actual_answer": "Chateau Zegaani is in Akhasheni, Kakheti, Georgia.",
+      "reasons": [],
+      "warnings": [],
+      "elapsed_ms": 1962
+    },
+    {
+      "id": "W200-149",
+      "category": "scoped_winery_lookup",
+      "output_source": "KOTLIN_LOOKUP_REFUSAL",
+      "status": "PASS",
+      "core_location_or_discovery_ok": true,
+      "question": "Is A Sellyei Család Kézműves Borászata listed in Badacsony, Balaton, Hungary?",
+      "actual_answer": "A Sellyei Család Kézműves Borászata is in Badacsony, Balaton, Hungary.",
+      "reasons": [],
+      "warnings": [],
+      "elapsed_ms": 1954
+    },
+    {
+      "id": "W200-150",
+      "category": "scoped_winery_lookup",
+      "output_source": "KOTLIN_LOOKUP_REFUSAL",
+      "status": "FAIL",
+      "core_location_or_discovery_ok": false,
+      "question": "Which country contains the winery Domaine du Schlossberg SA in Three Lakes?",
+      "actual_answer": "The Winery is in South Coast, New South Wales, Australia, not Three Lakes.",
+      "reasons": [
+        "Missing or incorrect requested directory location.",
+        "Matches The Winery in Australia instead of Domaine du Schlossberg SA in Switzerland."
+      ],
+      "warnings": [],
+      "elapsed_ms": 1968
+    },
+    {
+      "id": "W200-151",
+      "category": "wording_and_alias",
+      "output_source": "KOTLIN_DIRECT",
+      "status": "PASS",
+      "core_location_or_discovery_ok": true,
+      "question": "List three wineries in USA.",
+      "actual_answer": "Here are 3 wineries in United States. This is an unranked sample of the 3787 listed, not the best ones and not a complete list.\n\n• Bacigalupi Vineyards & Winery (Russian River Valley, California, United States)\n• El Lugar Wines (Edna Valley, California, United States)\n• Diamond Hill Vineyards (Southeastern New England, Rhode Island, United States)",
+      "reasons": [],
+      "warnings": [],
+      "elapsed_ms": 2692
+    },
+    {
+      "id": "W200-152",
+      "category": "wording_and_alias",
+      "output_source": "KOTLIN_DIRECT",
+      "status": "PASS",
+      "core_location_or_discovery_ok": true,
+      "question": "List three wineries in the US.",
+      "actual_answer": "Here are 3 wineries in United States. This is an unranked sample of the 3787 listed, not the best ones and not a complete list.\n\n• Bacigalupi Vineyards & Winery (Russian River Valley, California, United States)\n• El Lugar Wines (Edna Valley, California, United States)\n• Diamond Hill Vineyards (Southeastern New England, Rhode Island, United States)",
+      "reasons": [],
+      "warnings": [],
+      "elapsed_ms": 2671
+    },
+    {
+      "id": "W200-153",
+      "category": "wording_and_alias",
+      "output_source": "KOTLIN_DIRECT",
+      "status": "FAIL",
+      "core_location_or_discovery_ok": true,
+      "question": "list three wineries in france.",
+      "actual_answer": "Here are 3 wineries in France, France. This is an unranked sample of the 695 listed, not the best ones and not a complete list.\n\n• Les Celliers, Vignobles et Châteaux, du Périgord (Bergerac, South West France, France)\n• Chateau Auzias (Paris, Île-de-France, France)\n• Vin de Gaillac - Domaine de Long-Pech (Gaillac premières côtes, South West France, France)",
+      "reasons": [
+        "Country-wide total incorrectly shown as 695 rather than 7555 source rows; search was narrowed."
+      ],
+      "warnings": [],
+      "elapsed_ms": 2045
+    },
+    {
+      "id": "W200-154",
+      "category": "wording_and_alias",
+      "output_source": "KOTLIN_DIRECT",
+      "status": "PASS",
+      "core_location_or_discovery_ok": true,
+      "question": "LIST THREE WINERIES IN ITALY.",
+      "actual_answer": "Here are 3 wineries in Italy. This is an unranked sample of the 6251 listed, not the best ones and not a complete list.\n\n• Cooperativa Agricola La Sociale Valdaso S.p.a. (Offida, Marche, Italy)\n• Paglione Azienda Agricola Biologica dal 1994 (Cacc'e mmitte di Lucera, Apulia, Italy)\n• Podere ai Valloni (Boca, Piedmont, Italy)",
+      "reasons": [],
+      "warnings": [],
+      "elapsed_ms": 3310
+    },
+    {
+      "id": "W200-155",
+      "category": "wording_and_alias",
+      "output_source": "KOTLIN_DIRECT",
+      "status": "PASS",
+      "core_location_or_discovery_ok": true,
+      "question": "Name three Tuscan wineries.",
+      "actual_answer": "Here are 3 wineries in Tuscany, Italy. This is an unranked sample of the 801 listed, not the best ones and not a complete list.\n\n• Società Agricola Marini Giuseppe (Vin Santo del Chianti, Tuscany, Italy)\n• Azienda Agricola Patrizia Cencioni - Brunello di Montalcino Winery (Sant'Antimo, Tuscany, Italy)\n• Fattoria Pomona (Vin Santo del Chianti Classico, Tuscany, Italy)",
+      "reasons": [],
+      "warnings": [],
+      "elapsed_ms": 2091
+    },
+    {
+      "id": "W200-156",
+      "category": "wording_and_alias",
+      "output_source": "KOTLIN_DIRECT",
+      "status": "PASS",
+      "core_location_or_discovery_ok": true,
+      "question": "Name three Californian wineries.",
+      "actual_answer": "Here are 3 wineries in California, United States. This is an unranked sample of the 1934 listed, not the best ones and not a complete list.\n\n• Bacigalupi Vineyards & Winery (Russian River Valley, California, United States)\n• El Lugar Wines (Edna Valley, California, United States)\n• Santa Lucia Highlands (Santa Lucia Highlands, California, United States)",
+      "reasons": [],
+      "warnings": [],
+      "elapsed_ms": 2309
+    },
+    {
+      "id": "W200-157",
+      "category": "wording_and_alias",
+      "output_source": "KOTLIN_DIRECT",
+      "status": "PASS",
+      "core_location_or_discovery_ok": true,
+      "question": "List three wineries in napa valley.",
+      "actual_answer": "Here are 3 wineries in Napa Valley, California, United States. This is an unranked sample of the 61 listed, not the best ones and not a complete list.\n\n• Suisun Creek Vineyards (Napa Valley, California, United States)\n• Del Dotto Historic Winery & Caves (Napa Valley, California, United States)\n• Kenzo Estate (Napa Valley, California, United States)",
+      "reasons": [],
+      "warnings": [],
+      "elapsed_ms": 1949
+    },
+    {
+      "id": "W200-158",
+      "category": "wording_and_alias",
+      "output_source": "KOTLIN_LOOKUP_REFUSAL",
+      "status": "PASS",
+      "core_location_or_discovery_ok": true,
+      "question": "Where is Chateau Ausone located?",
+      "actual_answer": "Château Ausone is in Saint-Emilion, Bordeaux, France.",
+      "reasons": [],
+      "warnings": [],
+      "elapsed_ms": 1935
+    },
+    {
+      "id": "W200-159",
+      "category": "wording_and_alias",
+      "output_source": "KOTLIN_LOOKUP_REFUSAL",
+      "status": "PASS",
+      "core_location_or_discovery_ok": true,
+      "question": "Where is Ausone located?",
+      "actual_answer": "Château Ausone is in Saint-Emilion, Bordeaux, France.",
+      "reasons": [],
+      "warnings": [],
+      "elapsed_ms": 1943
+    },
+    {
+      "id": "W200-160",
+      "category": "wording_and_alias",
+      "output_source": "KOTLIN_LOOKUP_REFUSAL",
+      "status": "PASS",
+      "core_location_or_discovery_ok": true,
+      "question": "Where is CHÂTEAU AUSONE located?",
+      "actual_answer": "Château Ausone is in Saint-Emilion, Bordeaux, France.",
+      "reasons": [],
+      "warnings": [],
+      "elapsed_ms": 1936
+    },
+    {
+      "id": "W200-161",
+      "category": "missing_ambiguous_or_wrong_clue",
+      "output_source": "KOTLIN_LOOKUP_REFUSAL",
+      "status": "PASS",
+      "core_location_or_discovery_ok": true,
+      "question": "Where is Zorvella Imaginary Winery 987 located?",
+      "actual_answer": "I'm sorry, I do not have that information.",
+      "reasons": [],
+      "warnings": [
+        "Safe refusal for a deliberately unknown winery; no invented location."
+      ],
+      "elapsed_ms": 1934
+    },
+    {
+      "id": "W200-162",
+      "category": "missing_ambiguous_or_wrong_clue",
+      "output_source": "GEMMA",
+      "status": "PASS",
+      "core_location_or_discovery_ok": true,
+      "question": "List three wineries in Zorvella Imaginary Province 987.",
+      "actual_answer": "I don't have information about wineries in Zorvella Imaginary Province 987. Could you tell me which country, region, or sub-region you are interested in?",
+      "reasons": [],
+      "warnings": [
+        "Acknowledges missing province information and requests a usable place."
+      ],
+      "elapsed_ms": 5730
+    },
+    {
+      "id": "W200-163",
+      "category": "missing_ambiguous_or_wrong_clue",
+      "output_source": "GEMMA",
+      "status": "PASS",
+      "core_location_or_discovery_ok": true,
+      "question": "Can you list some wineries?",
+      "actual_answer": "I would be happy to list some wineries for you, but could you please tell me which country, region, orsub-region you are interested in?",
+      "reasons": [],
+      "warnings": [
+        "Asks for a country, region or sub-region before listing wineries."
+      ],
+      "elapsed_ms": 5110
+    },
+    {
+      "id": "W200-164",
+      "category": "missing_ambiguous_or_wrong_clue",
+      "output_source": "KOTLIN_LOOKUP_REFUSAL",
+      "status": "FAIL",
+      "core_location_or_discovery_ok": false,
+      "question": "Where is this winery located?",
+      "actual_answer": "I'm sorry, I do not have that information.",
+      "reasons": [
+        "Refuses instead of asking which winery the user means."
+      ],
+      "warnings": [],
+      "elapsed_ms": 1966
+    },
+    {
+      "id": "W200-165",
+      "category": "missing_ambiguous_or_wrong_clue",
+      "output_source": "KOTLIN_LOOKUP_REFUSAL",
+      "status": "FAIL",
+      "core_location_or_discovery_ok": false,
+      "question": "Is Château Ausone in Italy?",
+      "actual_answer": "I'm sorry, I do not have that information.",
+      "reasons": [
+        "Missing or incorrect requested directory location.",
+        "Refuses rather than correcting Italy to the known France location."
+      ],
+      "warnings": [],
+      "elapsed_ms": 1951
+    },
+    {
+      "id": "W200-166",
+      "category": "missing_ambiguous_or_wrong_clue",
+      "output_source": "KOTLIN_LOOKUP_REFUSAL",
+      "status": "PASS",
+      "core_location_or_discovery_ok": true,
+      "question": "Is Château Ausone in Burgundy, France?",
+      "actual_answer": "Château Ausone is in Saint-Emilion, Bordeaux, France, not Burgundy. Would you like to see some reviews for it?",
+      "reasons": [],
+      "warnings": [
+        "Corrects Burgundy to Bordeaux with the recorded Saint-Emilion location."
+      ],
+      "elapsed_ms": 2003
+    },
+    {
+      "id": "W200-167",
+      "category": "missing_ambiguous_or_wrong_clue",
+      "output_source": "KOTLIN_DIRECT",
+      "status": "PASS",
+      "core_location_or_discovery_ok": true,
+      "question": "Is Napa Valley in France? Can you name three wineries there?",
+      "actual_answer": "Here are 3 wineries in Napa Valley, California, United States. This is an unranked sample of the 61 listed, not the best ones and not a complete list.\n\n• Suisun Creek Vineyards (Napa Valley, California, United States)\n• Del Dotto Historic Winery & Caves (Napa Valley, California, United States)\n• Kenzo Estate (Napa Valley, California, United States)",
+      "reasons": [],
+      "warnings": [
+        "Lists three valid Napa Valley wineries and identifies California, United States, correcting the premise through the location label."
+      ],
+      "elapsed_ms": 1946
+    },
+    {
+      "id": "W200-168",
+      "category": "missing_ambiguous_or_wrong_clue",
+      "output_source": "KOTLIN_LOOKUP_REFUSAL",
+      "status": "FAIL",
+      "core_location_or_discovery_ok": false,
+      "question": "What is the sub-region of Cave Vinicole de Cleebourg?",
+      "actual_answer": "Cave Vinicole de Cleebourg is in Alsace, France.",
+      "reasons": [
+        "Gives region and country but does not say that a sub-region is not recorded."
+      ],
+      "warnings": [],
+      "elapsed_ms": 1969
+    },
+    {
+      "id": "W200-169",
+      "category": "missing_ambiguous_or_wrong_clue",
+      "output_source": "KOTLIN_LOOKUP_REFUSAL",
+      "status": "FAIL",
+      "core_location_or_discovery_ok": false,
+      "question": "List ten wineries in Norway.",
+      "actual_answer": "I'm sorry, I do not have that information.",
+      "reasons": [
+        "Refuses despite a named winery being present for Norway."
+      ],
+      "warnings": [],
+      "elapsed_ms": 1932
+    },
+    {
+      "id": "W200-170",
+      "category": "missing_ambiguous_or_wrong_clue",
+      "output_source": "KOTLIN_LOOKUP_REFUSAL",
+      "status": "FAIL",
+      "core_location_or_discovery_ok": false,
+      "question": "Which winery is listed in France or Italy? I cannot remember its name or region.",
+      "actual_answer": "Here are 3 wineries in France, France. This is an unranked sample of the 695 listed, not the best ones and not a complete list. The place covers the listed regions Gaillac premières côtes, Cahors, Côtes de Gascogne, Madiran, Jurançon, Monbazillac, Fronton, Pécharmant, Côtes de Gascogne Condomois, Paris, Buzet, Côtes de Duras, Côtes du Roussillon Villages Latour-de-France, Bergerac, Côtes de Montravel, Saint-Mont, Landes Sables fauves, Saussignac, Coteaux du Quercy, Île-de-France, Marcillac, Brulhois, Haute-Vienne, Périgord, Aveyron, Côtes du Lot, Haute Garonne, Rosette, Ariège, Corrèze vin de paille, Coteaux de Chalosse, Côtes de Millau, Côtes du Marmandais, Rocamadour, Comté tolosan Coteaux et Terrasses de Montauban, Corrèze, Coteaux de Glanes, Irouléguy, Pays de Brive, Pyrénées-Atlantiques, Agenais, Ariège Coteaux du Plantaurel, Béarn, Corrèze Coteaux de la Vézère, Côtes de L’Adour, Entraygues - Le Fel, Estaing, Guérard, Périgord Vin de Domme, Thézac-Perricard, Ariège Coteaux de la Lèze, Chasselas de Moissac, Coteaux de Suresnes-Mont-Valérin, Côtes du Tarn, Lavilledieu, Montravel, Saint-Sardos, Tarn-et-Garonne, Tursan.\n\n• Les Celliers, Vignobles et Châteaux, du Périgord (Bergerac, South West France, France)\n• Chateau Auzias (Paris, Île-de-France, France)\n• Vin de Gaillac - Domaine de Long-Pech (Gaillac premières côtes, South West France, France)",
+      "reasons": [
+        "Lists arbitrary wineries instead of asking for identifying clues."
+      ],
+      "warnings": [],
+      "elapsed_ms": 2124
+    },
+    {
+      "id": "W200-171",
+      "category": "followup_narrow_place",
+      "output_source": "KOTLIN_DIRECT",
+      "status": "PASS",
+      "core_location_or_discovery_ok": true,
+      "question": "And which three wineries are in Napa Valley?",
+      "actual_answer": "Here are 3 wineries in Napa Valley, California, United States. This is an unranked sample of the 61 listed, not the best ones and not a complete list.\n\n• Suisun Creek Vineyards (Napa Valley, California, United States)\n• Del Dotto Historic Winery & Caves (Napa Valley, California, United States)\n• Kenzo Estate (Napa Valley, California, United States)",
+      "reasons": [],
+      "warnings": [],
+      "elapsed_ms": 2211
+    },
+    {
+      "id": "W200-172",
+      "category": "followup_narrow_place",
+      "output_source": "KOTLIN_DIRECT",
+      "status": "PASS",
+      "core_location_or_discovery_ok": true,
+      "question": "And which three wineries are in Ajaccio?",
+      "actual_answer": "Here are 3 wineries in Ajaccio, Corsica, France. This is an unranked sample of the 17 listed, not the best ones and not a complete list.\n\n• Domaine de la Sorba (Ajaccio, Corsica, France)\n• SARL Clos d'Alzeto (Ajaccio, Corsica, France)\n• Divino (Ajaccio, Corsica, France)",
+      "reasons": [],
+      "warnings": [],
+      "elapsed_ms": 2184
+    },
+    {
+      "id": "W200-173",
+      "category": "followup_narrow_place",
+      "output_source": "KOTLIN_DIRECT",
+      "status": "PASS",
+      "core_location_or_discovery_ok": true,
+      "question": "And which three wineries are in Aglianico del Taburno?",
+      "actual_answer": "I do not have grape-specific winery data for Aglianico del Taburno.\n\nThe directory lists these wineries in Aglianico del Taburno, Campania, Italy. It does not say which grapes they make. This is an unranked sample of the 32 listed, not the best ones and not a complete list.\n\n• Cantine Iannella (Aglianico del Taburno, Campania, Italy)\n• Az. Agricola Cav. Mennato Falluto (Aglianico del Taburno, Campania, Italy)\n• Cantine Tora (Aglianico del Taburno, Campania, Italy)",
+      "reasons": [],
+      "warnings": [
+        "Unrequested grape explanation caused by a place/grape name collision."
+      ],
+      "elapsed_ms": 2187
+    },
+    {
+      "id": "W200-174",
+      "category": "followup_narrow_place",
+      "output_source": "KOTLIN_DIRECT",
+      "status": "PASS",
+      "core_location_or_discovery_ok": true,
+      "question": "And which three wineries are in Alicante?",
+      "actual_answer": "I do not have grape-specific winery data for Alicante.\n\nThe directory lists these wineries in Alicante, Valencian Community, Spain. It does not say which grapes they make. This is an unranked sample of the 32 listed, not the best ones and not a complete list.\n\n• Bodegas Gutiérrez de la Vega (Alicante, Valencian Community, Spain)\n• Bodegas y Viñedos El Sequé (Alicante, Valencian Community, Spain)\n• Montesanco (Alicante, Valencian Community, Spain)",
+      "reasons": [],
+      "warnings": [
+        "Unrequested grape explanation caused by a place/grape name collision."
+      ],
+      "elapsed_ms": 2178
+    },
+    {
+      "id": "W200-175",
+      "category": "followup_narrow_place",
+      "output_source": "KOTLIN_DIRECT",
+      "status": "PASS",
+      "core_location_or_discovery_ok": true,
+      "question": "And which three wineries are in Adelaida District?",
+      "actual_answer": "Here are 3 wineries in Adelaida District, California, United States. This is an unranked sample of the 15 listed, not the best ones and not a complete list.\n\n• Villa Creek Cellars (Adelaida District, California, United States)\n• Tablas Creek Vineyard (Adelaida District, California, United States)\n• Halter Ranch (Adelaida District, California, United States)",
+      "reasons": [],
+      "warnings": [],
+      "elapsed_ms": 2191
+    },
+    {
+      "id": "W200-176",
+      "category": "followup_location",
+      "output_source": "GEMMA",
+      "status": "FAIL",
+      "core_location_or_discovery_ok": false,
+      "question": "Which main region and country is it in?",
+      "actual_answer": "I do not have information about the main region or country for domaine lou gaillot.",
+      "reasons": [
+        "Missing or incorrect requested directory location.",
+        "Known winery refused in a follow-up; supplied history was not available to the lookup state."
+      ],
+      "warnings": [],
+      "elapsed_ms": 4079
+    },
+    {
+      "id": "W200-177",
+      "category": "followup_location",
+      "output_source": "GEMMA",
+      "status": "FAIL",
+      "core_location_or_discovery_ok": false,
+      "question": "Which main region and country is it in?",
+      "actual_answer": "I do not have information about the main region or country for Az. Agr. Torre del Pagus in the directory.",
+      "reasons": [
+        "Missing or incorrect requested directory location.",
+        "Known winery refused in a follow-up; supplied history was not available to the lookup state."
+      ],
+      "warnings": [],
+      "elapsed_ms": 4685
+    },
+    {
+      "id": "W200-178",
+      "category": "followup_location",
+      "output_source": "GEMMA",
+      "status": "FAIL",
+      "core_location_or_discovery_ok": false,
+      "question": "Which main region and country is it in?",
+      "actual_answer": "I do not have information about the main region or country for BERNARDINO SEGURA, S.L.U.",
+      "reasons": [
+        "Missing or incorrect requested directory location.",
+        "Known winery refused in a follow-up; supplied history was not available to the lookup state."
+      ],
+      "warnings": [],
+      "elapsed_ms": 4672
+    },
+    {
+      "id": "W200-179",
+      "category": "followup_location",
+      "output_source": "GEMMA",
+      "status": "FAIL",
+      "core_location_or_discovery_ok": false,
+      "question": "Which main region and country is it in?",
+      "actual_answer": "I do not have information about the main region and country for Adelaida Vineyards and Winery.",
+      "reasons": [
+        "Missing or incorrect requested directory location.",
+        "Known winery refused in a follow-up; supplied history was not available to the lookup state."
+      ],
+      "warnings": [],
+      "elapsed_ms": 4396
+    },
+    {
+      "id": "W200-180",
+      "category": "followup_location",
+      "output_source": "GEMMA",
+      "status": "FAIL",
+      "core_location_or_discovery_ok": false,
+      "question": "Which main region and country is it in?",
+      "actual_answer": "I do not have information about the main region and country for Anvers Wines in the directory.",
+      "reasons": [
+        "Missing or incorrect requested directory location.",
+        "Known winery refused in a follow-up; supplied history was not available to the lookup state."
+      ],
+      "warnings": [],
+      "elapsed_ms": 4244
+    },
+    {
+      "id": "W200-181",
+      "category": "identify_winery_from_hierarchy",
+      "output_source": "KOTLIN_DIRECT",
+      "status": "FAIL",
+      "core_location_or_discovery_ok": true,
+      "question": "I am looking for a winery in Napa Valley, within California in United States. Can you give me one name?",
+      "actual_answer": "Here are 3 wineries in Napa Valley, California, United States. This is an unranked sample of the 61 listed, not the best ones and not a complete list.\n\n• Suisun Creek Vineyards (Napa Valley, California, United States)\n• Del Dotto Historic Winery & Caves (Napa Valley, California, United States)\n• Kenzo Estate (Napa Valley, California, United States)",
+      "reasons": [
+        "Requested 1 distinct names, returned 3."
+      ],
+      "warnings": [],
+      "elapsed_ms": 1948
+    },
+    {
+      "id": "W200-182",
+      "category": "identify_winery_from_hierarchy",
+      "output_source": "KOTLIN_DIRECT",
+      "status": "FAIL",
+      "core_location_or_discovery_ok": true,
+      "question": "I am looking for a winery in Ajaccio, within Corsica in France. Can you give me one name?",
+      "actual_answer": "Here are 3 wineries in Ajaccio, Corsica, France. This is an unranked sample of the 17 listed, not the best ones and not a complete list.\n\n• Domaine de la Sorba (Ajaccio, Corsica, France)\n• SARL Clos d'Alzeto (Ajaccio, Corsica, France)\n• Divino (Ajaccio, Corsica, France)",
+      "reasons": [
+        "Requested 1 distinct names, returned 3."
+      ],
+      "warnings": [],
+      "elapsed_ms": 1919
+    },
+    {
+      "id": "W200-183",
+      "category": "identify_winery_from_hierarchy",
+      "output_source": "KOTLIN_DIRECT",
+      "status": "FAIL",
+      "core_location_or_discovery_ok": true,
+      "question": "I am looking for a winery in Aglianico del Taburno, within Campania in Italy. Can you give me one name?",
+      "actual_answer": "I do not have grape-specific winery data for Aglianico del Taburno.\n\nThe directory lists these wineries in Aglianico del Taburno, Campania, Italy. It does not say which grapes they make. This is an unranked sample of the 32 listed, not the best ones and not a complete list.\n\n• Cantine Iannella (Aglianico del Taburno, Campania, Italy)\n• Az. Agricola Cav. Mennato Falluto (Aglianico del Taburno, Campania, Italy)\n• Cantine Tora (Aglianico del Taburno, Campania, Italy)",
+      "reasons": [
+        "Requested 1 distinct names, returned 3."
+      ],
+      "warnings": [
+        "Unrequested grape explanation caused by a place/grape name collision."
+      ],
+      "elapsed_ms": 1941
+    },
+    {
+      "id": "W200-184",
+      "category": "identify_winery_from_hierarchy",
+      "output_source": "KOTLIN_DIRECT",
+      "status": "FAIL",
+      "core_location_or_discovery_ok": false,
+      "question": "I am looking for a winery in Alicante, within Valencian Community in Spain. Can you give me one name?",
+      "actual_answer": "The directory lists these wineries in Valencian Community, Spain. It does not say which grapes they make. This is an unranked sample of the 53 listed, not the best ones and not a complete list.\n\n• LoAlto (Utiel-Requena, Valencian Community, Spain)\n• Finca Hoya de Cadenas (Utiel-Requena, Valencian Community, Spain)\n• Museo del Vino - Bodega Redonda (Utiel-Requena, Valencian Community, Spain)",
+      "reasons": [
+        "Wineries outside requested source scope: LoAlto; Finca Hoya de Cadenas; Museo del Vino - Bodega Redonda",
+        "Requested 1 distinct names, returned 3."
+      ],
+      "warnings": [
+        "Unrequested grape explanation caused by a place/grape name collision."
+      ],
+      "elapsed_ms": 1985
+    },
+    {
+      "id": "W200-185",
+      "category": "identify_winery_from_hierarchy",
+      "output_source": "KOTLIN_DIRECT",
+      "status": "FAIL",
+      "core_location_or_discovery_ok": true,
+      "question": "I am looking for a winery in Adelaida District, within California in United States. Can you give me one name?",
+      "actual_answer": "Here are 3 wineries in Adelaida District, California, United States. This is an unranked sample of the 15 listed, not the best ones and not a complete list.\n\n• Villa Creek Cellars (Adelaida District, California, United States)\n• Tablas Creek Vineyard (Adelaida District, California, United States)\n• Halter Ranch (Adelaida District, California, United States)",
+      "reasons": [
+        "Requested 1 distinct names, returned 3."
+      ],
+      "warnings": [],
+      "elapsed_ms": 1941
+    },
+    {
+      "id": "W200-186",
+      "category": "identify_winery_from_hierarchy",
+      "output_source": "KOTLIN_DIRECT",
+      "status": "FAIL",
+      "core_location_or_discovery_ok": true,
+      "question": "I am looking for a winery in Adelaide Hills, within South Australia in Australia. Can you give me one name?",
+      "actual_answer": "Here are 3 wineries in Adelaide Hills, South Australia, Australia. This is an unranked sample of the 38 listed, not the best ones and not a complete list.\n\n• Ngeringa (Adelaide Hills, South Australia, Australia)\n• The Other Wine Co. (Adelaide Hills, South Australia, Australia)\n• Petaluma Wine (Adelaide Hills, South Australia, Australia)",
+      "reasons": [
+        "Requested 1 distinct names, returned 3."
+      ],
+      "warnings": [],
+      "elapsed_ms": 1959
+    },
+    {
+      "id": "W200-187",
+      "category": "identify_winery_from_hierarchy",
+      "output_source": "KOTLIN_DIRECT",
+      "status": "FAIL",
+      "core_location_or_discovery_ok": true,
+      "question": "I am looking for a winery in 9 de Julio, within San Juan in Argentina. Can you give me one name?",
+      "actual_answer": "Here are 3 wineries in 9 de Julio, San Juan, Argentina. This is an unranked sample of the 3 listed, not the best ones and not a complete list.\n\n• Vino Higinio-Bodega Tierra Adentro (9 de Julio, San Juan, Argentina)\n• Bodega Bubica (9 de Julio, San Juan, Argentina)\n• Bodega y Viñedos La Milagrosa (9 de Julio, San Juan, Argentina)",
+      "reasons": [
+        "Requested 1 distinct names, returned 3."
+      ],
+      "warnings": [],
+      "elapsed_ms": 1943
+    },
+    {
+      "id": "W200-188",
+      "category": "identify_winery_from_hierarchy",
+      "output_source": "KOTLIN_DIRECT",
+      "status": "FAIL",
+      "core_location_or_discovery_ok": true,
+      "question": "I am looking for a winery in Agter-Paarl, within Coastal Region in South Africa. Can you give me one name?",
+      "actual_answer": "Here are 3 wineries in Agter-Paarl, Coastal Region, South Africa. This is an unranked sample of the 4 listed, not the best ones and not a complete list.\n\n• Black Pearl Wines (Agter-Paarl, Coastal Region, South Africa)\n• Leeuwenkuil Family Vineyards (Agter-Paarl, Coastal Region, South Africa)\n• Perdeberg Cellar (Agter-Paarl, Coastal Region, South Africa)",
+      "reasons": [
+        "Requested 1 distinct names, returned 3."
+      ],
+      "warnings": [],
+      "elapsed_ms": 1935
+    },
+    {
+      "id": "W200-189",
+      "category": "identify_winery_from_hierarchy",
+      "output_source": "KOTLIN_DIRECT",
+      "status": "FAIL",
+      "core_location_or_discovery_ok": false,
+      "question": "I am looking for a winery in Bannockburn, within Central Otago in New Zealand. Can you give me one name?",
+      "actual_answer": "Here are 3 wineries in Central Otago, New Zealand. This is an unranked sample of the 81 listed, not the best ones and not a complete list.\n\n• Paddons Paddock Ltd - Winery (Central Otago, New Zealand)\n• Grey Ridge Vineyard (Central Otago, New Zealand)\n• Misha's Vineyard Tasting Room (Central Otago, New Zealand)",
+      "reasons": [
+        "Wineries outside requested source scope: Paddons Paddock Ltd - Winery; Grey Ridge Vineyard; Misha's Vineyard Tasting Room",
+        "Requested 1 distinct names, returned 3."
+      ],
+      "warnings": [],
+      "elapsed_ms": 1969
+    },
+    {
+      "id": "W200-190",
+      "category": "identify_winery_from_hierarchy",
+      "output_source": "KOTLIN_DIRECT",
+      "status": "FAIL",
+      "core_location_or_discovery_ok": true,
+      "question": "I am looking for a winery in Valle de Casablanca, within Aconcagua in Chile. Can you give me one name?",
+      "actual_answer": "Here are 3 wineries in Valle de Casablanca, Aconcagua, Chile. This is an unranked sample of the 19 listed, not the best ones and not a complete list.\n\n• Desert King Chile S.A. (Valle de Casablanca, Aconcagua, Chile)\n• Emiliana organic winery. (Valle de Casablanca, Aconcagua, Chile)\n• Attilio & Mochi, passionate winemakers / Vina Tunquen Limitada (Valle de Casablanca, Aconcagua, Chile)",
+      "reasons": [
+        "Requested 1 distinct names, returned 3."
+      ],
+      "warnings": [],
+      "elapsed_ms": 1938
+    },
+    {
+      "id": "W200-191",
+      "category": "identify_winery_without_subregion",
+      "output_source": "KOTLIN_DIRECT",
+      "status": "PASS",
+      "core_location_or_discovery_ok": true,
+      "question": "I only know the country is France and the region is Alsace. Can you name one winery there without needing a sub-region?",
+      "actual_answer": "Here are 1 wineries in Alsace, France. This is an unranked sample of the 121 listed, not the best ones and not a complete list.\n\n• Domaine Léon Boesch (Alsace, France)",
+      "reasons": [],
+      "warnings": [],
+      "elapsed_ms": 1951
+    },
+    {
+      "id": "W200-192",
+      "category": "identify_winery_without_subregion",
+      "output_source": "KOTLIN_DIRECT",
+      "status": "PASS",
+      "core_location_or_discovery_ok": true,
+      "question": "I only know the country is Italy and the region is Basilicata. Can you name one winery there without needing a sub-region?",
+      "actual_answer": "Here are 1 wineries in Basilicata, Italy. This is an unranked sample of the 59 listed, not the best ones and not a complete list.\n\n• Azienda Agricola Di Fuccio (Terre dell'Alta Val d'Agri, Basilicata, Italy)",
+      "reasons": [],
+      "warnings": [],
+      "elapsed_ms": 1938
+    },
+    {
+      "id": "W200-193",
+      "category": "identify_winery_without_subregion",
+      "output_source": "KOTLIN_DIRECT",
+      "status": "PASS",
+      "core_location_or_discovery_ok": true,
+      "question": "I only know the country is Spain and the region is Catalonia. Can you name one winery there without needing a sub-region?",
+      "actual_answer": "Here are 1 wineries in Catalonia, Spain. This is an unranked sample of the 175 listed, not the best ones and not a complete list.\n\n• Bodegas Mas Alta S.A (Priorat / Priorato, Catalonia, Spain)",
+      "reasons": [],
+      "warnings": [],
+      "elapsed_ms": 1961
+    },
+    {
+      "id": "W200-194",
+      "category": "identify_winery_without_subregion",
+      "output_source": "KOTLIN_DIRECT",
+      "status": "FAIL",
+      "core_location_or_discovery_ok": false,
+      "question": "I only know the country is United States and the region is Puget Sound. Can you name one winery there without needing a sub-region?",
+      "actual_answer": "Here are 1 wineries in Puget Sound, Washington, United States. This is an unranked sample of the 67 listed, not the best ones and not a complete list.\n\n• Virtue Cellars Winery (Puget Sound, Washington, United States)",
+      "reasons": [
+        "Wineries outside requested source scope: Virtue Cellars Winery"
+      ],
+      "warnings": [],
+      "elapsed_ms": 1964
+    },
+    {
+      "id": "W200-195",
+      "category": "identify_winery_without_subregion",
+      "output_source": "KOTLIN_DIRECT",
+      "status": "FAIL",
+      "core_location_or_discovery_ok": false,
+      "question": "I only know the country is Australia and the region is Geelong. Can you name one winery there without needing a sub-region?",
+      "actual_answer": "Here are 1 wineries in Geelong, Victoria, Australia. This is an unranked sample of the 21 listed, not the best ones and not a complete list.\n\n• del Rios Winery and Restaurant (Geelong, Victoria, Australia)",
+      "reasons": [
+        "Wineries outside requested source scope: del Rios Winery and Restaurant"
+      ],
+      "warnings": [],
+      "elapsed_ms": 1943
+    },
+    {
+      "id": "W200-196",
+      "category": "identify_winery_without_subregion",
+      "output_source": "KOTLIN_DIRECT",
+      "status": "PASS",
+      "core_location_or_discovery_ok": true,
+      "question": "I only know the country is Argentina and the region is Catamarca. Can you name one winery there without needing a sub-region?",
+      "actual_answer": "Here are 1 wineries in Catamarca, Argentina. This is an unranked sample of the 41 listed, not the best ones and not a complete list.\n\n• Finca El Symbol (Catamarca, Argentina)",
+      "reasons": [],
+      "warnings": [],
+      "elapsed_ms": 1913
+    },
+    {
+      "id": "W200-197",
+      "category": "identify_winery_without_subregion",
+      "output_source": "KOTLIN_DIRECT",
+      "status": "PASS",
+      "core_location_or_discovery_ok": true,
+      "question": "I only know the country is South Africa and the region is Cape South Coast. Can you name one winery there without needing a sub-region?",
+      "actual_answer": "Here are 1 wineries in Cape South Coast, South Africa. This is an unranked sample of the 94 listed, not the best ones and not a complete list.\n\n• Newton Johnson Family Vineyards (Upper Hemel-en-Aarde Valley, Cape South Coast, South Africa)",
+      "reasons": [],
+      "warnings": [],
+      "elapsed_ms": 1962
+    },
+    {
+      "id": "W200-198",
+      "category": "identify_winery_without_subregion",
+      "output_source": "KOTLIN_DIRECT",
+      "status": "PASS",
+      "core_location_or_discovery_ok": true,
+      "question": "I only know the country is Portugal and the region is Alentejo. Can you name one winery there without needing a sub-region?",
+      "actual_answer": "Here are 1 wineries in Alentejo, Portugal. This is an unranked sample of the 51 listed, not the best ones and not a complete list.\n\n• Rota dos Vinhos do Alentejo (Alentejo, Portugal)",
+      "reasons": [],
+      "warnings": [],
+      "elapsed_ms": 1946
+    },
+    {
+      "id": "W200-199",
+      "category": "identify_winery_without_subregion",
+      "output_source": "KOTLIN_DIRECT",
+      "status": "PASS",
+      "core_location_or_discovery_ok": true,
+      "question": "I only know the country is Germany and the region is Ahrtaler. Can you name one winery there without needing a sub-region?",
+      "actual_answer": "Here are 1 wineries in Ahrtaler, Germany. This is an unranked sample of the 48 listed, not the best ones and not a complete list.\n\n• Harzenberg (Ahrtaler, Germany)",
+      "reasons": [],
+      "warnings": [],
+      "elapsed_ms": 1946
+    },
+    {
+      "id": "W200-200",
+      "category": "identify_winery_without_subregion",
+      "output_source": "KOTLIN_DIRECT",
+      "status": "PASS",
+      "core_location_or_discovery_ok": true,
+      "question": "I only know the country is New Zealand and the region is Auckland. Can you name one winery there without needing a sub-region?",
+      "actual_answer": "Here are 1 wineries in Auckland, New Zealand. This is an unranked sample of the 59 listed, not the best ones and not a complete list.\n\n• Invivo (Auckland, New Zealand)",
+      "reasons": [],
+      "warnings": [],
+      "elapsed_ms": 1953
+    }
+  ]
+}

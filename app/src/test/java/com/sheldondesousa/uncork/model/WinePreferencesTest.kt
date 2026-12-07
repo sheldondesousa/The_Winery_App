@@ -85,6 +85,7 @@ class WinePreferencesTest {
                 wineType = "red",
                 country = "France",
                 body = "Full-Bodied",
+                tannin = "Medium",
                 occasion = "dinner",
             ),
             preferences.mergeIntoGemmaCard(generated),

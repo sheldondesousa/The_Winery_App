@@ -1,0 +1,140 @@
+{
+  "partial_index": false,
+  "total": 153809,
+  "embedded": 153809,
+  "threshold": 0.65,
+  "cases": [
+    {
+      "query": "crisp citrus wine with grilled fish",
+      "top": [
+        {
+          "score": 0.767842,
+          "id": "grape_profile:Gra\u0161evina",
+          "source_type": "grape_profile",
+          "country": "",
+          "grape": "Gra\u0161evina",
+          "rating": null,
+          "passes_threshold": true
+        },
+        {
+          "score": 0.766765,
+          "id": "grape_profile:Verdelho",
+          "source_type": "grape_profile",
+          "country": "",
+          "grape": "Verdelho",
+          "rating": null,
+          "passes_threshold": true
+        },
+        {
+          "score": 0.76386,
+          "id": "grape_profile:Arinto",
+          "source_type": "grape_profile",
+          "country": "",
+          "grape": "Arinto",
+          "rating": null,
+          "passes_threshold": true
+        }
+      ],
+      "seconds": 0.041
+    },
+    {
+      "query": "a gentle light red wine with mushroom dishes",
+      "top": [
+        {
+          "score": 0.765865,
+          "id": "grape_profile:Pinot Noir",
+          "source_type": "grape_profile",
+          "country": "",
+          "grape": "Pinot Noir",
+          "rating": null,
+          "passes_threshold": true
+        },
+        {
+          "score": 0.764192,
+          "id": "grape_profile:Schwarzriesling",
+          "source_type": "grape_profile",
+          "country": "",
+          "grape": "Schwarzriesling",
+          "rating": null,
+          "passes_threshold": true
+        },
+        {
+          "score": 0.75389,
+          "id": "grape_profile:Merlot",
+          "source_type": "grape_profile",
+          "country": "",
+          "grape": "Merlot",
+          "rating": null,
+          "passes_threshold": true
+        }
+      ],
+      "seconds": 0.03
+    },
+    {
+      "query": "How do I repair a bicycle tyre?",
+      "top": [
+        {
+          "score": 0.616027,
+          "id": "winery:b6acde2021fff0b90223283a6c7acd9c60a7f2af73aa4ffdb63a6999d0fe5423",
+          "source_type": "winery",
+          "country": "Slovakia",
+          "grape": "",
+          "rating": null,
+          "passes_threshold": false
+        },
+        {
+          "score": 0.612243,
+          "id": "winery:48a60eebe630a709a7c41706a9d8bad3b5327da2a08a6738db809588f4ff960f",
+          "source_type": "winery",
+          "country": "Spain",
+          "grape": "",
+          "rating": null,
+          "passes_threshold": false
+        },
+        {
+          "score": 0.608913,
+          "id": "winery:d902e94bedd8237b13e62ac3f7317f19bdd57fad23f9afcf12755760c1f863f7",
+          "source_type": "winery",
+          "country": "France",
+          "grape": "",
+          "rating": null,
+          "passes_threshold": false
+        }
+      ],
+      "seconds": 3.407
+    },
+    {
+      "query": "a crisp French Chardonnay rated at least 90",
+      "top": [
+        {
+          "score": 0.845041,
+          "id": "wine_review:22070",
+          "source_type": "wine_review",
+          "country": "France",
+          "grape": "Chardonnay",
+          "rating": 90,
+          "passes_threshold": true
+        },
+        {
+          "score": 0.84349,
+          "id": "wine_review:116198",
+          "source_type": "wine_review",
+          "country": "France",
+          "grape": "Chardonnay",
+          "rating": 93,
+          "passes_threshold": true
+        },
+        {
+          "score": 0.842971,
+          "id": "wine_review:26003",
+          "source_type": "wine_review",
+          "country": "France",
+          "grape": "Chardonnay",
+          "rating": 90,
+          "passes_threshold": true
+        }
+      ],
+      "seconds": 0.056
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "assessment": "Manual atomic-claim review, separate from response-decision metrics",
+  "cases": 100,
+  "precision": {
+    "supported_in_scope_claims": 323,
+    "total_generated_claims": 346,
+    "value": 0.9335260115606936
+  },
+  "recall": {
+    "covered_required_facts": 95,
+    "total_required_facts": 99,
+    "value": 0.9595959595959596
+  },
+  "f1": 0.9463814825666569,
+  "no_information_cases_excluded_from_factual_recall": 25,
+  "unrelated_claims_are_scope_failures": true,
+  "independent_human_validation": false,
+  "policy": "Repeated facts deduplicated within an answer, per-aroma and per-level facts separate; faithful explanations accepted; unsupported grape names/identity and irrelevant material fail combined precision; offers/refusals/policy statements are not positive wine facts.",
+  "gemma_only_precision": {
+    "supported_in_scope_claims": 323,
+    "total_claims": 336,
+    "value": 0.9613095238095238
+  }
+}

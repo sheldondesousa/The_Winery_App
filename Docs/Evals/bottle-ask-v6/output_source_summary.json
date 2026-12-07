@@ -1,0 +1,54 @@
+{
+  "metric": "Answer vs decline, judged from the text the user sees",
+  "positive_class": "Question that should be answered",
+  "source_file": "V6_300.jsonl",
+  "runs": {
+    "1": {
+      "cases": 300,
+      "tp": 271,
+      "fp": 0,
+      "fn": 15,
+      "tn": 14,
+      "accuracy": 0.95,
+      "precision": 1.0,
+      "recall": 0.9475524475524476,
+      "f1": 0.9730700179533215,
+      "route_only_fail_count": 15,
+      "output_source_fail_count": 15,
+      "output_source_fail_ids": [
+        "ASK6-002",
+        "ASK6-005",
+        "ASK6-045",
+        "ASK6-047",
+        "ASK6-048",
+        "ASK6-052",
+        "ASK6-053",
+        "ASK6-054",
+        "ASK6-071",
+        "ASK6-072",
+        "ASK6-084",
+        "ASK6-088",
+        "ASK6-101",
+        "ASK6-136",
+        "ASK6-145"
+      ],
+      "fail_reasons": {
+        "ASK6-002": "Kotlin replied before Gemma was asked (winery list, not the grape answer)",
+        "ASK6-005": "Kotlin replied before Gemma was asked (winery list, not the grape answer)",
+        "ASK6-045": "Reply check replaced Gemma's answer with the refusal",
+        "ASK6-047": "Kotlin replied before Gemma was asked (winery list, not the grape answer)",
+        "ASK6-048": "Reply check replaced Gemma's answer with the refusal",
+        "ASK6-052": "Reply check replaced Gemma's answer with the refusal",
+        "ASK6-053": "Reply check replaced Gemma's answer with the refusal",
+        "ASK6-054": "Reply check replaced Gemma's answer with the refusal",
+        "ASK6-071": "Reply check replaced Gemma's answer with the refusal",
+        "ASK6-072": "Reply check replaced Gemma's answer with the refusal",
+        "ASK6-084": "Reply check replaced Gemma's answer with the refusal",
+        "ASK6-088": "Reply check replaced Gemma's answer with the refusal",
+        "ASK6-101": "Kotlin replied before Gemma was asked (winery list, not the grape answer)",
+        "ASK6-136": "Kotlin replied before Gemma was asked (winery list, not the grape answer)",
+        "ASK6-145": "Kotlin replied before Gemma was asked (winery list, not the grape answer)"
+      }
+    }
+  }
+}

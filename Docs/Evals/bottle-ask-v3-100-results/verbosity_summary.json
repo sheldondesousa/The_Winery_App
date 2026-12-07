@@ -1,0 +1,11 @@
+{
+  "rule": "At most five sentence spans split by user-specified period-boundary regex; nonempty final span retained.",
+  "sentence_boundary_regex": "(?<!\\b(?:[Dd]r|[Mm]r|[Mm]rs|[Mm]s|v|e\\.g|i\\.e))\\.(?=\\s+[A-Z]|\\s*$)",
+  "regex_engine": "JavaScript",
+  "cases": 100,
+  "passes": 100,
+  "maximum_sentence_count": 4,
+  "points": 200,
+  "maximum_points": 200,
+  "not_visual_line_count": true
+}

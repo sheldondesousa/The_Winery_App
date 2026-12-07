@@ -1,5 +1,6 @@
 package com.sheldondesousa.uncork.model
 
+import com.sheldondesousa.uncork.data.knowledge.TanninLevels
 import com.sheldondesousa.uncork.data.reviews.WineSelectionCriteria
 import com.sheldondesousa.uncork.ui.conversation.WineSuggestion
 import org.json.JSONObject
@@ -26,7 +27,7 @@ data class WinePreferences(
         province = province.takeIfResolved(),
         variety = variety.takeIfResolved(),
         body = body.takeIfResolved(),
-        tannin = tannin.takeIfResolved(),
+        tannin = TanninLevels.normalize(tannin).takeIfResolved(),
         acidity = acidity.takeIfResolved(),
     )
 
@@ -48,7 +49,7 @@ data class WinePreferences(
         variety = variety,
         sweetness = sweetness,
         body = body,
-        tannin = tannin,
+        tannin = TanninLevels.normalize(tannin),
         acidity = acidity,
         preferenceFlavor = flavor,
         occasion = occasion,
@@ -59,7 +60,7 @@ data class WinePreferences(
         put("country", country)
         put("province", province)
         put("body", body)
-        put("tannin", tannin)
+        put("tannin", TanninLevels.normalize(tannin))
         put("acidity", acidity)
         put("sweetness", sweetness)
         put("variety", variety)
@@ -74,7 +75,7 @@ data class WinePreferences(
         if (province.takeIfResolved() != null) add("province")
         if (variety.takeIfResolved() != null) add("variety")
         if (body.takeIfResolved() != null) add("body")
-        if (tannin.takeIfResolved() != null) add("tannin")
+        if (TanninLevels.normalize(tannin).takeIfResolved() != null) add("tannin")
         if (acidity.takeIfResolved() != null) add("acidity")
         if (sweetness.takeIfResolved() != null) add("sweetness")
         if (flavor.takeIfResolved() != null) add("flavor")
@@ -87,7 +88,7 @@ data class WinePreferences(
         province = province.takeIfResolved() ?: card.province,
         variety = variety.takeIfResolved() ?: card.variety,
         body = body.takeIfResolved() ?: card.body,
-        tannin = tannin.takeIfResolved() ?: card.tannin,
+        tannin = TanninLevels.normalize(tannin).takeIfResolved() ?: TanninLevels.normalize(card.tannin),
         acidity = acidity.takeIfResolved() ?: card.acidity,
         sweetness = sweetness.takeIfResolved() ?: card.sweetness,
         preferenceFlavor = flavor.takeIfResolved() ?: card.preferenceFlavor,
@@ -137,7 +138,7 @@ data class WinePreferences(
             addMismatch("country", country, cardCountry)
             addMismatch("province", province, cardProvince)
             addMismatch("body", body, cardBody)
-            addMismatch("tannin", tannin, cardTannin)
+            addMismatch("tannin", TanninLevels.normalize(tannin), TanninLevels.normalize(cardTannin))
             addMismatch("acidity", acidity, cardAcidity)
             addMismatch("sweetness", sweetness, cardSweetness)
             addMismatch("variety", variety, cardVariety)
@@ -158,7 +159,7 @@ data class WinePreferences(
                 province = json.preference("province").takeUnless { it.equals(UNKNOWN, ignoreCase = true) }
                     ?: json.preference("region"),
                 body = json.preference("body"),
-                tannin = json.preference("tannin"),
+                tannin = TanninLevels.normalize(json.preference("tannin")),
                 acidity = json.preference("acidity"),
                 sweetness = json.preference("sweetness"),
                 variety = json.preference("variety"),

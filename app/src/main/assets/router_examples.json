@@ -1,0 +1,110 @@
+{
+  "version": 1,
+  "sources": [
+    {
+      "source_type": "production",
+      "intent": "How wine is made: harvest, pressing, fermentation, extraction, blending and maturation.",
+      "questions": [
+        "How is Merlot produced?",
+        "How do winemakers ferment Chardonnay?",
+        "What steps are used to make wine?",
+        "How are grapes harvested for wine?",
+        "How is white wine pressed?",
+        "Explain skin maceration during winemaking.",
+        "When is malolactic fermentation used?",
+        "How is Merlot blended in Bordeaux?",
+        "How is wine matured in oak barrels?",
+        "What happens during lees ageing?",
+        "How are grapes sorted before fermentation?",
+        "What is destemming and crushing?",
+        "Explain alcoholic fermentation in winemaking.",
+        "How do producers clarify grape juice?",
+        "How does barrel maturation affect production?"
+      ]
+    },
+    {
+      "source_type": "winery",
+      "intent": "Winery names and recorded locations only, not grape production or quality claims.",
+      "questions": [
+        "Name wineries in Bordeaux.",
+        "Which wineries are located in California?",
+        "List wine estates in Burgundy.",
+        "Where is Château Climens located?",
+        "Give me winery names from France.",
+        "Which producers are listed in Napa?",
+        "Show wineries in Pomerol.",
+        "Name wineries in the region we discussed.",
+        "Where can I find wineries in Tuscany?",
+        "Which wine estates are in Saint-Émilion?",
+        "List five wineries from Spain.",
+        "What region is this winery in?",
+        "Who makes wine in Bordeaux?",
+        "Are there any wineries in Oregon?",
+        "Give me more winery names from this area."
+      ]
+    },
+    {
+      "source_type": "wine_review",
+      "intent": "Individual critic reviews, scores, bottle quality and tasting opinions; pairings remain outside answer scope.",
+      "questions": [
+        "What do critics say about this wine?",
+        "Is this Merlot any good?",
+        "Show reviews of Cabernet Sauvignon from Bordeaux.",
+        "What score did this wine receive?",
+        "Describe the tasting notes in this bottle review.",
+        "Find wines rated at least 90 points.",
+        "Which wines have the highest critic scores?",
+        "What did reviewers think of this Chardonnay?",
+        "Is the quality of this bottle well reviewed?",
+        "What aromas did the critic identify?",
+        "Show low-scoring and high-scoring reviews.",
+        "Are there any reviews of wines from this winery?",
+        "How did this vintage taste according to the review?",
+        "What food pairings are mentioned in the review?",
+        "Summarise the critic opinions for these wines."
+      ]
+    },
+    {
+      "source_type": "grape_profile",
+      "intent": "General curated grape identity, origin and characteristics, without regional consumer opinions.",
+      "questions": [
+        "What is Merlot?",
+        "Where does Cabernet Sauvignon originate?",
+        "Tell me about the Chardonnay grape.",
+        "What are the characteristics of Pinot Noir?",
+        "What other names does Syrah have?",
+        "What colour is this grape?",
+        "What is the origin of Riesling?",
+        "What are the usual aromas of Merlot?",
+        "Is Cabernet Sauvignon generally tannic?",
+        "What is the typical body of Chardonnay?",
+        "Describe the acidity of this grape variety.",
+        "Where does this grape grow?",
+        "What alcohol range is recorded for Merlot?",
+        "How long can wines from this grape be kept?",
+        "Give me a general grape profile for Malbec."
+      ]
+    },
+    {
+      "source_type": "regional_profile",
+      "intent": "Location-specific grape styles inferred from reviewer wording: body, tannin, acidity, flavours and review coverage.",
+      "questions": [
+        "How do reviewers describe Merlot in Bordeaux?",
+        "What is Chardonnay like in Burgundy according to enthusiasts?",
+        "Describe the regional style of Pinot Noir in Oregon.",
+        "What body do reviewers describe for Malbec from Mendoza?",
+        "How tannic is Cabernet Sauvignon from California according to reviews?",
+        "What acidity is reported for Riesling in Germany?",
+        "What flavours do enthusiasts associate with Syrah in Rhône?",
+        "Describe Sauvignon Blanc in Marlborough from reviewer summaries.",
+        "What is the consumer-described style of Tempranillo in Rioja?",
+        "How do wine enthusiasts describe Italian Sangiovese?",
+        "Summarise the regional profile of Merlot in France.",
+        "What flavour notes are typical in reviews of Australian Shiraz?",
+        "What is Chardonnay like in California compared with Burgundy?",
+        "How many reviews support this regional grape profile?",
+        "What body tannin and acidity are recorded for this grape in this region?"
+      ]
+    }
+  ]
+}

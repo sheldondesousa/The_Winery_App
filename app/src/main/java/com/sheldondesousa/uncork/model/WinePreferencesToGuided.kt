@@ -1,5 +1,6 @@
 package com.sheldondesousa.uncork.model
 
+import com.sheldondesousa.uncork.data.knowledge.TanninLevels
 import com.sheldondesousa.uncork.data.reviews.GrapeVarieties
 import com.sheldondesousa.uncork.ui.guided.GuidedCriteria
 import com.sheldondesousa.uncork.ui.guided.GuidedOptions
@@ -28,7 +29,7 @@ fun WinePreferences.toGuidedCriteria(): GuidedCriteria? {
         country = resolved(country).orEmpty(),
         province = resolved(province).orEmpty(),
         wineType = findType.orEmpty(),
-        tannin = resolved(tannin)?.takeIf { it in GuidedOptions.tannin }.orEmpty(),
+        tannin = resolved(TanninLevels.normalize(tannin))?.takeIf { it in GuidedOptions.tannin }.orEmpty(),
         acidity = resolved(acidity)?.takeIf { it in GuidedOptions.acidity }.orEmpty(),
         body = resolved(body)?.takeIf { it in GuidedOptions.body }.orEmpty(),
         sweetness = sweetness.orEmpty(),

@@ -1,5 +1,6 @@
 package com.sheldondesousa.uncork.ui.stageshow
 
+import com.sheldondesousa.uncork.ui.conversation.withStandardData
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -82,7 +83,9 @@ data class StageWine(
     val userRating: Int? = null,
 )
 
-fun WineSuggestion.toStageWine(): StageWine = StageWine(
+fun WineSuggestion.toStageWine(): StageWine = withStandardData().let { canonical -> canonical.toStandardStageWine() }
+
+private fun WineSuggestion.toStandardStageWine(): StageWine = StageWine(
     ai = WineProfile(
         name = name,
         winery = winery,
@@ -326,7 +329,7 @@ fun StageWine.toWineSuggestion(): WineSuggestion = WineSuggestion(
     variety = ai.variety,
     sweetness = ai.sweetness,
     body = ai.body,
-    tannin = ai.tannin,
+    tannin = com.sheldondesousa.uncork.data.knowledge.TanninLevels.normalize(ai.tannin),
     acidity = ai.acidity,
     flavorNotes = ai.flavorNotes,
     suggestedPairing = ai.suggestedPairing,

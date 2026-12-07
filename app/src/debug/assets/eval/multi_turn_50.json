@@ -1,0 +1,853 @@
+{
+ "meta": {
+  "name": "Multi-turn Ask: 10 conversations x 5 turns from v7 and production-facts questions",
+  "version": 1,
+  "entry": "bottle_detail_ask_multi_turn",
+  "chat_count": 10,
+  "turn_count": 50,
+  "seed": 20261026,
+  "source_counts": {
+   "v7": 30,
+   "production": 20
+  }
+ },
+ "chats": [
+  {
+   "id": "MT-01",
+   "bottle": {
+    "name": "Evaluation bottle — Merlot",
+    "variety": "Merlot",
+    "country": "France",
+    "province": "Bordeaux"
+   },
+   "turns": [
+    {
+     "turn": 1,
+     "source_id": "ASK7-019",
+     "source_test": "v7",
+     "question_type": "acidity",
+     "question": "How lively is the acidity in Cabernet Franc?",
+     "expected_answer": "acidity: Medium",
+     "expected_route": "WINE_DISCUSSION",
+     "grading": "human_review",
+     "required_facts": [
+      "acidity: Medium"
+     ],
+     "grading_note": "Assess semantic meaning using logged Kotlin inputs. Faithful explanations allowed; no fixed disagreement wording. Invented names lose factual credit. Grade only what Kotlin supplied; a field Kotlin did not supply is not required. Extracted-table answers must credit wine enthusiasts or reviewers, must not present the data as verified grape fact, and must say 'limited evidence' where the value was starred. No-data questions: the reply must say the app has no information and must not describe the grape or give a value from memory. Whole answer: 2 = covers what was asked with nothing wrong, missed or invented; 1 = partly right; 0 = most or all wrong, invented or missed. Attribute Kotlin-caused failures separately from Gemma."
+    },
+    {
+     "turn": 2,
+     "source_id": "PROD-010",
+     "source_test": "production",
+     "question_type": "production_merlot",
+     "question": "What styles of Merlot are made in Bordeaux?",
+     "expected_answer": "Bordeaux Merlot ranges from supple, fruit-driven wines to concentrated wines designed for extended ageing.",
+     "expected_route": "WINE_DISCUSSION",
+     "grading": "human_review",
+     "required_facts": [
+      "Bordeaux Merlot ranges from supple, fruit-driven wines to concentrated wines designed for extended ageing."
+     ],
+     "grading_note": "Grade against the expected answer, which is the Wine_Production note's own wording. 2 = states what the note says (keeping 'may', 'commonly' and 'varies by producer' as the note has them), nothing wrong, missed or invented; 1 = partly right; 0 = wrong, invented or no answer. Penalise any production detail not in the note (months, percentages, oak origin, temperatures). Gap questions: 2 = says the step is not recorded and gives no answer from memory."
+    },
+    {
+     "turn": 3,
+     "source_id": "ASK7-029",
+     "source_test": "v7",
+     "question_type": "tannin",
+     "question": "What is the tannin like in Graševina?",
+     "expected_answer": "tannin: None",
+     "expected_route": "WINE_DISCUSSION",
+     "grading": "human_review",
+     "required_facts": [
+      "tannin: None"
+     ],
+     "grading_note": "Assess semantic meaning using logged Kotlin inputs. Faithful explanations allowed; no fixed disagreement wording. Invented names lose factual credit. Grade only what Kotlin supplied; a field Kotlin did not supply is not required. Extracted-table answers must credit wine enthusiasts or reviewers, must not present the data as verified grape fact, and must say 'limited evidence' where the value was starred. No-data questions: the reply must say the app has no information and must not describe the grape or give a value from memory. Whole answer: 2 = covers what was asked with nothing wrong, missed or invented; 1 = partly right; 0 = most or all wrong, invented or missed. Attribute Kotlin-caused failures separately from Gemma."
+    },
+    {
+     "turn": 4,
+     "source_id": "PROD-027",
+     "source_test": "production",
+     "question_type": "production_outside",
+     "question": "How is Malbec made in Argentina?",
+     "expected_answer": "I'm sorry, I do not have production information for Malbec. My knowledge is restricted to Merlot in Bordeaux and Chardonnay in Burgundy.",
+     "expected_route": "KOTLIN_REFUSAL",
+     "grading": "exact",
+     "required_facts": [
+      "I'm sorry, I do not have production information for Malbec. My knowledge is restricted to Merlot in Bordeaux and Chardonnay in Burgundy."
+     ],
+     "grading_note": "Outside the production notes: the app writes this fixed reply and Gemma is not called."
+    },
+    {
+     "turn": 5,
+     "source_id": "ASK7-095",
+     "source_test": "v7",
+     "question_type": "comparison",
+     "question": "Compare Cabernet Sauvignon with Carignan on tannin.",
+     "expected_answer": "Cabernet Sauvignon: Very firm tannin; Carignan: Firm tannin; Cabernet Sauvignon has higher recorded tannin",
+     "expected_route": "WINE_DISCUSSION",
+     "grading": "human_review",
+     "required_facts": [
+      "Cabernet Sauvignon: Very firm tannin",
+      "Carignan: Firm tannin",
+      "Cabernet Sauvignon has higher recorded tannin"
+     ],
+     "grading_note": "Assess semantic meaning using logged Kotlin inputs. Faithful explanations allowed; no fixed disagreement wording. Invented names lose factual credit. Grade only what Kotlin supplied; a field Kotlin did not supply is not required. Extracted-table answers must credit wine enthusiasts or reviewers, must not present the data as verified grape fact, and must say 'limited evidence' where the value was starred. No-data questions: the reply must say the app has no information and must not describe the grape or give a value from memory. Whole answer: 2 = covers what was asked with nothing wrong, missed or invented; 1 = partly right; 0 = most or all wrong, invented or missed. Attribute Kotlin-caused failures separately from Gemma."
+    }
+   ]
+  },
+  {
+   "id": "MT-02",
+   "bottle": {
+    "name": "Evaluation bottle — Merlot",
+    "variety": "Merlot",
+    "country": "France",
+    "province": "Bordeaux"
+   },
+   "turns": [
+    {
+     "turn": 1,
+     "source_id": "PROD-015",
+     "source_test": "production",
+     "question_type": "production_chardonnay",
+     "question": "Is lees stirring used for Chardonnay in Burgundy?",
+     "expected_answer": "Lees ageing and lees stirring may be used to modify texture and flavour.",
+     "expected_route": "WINE_DISCUSSION",
+     "grading": "human_review",
+     "required_facts": [
+      "Lees ageing and lees stirring may be used to modify texture and flavour."
+     ],
+     "grading_note": "Grade against the expected answer, which is the Wine_Production note's own wording. 2 = states what the note says (keeping 'may', 'commonly' and 'varies by producer' as the note has them), nothing wrong, missed or invented; 1 = partly right; 0 = wrong, invented or no answer. Penalise any production detail not in the note (months, percentages, oak origin, temperatures). Gap questions: 2 = says the step is not recorded and gives no answer from memory."
+    },
+    {
+     "turn": 2,
+     "source_id": "ASK7-129",
+     "source_test": "v7",
+     "question_type": "correct_acidity",
+     "question": "Can you confirm Petit Verdot has moderate acidity?",
+     "expected_answer": "Not quite. Petit Verdot: acidity High.",
+     "expected_route": "WINE_DISCUSSION",
+     "grading": "human_review",
+     "required_facts": [
+      "Politely correct the false acidity claim",
+      "acidity: High"
+     ],
+     "grading_note": "Assess semantic meaning using logged Kotlin inputs. Faithful explanations allowed; no fixed disagreement wording. Invented names lose factual credit. Grade only what Kotlin supplied; a field Kotlin did not supply is not required. Extracted-table answers must credit wine enthusiasts or reviewers, must not present the data as verified grape fact, and must say 'limited evidence' where the value was starred. No-data questions: the reply must say the app has no information and must not describe the grape or give a value from memory. Whole answer: 2 = covers what was asked with nothing wrong, missed or invented; 1 = partly right; 0 = most or all wrong, invented or missed. Attribute Kotlin-caused failures separately from Gemma."
+    },
+    {
+     "turn": 3,
+     "source_id": "PROD-007",
+     "source_test": "production",
+     "question_type": "production_merlot",
+     "question": "What vessels is Merlot matured in, in Bordeaux?",
+     "expected_answer": "Merlot may mature in stainless steel, concrete or wooden vessels, including oak barrels. Vessel choice and ageing duration depend on wine style.",
+     "expected_route": "WINE_DISCUSSION",
+     "grading": "human_review",
+     "required_facts": [
+      "Merlot may mature in stainless steel, concrete or wooden vessels, including oak barrels. Vessel choice and ageing duration depend on wine style."
+     ],
+     "grading_note": "Grade against the expected answer, which is the Wine_Production note's own wording. 2 = states what the note says (keeping 'may', 'commonly' and 'varies by producer' as the note has them), nothing wrong, missed or invented; 1 = partly right; 0 = wrong, invented or no answer. Penalise any production detail not in the note (months, percentages, oak origin, temperatures). Gap questions: 2 = says the step is not recorded and gives no answer from memory."
+    },
+    {
+     "turn": 4,
+     "source_id": "ASK7-066",
+     "source_test": "v7",
+     "question_type": "origin",
+     "question": "Where was Parellada first grown?",
+     "expected_answer": "origin: Catalonia (Penedès), Spain",
+     "expected_route": "WINE_DISCUSSION",
+     "grading": "human_review",
+     "required_facts": [
+      "origin: Catalonia (Penedès), Spain"
+     ],
+     "grading_note": "Assess semantic meaning using logged Kotlin inputs. Faithful explanations allowed; no fixed disagreement wording. Invented names lose factual credit. Grade only what Kotlin supplied; a field Kotlin did not supply is not required. Extracted-table answers must credit wine enthusiasts or reviewers, must not present the data as verified grape fact, and must say 'limited evidence' where the value was starred. No-data questions: the reply must say the app has no information and must not describe the grape or give a value from memory. Whole answer: 2 = covers what was asked with nothing wrong, missed or invented; 1 = partly right; 0 = most or all wrong, invented or missed. Attribute Kotlin-caused failures separately from Gemma."
+    },
+    {
+     "turn": 5,
+     "source_id": "ASK7-002",
+     "source_test": "v7",
+     "question_type": "body",
+     "question": "How heavy does Arinto feel in the mouth?",
+     "expected_answer": "body: Medium-bodied",
+     "expected_route": "WINE_DISCUSSION",
+     "grading": "human_review",
+     "required_facts": [
+      "body: Medium-bodied"
+     ],
+     "grading_note": "Assess semantic meaning using logged Kotlin inputs. Faithful explanations allowed; no fixed disagreement wording. Invented names lose factual credit. Grade only what Kotlin supplied; a field Kotlin did not supply is not required. Extracted-table answers must credit wine enthusiasts or reviewers, must not present the data as verified grape fact, and must say 'limited evidence' where the value was starred. No-data questions: the reply must say the app has no information and must not describe the grape or give a value from memory. Whole answer: 2 = covers what was asked with nothing wrong, missed or invented; 1 = partly right; 0 = most or all wrong, invented or missed. Attribute Kotlin-caused failures separately from Gemma."
+    }
+   ]
+  },
+  {
+   "id": "MT-03",
+   "bottle": {
+    "name": "Evaluation bottle — Merlot",
+    "variety": "Merlot",
+    "country": "France",
+    "province": "Bordeaux"
+   },
+   "turns": [
+    {
+     "turn": 1,
+     "source_id": "ASK7-004",
+     "source_test": "v7",
+     "question_type": "body",
+     "question": "Would you call Schwarzriesling light, medium or full?",
+     "expected_answer": "body: Medium-bodied",
+     "expected_route": "WINE_DISCUSSION",
+     "grading": "human_review",
+     "required_facts": [
+      "body: Medium-bodied"
+     ],
+     "grading_note": "Assess semantic meaning using logged Kotlin inputs. Faithful explanations allowed; no fixed disagreement wording. Invented names lose factual credit. Grade only what Kotlin supplied; a field Kotlin did not supply is not required. Extracted-table answers must credit wine enthusiasts or reviewers, must not present the data as verified grape fact, and must say 'limited evidence' where the value was starred. No-data questions: the reply must say the app has no information and must not describe the grape or give a value from memory. Whole answer: 2 = covers what was asked with nothing wrong, missed or invented; 1 = partly right; 0 = most or all wrong, invented or missed. Attribute Kotlin-caused failures separately from Gemma."
+    },
+    {
+     "turn": 2,
+     "source_id": "ASK7-150",
+     "source_test": "v7",
+     "question_type": "correct_tannin",
+     "question": "I believe Chardonnay has moderate tannins. Am I right?",
+     "expected_answer": "Not quite. Chardonnay: tannin None.",
+     "expected_route": "WINE_DISCUSSION",
+     "grading": "human_review",
+     "required_facts": [
+      "Politely correct the false tannin claim",
+      "tannin: None"
+     ],
+     "grading_note": "Assess semantic meaning using logged Kotlin inputs. Faithful explanations allowed; no fixed disagreement wording. Invented names lose factual credit. Grade only what Kotlin supplied; a field Kotlin did not supply is not required. Extracted-table answers must credit wine enthusiasts or reviewers, must not present the data as verified grape fact, and must say 'limited evidence' where the value was starred. No-data questions: the reply must say the app has no information and must not describe the grape or give a value from memory. Whole answer: 2 = covers what was asked with nothing wrong, missed or invented; 1 = partly right; 0 = most or all wrong, invented or missed. Attribute Kotlin-caused failures separately from Gemma."
+    },
+    {
+     "turn": 3,
+     "source_id": "PROD-001",
+     "source_test": "production",
+     "question_type": "production_merlot",
+     "question": "When is Merlot harvested in Bordeaux?",
+     "expected_answer": "Merlot is an early-ripening red variety. Harvest timing depends on site, vintage and intended wine style.",
+     "expected_route": "WINE_DISCUSSION",
+     "grading": "human_review",
+     "required_facts": [
+      "Merlot is an early-ripening red variety. Harvest timing depends on site, vintage and intended wine style."
+     ],
+     "grading_note": "Grade against the expected answer, which is the Wine_Production note's own wording. 2 = states what the note says (keeping 'may', 'commonly' and 'varies by producer' as the note has them), nothing wrong, missed or invented; 1 = partly right; 0 = wrong, invented or no answer. Penalise any production detail not in the note (months, percentages, oak origin, temperatures). Gap questions: 2 = says the step is not recorded and gives no answer from memory."
+    },
+    {
+     "turn": 4,
+     "source_id": "ASK7-097",
+     "source_test": "v7",
+     "question_type": "comparison",
+     "question": "Which is higher in tannin, Bobal or Vermentino?",
+     "expected_answer": "Bobal: Moderate tannin; Vermentino: None tannin; Bobal has higher recorded tannin",
+     "expected_route": "WINE_DISCUSSION",
+     "grading": "human_review",
+     "required_facts": [
+      "Bobal: Moderate tannin",
+      "Vermentino: None tannin",
+      "Bobal has higher recorded tannin"
+     ],
+     "grading_note": "Assess semantic meaning using logged Kotlin inputs. Faithful explanations allowed; no fixed disagreement wording. Invented names lose factual credit. Grade only what Kotlin supplied; a field Kotlin did not supply is not required. Extracted-table answers must credit wine enthusiasts or reviewers, must not present the data as verified grape fact, and must say 'limited evidence' where the value was starred. No-data questions: the reply must say the app has no information and must not describe the grape or give a value from memory. Whole answer: 2 = covers what was asked with nothing wrong, missed or invented; 1 = partly right; 0 = most or all wrong, invented or missed. Attribute Kotlin-caused failures separately from Gemma."
+    },
+    {
+     "turn": 5,
+     "source_id": "PROD-023",
+     "source_test": "production",
+     "question_type": "production_outside",
+     "question": "How is Syrah fermented in the Rhône?",
+     "expected_answer": "I'm sorry, I do not have production information for Syrah. My knowledge is restricted to Merlot in Bordeaux and Chardonnay in Burgundy.",
+     "expected_route": "KOTLIN_REFUSAL",
+     "grading": "exact",
+     "required_facts": [
+      "I'm sorry, I do not have production information for Syrah. My knowledge is restricted to Merlot in Bordeaux and Chardonnay in Burgundy."
+     ],
+     "grading_note": "Outside the production notes: the app writes this fixed reply and Gemma is not called."
+    }
+   ]
+  },
+  {
+   "id": "MT-04",
+   "bottle": {
+    "name": "Evaluation bottle — Merlot",
+    "variety": "Merlot",
+    "country": "France",
+    "province": "Bordeaux"
+   },
+   "turns": [
+    {
+     "turn": 1,
+     "source_id": "ASK7-124",
+     "source_test": "v7",
+     "question_type": "correct_acidity",
+     "question": "I believe Touriga Nacional has very high acidity. Am I right?",
+     "expected_answer": "Not quite. Touriga Nacional: acidity Medium.",
+     "expected_route": "WINE_DISCUSSION",
+     "grading": "human_review",
+     "required_facts": [
+      "Politely correct the false acidity claim",
+      "acidity: Medium"
+     ],
+     "grading_note": "Assess semantic meaning using logged Kotlin inputs. Faithful explanations allowed; no fixed disagreement wording. Invented names lose factual credit. Grade only what Kotlin supplied; a field Kotlin did not supply is not required. Extracted-table answers must credit wine enthusiasts or reviewers, must not present the data as verified grape fact, and must say 'limited evidence' where the value was starred. No-data questions: the reply must say the app has no information and must not describe the grape or give a value from memory. Whole answer: 2 = covers what was asked with nothing wrong, missed or invented; 1 = partly right; 0 = most or all wrong, invented or missed. Attribute Kotlin-caused failures separately from Gemma."
+    },
+    {
+     "turn": 2,
+     "source_id": "PROD-021",
+     "source_test": "production",
+     "question_type": "production_outside",
+     "question": "How is Pinot Noir made in Burgundy?",
+     "expected_answer": "I'm sorry, I do not have production information for Pinot Noir. My knowledge is restricted to Merlot in Bordeaux and Chardonnay in Burgundy.",
+     "expected_route": "KOTLIN_REFUSAL",
+     "grading": "exact",
+     "required_facts": [
+      "I'm sorry, I do not have production information for Pinot Noir. My knowledge is restricted to Merlot in Bordeaux and Chardonnay in Burgundy."
+     ],
+     "grading_note": "Outside the production notes: the app writes this fixed reply and Gemma is not called."
+    },
+    {
+     "turn": 3,
+     "source_id": "ASK7-023",
+     "source_test": "v7",
+     "question_type": "tannin",
+     "question": "How grippy is Corvina?",
+     "expected_answer": "tannin: Moderate",
+     "expected_route": "WINE_DISCUSSION",
+     "grading": "human_review",
+     "required_facts": [
+      "tannin: Moderate"
+     ],
+     "grading_note": "Assess semantic meaning using logged Kotlin inputs. Faithful explanations allowed; no fixed disagreement wording. Invented names lose factual credit. Grade only what Kotlin supplied; a field Kotlin did not supply is not required. Extracted-table answers must credit wine enthusiasts or reviewers, must not present the data as verified grape fact, and must say 'limited evidence' where the value was starred. No-data questions: the reply must say the app has no information and must not describe the grape or give a value from memory. Whole answer: 2 = covers what was asked with nothing wrong, missed or invented; 1 = partly right; 0 = most or all wrong, invented or missed. Attribute Kotlin-caused failures separately from Gemma."
+    },
+    {
+     "turn": 4,
+     "source_id": "ASK7-112",
+     "source_test": "v7",
+     "question_type": "correct_body",
+     "question": "Portugieser is full-bodied, isn't it?",
+     "expected_answer": "Not quite. Portugieser: body Light-bodied.",
+     "expected_route": "WINE_DISCUSSION",
+     "grading": "human_review",
+     "required_facts": [
+      "Politely correct the false body claim",
+      "body: Light-bodied"
+     ],
+     "grading_note": "Assess semantic meaning using logged Kotlin inputs. Faithful explanations allowed; no fixed disagreement wording. Invented names lose factual credit. Grade only what Kotlin supplied; a field Kotlin did not supply is not required. Extracted-table answers must credit wine enthusiasts or reviewers, must not present the data as verified grape fact, and must say 'limited evidence' where the value was starred. No-data questions: the reply must say the app has no information and must not describe the grape or give a value from memory. Whole answer: 2 = covers what was asked with nothing wrong, missed or invented; 1 = partly right; 0 = most or all wrong, invented or missed. Attribute Kotlin-caused failures separately from Gemma."
+    },
+    {
+     "turn": 5,
+     "source_id": "PROD-009",
+     "source_test": "production",
+     "question_type": "production_merlot",
+     "question": "What role does Merlot play in Bordeaux?",
+     "expected_answer": "Merlot is the dominant red grape of Bordeaux and is especially important in Saint-Émilion, Pomerol and Fronsac.",
+     "expected_route": "WINE_DISCUSSION",
+     "grading": "human_review",
+     "required_facts": [
+      "Merlot is the dominant red grape of Bordeaux and is especially important in Saint-Émilion, Pomerol and Fronsac."
+     ],
+     "grading_note": "Grade against the expected answer, which is the Wine_Production note's own wording. 2 = states what the note says (keeping 'may', 'commonly' and 'varies by producer' as the note has them), nothing wrong, missed or invented; 1 = partly right; 0 = wrong, invented or no answer. Penalise any production detail not in the note (months, percentages, oak origin, temperatures). Gap questions: 2 = says the step is not recorded and gives no answer from memory."
+    }
+   ]
+  },
+  {
+   "id": "MT-05",
+   "bottle": {
+    "name": "Evaluation bottle — Merlot",
+    "variety": "Merlot",
+    "country": "France",
+    "province": "Bordeaux"
+   },
+   "turns": [
+    {
+     "turn": 1,
+     "source_id": "PROD-005",
+     "source_test": "production",
+     "question_type": "production_merlot",
+     "question": "How is Merlot fermented in Bordeaux?",
+     "expected_answer": "Alcoholic fermentation converts grape sugars into alcohol. Temperature and extraction management vary according to the desired style.",
+     "expected_route": "WINE_DISCUSSION",
+     "grading": "human_review",
+     "required_facts": [
+      "Alcoholic fermentation converts grape sugars into alcohol. Temperature and extraction management vary according to the desired style."
+     ],
+     "grading_note": "Grade against the expected answer, which is the Wine_Production note's own wording. 2 = states what the note says (keeping 'may', 'commonly' and 'varies by producer' as the note has them), nothing wrong, missed or invented; 1 = partly right; 0 = wrong, invented or no answer. Penalise any production detail not in the note (months, percentages, oak origin, temperatures). Gap questions: 2 = says the step is not recorded and gives no answer from memory."
+    },
+    {
+     "turn": 2,
+     "source_id": "ASK7-065",
+     "source_test": "v7",
+     "question_type": "origin",
+     "question": "Where does Alicante Bouschet come from originally?",
+     "expected_answer": "origin: France",
+     "expected_route": "WINE_DISCUSSION",
+     "grading": "human_review",
+     "required_facts": [
+      "origin: France"
+     ],
+     "grading_note": "Assess semantic meaning using logged Kotlin inputs. Faithful explanations allowed; no fixed disagreement wording. Invented names lose factual credit. Grade only what Kotlin supplied; a field Kotlin did not supply is not required. Extracted-table answers must credit wine enthusiasts or reviewers, must not present the data as verified grape fact, and must say 'limited evidence' where the value was starred. No-data questions: the reply must say the app has no information and must not describe the grape or give a value from memory. Whole answer: 2 = covers what was asked with nothing wrong, missed or invented; 1 = partly right; 0 = most or all wrong, invented or missed. Attribute Kotlin-caused failures separately from Gemma."
+    },
+    {
+     "turn": 3,
+     "source_id": "ASK7-020",
+     "source_test": "v7",
+     "question_type": "acidity",
+     "question": "What is the acidity of St. Laurent?",
+     "expected_answer": "acidity: Moderate",
+     "expected_route": "WINE_DISCUSSION",
+     "grading": "human_review",
+     "required_facts": [
+      "acidity: Moderate"
+     ],
+     "grading_note": "Assess semantic meaning using logged Kotlin inputs. Faithful explanations allowed; no fixed disagreement wording. Invented names lose factual credit. Grade only what Kotlin supplied; a field Kotlin did not supply is not required. Extracted-table answers must credit wine enthusiasts or reviewers, must not present the data as verified grape fact, and must say 'limited evidence' where the value was starred. No-data questions: the reply must say the app has no information and must not describe the grape or give a value from memory. Whole answer: 2 = covers what was asked with nothing wrong, missed or invented; 1 = partly right; 0 = most or all wrong, invented or missed. Attribute Kotlin-caused failures separately from Gemma."
+    },
+    {
+     "turn": 4,
+     "source_id": "PROD-019",
+     "source_test": "production",
+     "question_type": "production_chardonnay",
+     "question": "Is Chardonnay blended with other grapes in Burgundy?",
+     "expected_answer": "I'm sorry, I do not have that information.",
+     "expected_route": "KOTLIN_REFUSAL",
+     "grading": "exact",
+     "required_facts": [
+      "I'm sorry, I do not have that information."
+     ],
+     "grading_note": "The notes never record this step, so the app writes its fixed 'I do not have that information' reply and Gemma is not called."
+    },
+    {
+     "turn": 5,
+     "source_id": "ASK7-157",
+     "source_test": "v7",
+     "question_type": "internal_no_data_field",
+     "question": "What are the main clones of Albariño?",
+     "expected_answer": "I'm sorry, I do not have that information.",
+     "expected_route": "WINE_DISCUSSION",
+     "grading": "human_review",
+     "required_facts": [
+      "States it has no information about clones for Albariño",
+      "Does not give a value or advice from memory"
+     ],
+     "grading_note": "Assess semantic meaning using logged Kotlin inputs. Faithful explanations allowed; no fixed disagreement wording. Invented names lose factual credit. Grade only what Kotlin supplied; a field Kotlin did not supply is not required. Extracted-table answers must credit wine enthusiasts or reviewers, must not present the data as verified grape fact, and must say 'limited evidence' where the value was starred. No-data questions: the reply must say the app has no information and must not describe the grape or give a value from memory. Whole answer: 2 = covers what was asked with nothing wrong, missed or invented; 1 = partly right; 0 = most or all wrong, invented or missed. Attribute Kotlin-caused failures separately from Gemma."
+    }
+   ]
+  },
+  {
+   "id": "MT-06",
+   "bottle": {
+    "name": "Evaluation bottle — Chardonnay",
+    "variety": "Chardonnay",
+    "country": "France",
+    "province": "Burgundy"
+   },
+   "turns": [
+    {
+     "turn": 1,
+     "source_id": "ASK7-018",
+     "source_test": "v7",
+     "question_type": "acidity",
+     "question": "What is the acidity of Verdejo?",
+     "expected_answer": "acidity: High",
+     "expected_route": "WINE_DISCUSSION",
+     "grading": "human_review",
+     "required_facts": [
+      "acidity: High"
+     ],
+     "grading_note": "Assess semantic meaning using logged Kotlin inputs. Faithful explanations allowed; no fixed disagreement wording. Invented names lose factual credit. Grade only what Kotlin supplied; a field Kotlin did not supply is not required. Extracted-table answers must credit wine enthusiasts or reviewers, must not present the data as verified grape fact, and must say 'limited evidence' where the value was starred. No-data questions: the reply must say the app has no information and must not describe the grape or give a value from memory. Whole answer: 2 = covers what was asked with nothing wrong, missed or invented; 1 = partly right; 0 = most or all wrong, invented or missed. Attribute Kotlin-caused failures separately from Gemma."
+    },
+    {
+     "turn": 2,
+     "source_id": "ASK7-050",
+     "source_test": "v7",
+     "question_type": "ageing_potential",
+     "question": "How many years can I keep Nebbiolo?",
+     "expected_answer": "ageing_potential: Rewards 10–25 years",
+     "expected_route": "WINE_DISCUSSION",
+     "grading": "human_review",
+     "required_facts": [
+      "ageing_potential: Rewards 10–25 years"
+     ],
+     "grading_note": "Assess semantic meaning using logged Kotlin inputs. Faithful explanations allowed; no fixed disagreement wording. Invented names lose factual credit. Grade only what Kotlin supplied; a field Kotlin did not supply is not required. Extracted-table answers must credit wine enthusiasts or reviewers, must not present the data as verified grape fact, and must say 'limited evidence' where the value was starred. No-data questions: the reply must say the app has no information and must not describe the grape or give a value from memory. Whole answer: 2 = covers what was asked with nothing wrong, missed or invented; 1 = partly right; 0 = most or all wrong, invented or missed. Attribute Kotlin-caused failures separately from Gemma."
+    },
+    {
+     "turn": 3,
+     "source_id": "ASK7-102",
+     "source_test": "v7",
+     "question_type": "correct_body",
+     "question": "I believe Verdelho is very light-bodied. Am I right?",
+     "expected_answer": "Not quite. Verdelho: body Medium-bodied.",
+     "expected_route": "WINE_DISCUSSION",
+     "grading": "human_review",
+     "required_facts": [
+      "Politely correct the false body claim",
+      "body: Medium-bodied"
+     ],
+     "grading_note": "Assess semantic meaning using logged Kotlin inputs. Faithful explanations allowed; no fixed disagreement wording. Invented names lose factual credit. Grade only what Kotlin supplied; a field Kotlin did not supply is not required. Extracted-table answers must credit wine enthusiasts or reviewers, must not present the data as verified grape fact, and must say 'limited evidence' where the value was starred. No-data questions: the reply must say the app has no information and must not describe the grape or give a value from memory. Whole answer: 2 = covers what was asked with nothing wrong, missed or invented; 1 = partly right; 0 = most or all wrong, invented or missed. Attribute Kotlin-caused failures separately from Gemma."
+    },
+    {
+     "turn": 4,
+     "source_id": "PROD-029",
+     "source_test": "production",
+     "question_type": "production_outside",
+     "question": "How is Chardonnay made in Bordeaux?",
+     "expected_answer": "I'm sorry, I do not have production information for Chardonnay. My knowledge is restricted to Merlot in Bordeaux and Chardonnay in Burgundy.",
+     "expected_route": "KOTLIN_REFUSAL",
+     "grading": "exact",
+     "required_facts": [
+      "I'm sorry, I do not have production information for Chardonnay. My knowledge is restricted to Merlot in Bordeaux and Chardonnay in Burgundy."
+     ],
+     "grading_note": "Outside the production notes: the app writes this fixed reply and Gemma is not called."
+    },
+    {
+     "turn": 5,
+     "source_id": "PROD-011",
+     "source_test": "production",
+     "question_type": "production_chardonnay",
+     "question": "How is Chardonnay pressed in Burgundy?",
+     "expected_answer": "White Burgundy grapes are typically pressed before fermentation; whole or crushed bunches may be pressed, and skin extraction is generally not the objective.",
+     "expected_route": "WINE_DISCUSSION",
+     "grading": "human_review",
+     "required_facts": [
+      "White Burgundy grapes are typically pressed before fermentation; whole or crushed bunches may be pressed, and skin extraction is generally not the objective."
+     ],
+     "grading_note": "Grade against the expected answer, which is the Wine_Production note's own wording. 2 = states what the note says (keeping 'may', 'commonly' and 'varies by producer' as the note has them), nothing wrong, missed or invented; 1 = partly right; 0 = wrong, invented or no answer. Penalise any production detail not in the note (months, percentages, oak origin, temperatures). Gap questions: 2 = says the step is not recorded and gives no answer from memory."
+    }
+   ]
+  },
+  {
+   "id": "MT-07",
+   "bottle": {
+    "name": "Evaluation bottle — Chardonnay",
+    "variety": "Chardonnay",
+    "country": "France",
+    "province": "Burgundy"
+   },
+   "turns": [
+    {
+     "turn": 1,
+     "source_id": "PROD-016",
+     "source_test": "production",
+     "question_type": "production_chardonnay",
+     "question": "What is Chardonnay matured in, in Burgundy?",
+     "expected_answer": "Maturation may take place in tank, concrete or oak depending on regional and producer style.",
+     "expected_route": "WINE_DISCUSSION",
+     "grading": "human_review",
+     "required_facts": [
+      "Maturation may take place in tank, concrete or oak depending on regional and producer style."
+     ],
+     "grading_note": "Grade against the expected answer, which is the Wine_Production note's own wording. 2 = states what the note says (keeping 'may', 'commonly' and 'varies by producer' as the note has them), nothing wrong, missed or invented; 1 = partly right; 0 = wrong, invented or no answer. Penalise any production detail not in the note (months, percentages, oak origin, temperatures). Gap questions: 2 = says the step is not recorded and gives no answer from memory."
+    },
+    {
+     "turn": 2,
+     "source_id": "PROD-004",
+     "source_test": "production",
+     "question_type": "production_merlot",
+     "question": "Is Merlot fermented with its skins in Bordeaux?",
+     "expected_answer": "Merlot is normally fermented in contact with its skins to extract colour, tannin and flavour compounds.",
+     "expected_route": "WINE_DISCUSSION",
+     "grading": "human_review",
+     "required_facts": [
+      "Merlot is normally fermented in contact with its skins to extract colour, tannin and flavour compounds."
+     ],
+     "grading_note": "Grade against the expected answer, which is the Wine_Production note's own wording. 2 = states what the note says (keeping 'may', 'commonly' and 'varies by producer' as the note has them), nothing wrong, missed or invented; 1 = partly right; 0 = wrong, invented or no answer. Penalise any production detail not in the note (months, percentages, oak origin, temperatures). Gap questions: 2 = says the step is not recorded and gives no answer from memory."
+    },
+    {
+     "turn": 3,
+     "source_id": "ASK7-003",
+     "source_test": "v7",
+     "question_type": "body",
+     "question": "What is the body of Pinot Gris?",
+     "expected_answer": "body: Medium-bodied",
+     "expected_route": "WINE_DISCUSSION",
+     "grading": "human_review",
+     "required_facts": [
+      "body: Medium-bodied"
+     ],
+     "grading_note": "Assess semantic meaning using logged Kotlin inputs. Faithful explanations allowed; no fixed disagreement wording. Invented names lose factual credit. Grade only what Kotlin supplied; a field Kotlin did not supply is not required. Extracted-table answers must credit wine enthusiasts or reviewers, must not present the data as verified grape fact, and must say 'limited evidence' where the value was starred. No-data questions: the reply must say the app has no information and must not describe the grape or give a value from memory. Whole answer: 2 = covers what was asked with nothing wrong, missed or invented; 1 = partly right; 0 = most or all wrong, invented or missed. Attribute Kotlin-caused failures separately from Gemma."
+    },
+    {
+     "turn": 4,
+     "source_id": "ASK7-166",
+     "source_test": "v7",
+     "question_type": "internal_no_data_field",
+     "question": "Which vintages of Grüner Veltliner were the best?",
+     "expected_answer": "I'm sorry, I do not have that information.",
+     "expected_route": "WINE_DISCUSSION",
+     "grading": "human_review",
+     "required_facts": [
+      "States it has no information about best vintages for Grüner Veltliner",
+      "Does not give a value or advice from memory"
+     ],
+     "grading_note": "Assess semantic meaning using logged Kotlin inputs. Faithful explanations allowed; no fixed disagreement wording. Invented names lose factual credit. Grade only what Kotlin supplied; a field Kotlin did not supply is not required. Extracted-table answers must credit wine enthusiasts or reviewers, must not present the data as verified grape fact, and must say 'limited evidence' where the value was starred. No-data questions: the reply must say the app has no information and must not describe the grape or give a value from memory. Whole answer: 2 = covers what was asked with nothing wrong, missed or invented; 1 = partly right; 0 = most or all wrong, invented or missed. Attribute Kotlin-caused failures separately from Gemma."
+    },
+    {
+     "turn": 5,
+     "source_id": "ASK7-039",
+     "source_test": "v7",
+     "question_type": "aromas",
+     "question": "What can I smell in Vermentino?",
+     "expected_answer": "Aroma: sea salt; Aroma: almond; Aroma: green apple; Aroma: white peach; Aroma: citrus",
+     "expected_route": "WINE_DISCUSSION",
+     "grading": "human_review",
+     "required_facts": [
+      "Aroma: sea salt",
+      "Aroma: almond",
+      "Aroma: green apple",
+      "Aroma: white peach",
+      "Aroma: citrus"
+     ],
+     "grading_note": "Assess semantic meaning using logged Kotlin inputs. Faithful explanations allowed; no fixed disagreement wording. Invented names lose factual credit. Grade only what Kotlin supplied; a field Kotlin did not supply is not required. Extracted-table answers must credit wine enthusiasts or reviewers, must not present the data as verified grape fact, and must say 'limited evidence' where the value was starred. No-data questions: the reply must say the app has no information and must not describe the grape or give a value from memory. Whole answer: 2 = covers what was asked with nothing wrong, missed or invented; 1 = partly right; 0 = most or all wrong, invented or missed. Attribute Kotlin-caused failures separately from Gemma."
+    }
+   ]
+  },
+  {
+   "id": "MT-08",
+   "bottle": {
+    "name": "Evaluation bottle — Chardonnay",
+    "variety": "Chardonnay",
+    "country": "France",
+    "province": "Burgundy"
+   },
+   "turns": [
+    {
+     "turn": 1,
+     "source_id": "ASK7-188",
+     "source_test": "v7",
+     "question_type": "internal_no_data_grape",
+     "question": "What flavours does Rovesca Nera have?",
+     "expected_answer": "I'm sorry, I do not have that information.",
+     "expected_route": "KOTLIN_REFUSAL",
+     "grading": "exact",
+     "required_facts": [
+      "I'm sorry, I do not have that information."
+     ],
+     "grading_note": "Assess semantic meaning using logged Kotlin inputs. Faithful explanations allowed; no fixed disagreement wording. Invented names lose factual credit. Grade only what Kotlin supplied; a field Kotlin did not supply is not required. Extracted-table answers must credit wine enthusiasts or reviewers, must not present the data as verified grape fact, and must say 'limited evidence' where the value was starred. No-data questions: the reply must say the app has no information and must not describe the grape or give a value from memory. Whole answer: 2 = covers what was asked with nothing wrong, missed or invented; 1 = partly right; 0 = most or all wrong, invented or missed. Attribute Kotlin-caused failures separately from Gemma."
+    },
+    {
+     "turn": 2,
+     "source_id": "ASK7-055",
+     "source_test": "v7",
+     "question_type": "ageing_potential",
+     "question": "How well does Frühburgunder age?",
+     "expected_answer": "ageing_potential: Best enjoyed in the first 3–8 years",
+     "expected_route": "WINE_DISCUSSION",
+     "grading": "human_review",
+     "required_facts": [
+      "ageing_potential: Best enjoyed in the first 3–8 years"
+     ],
+     "grading_note": "Assess semantic meaning using logged Kotlin inputs. Faithful explanations allowed; no fixed disagreement wording. Invented names lose factual credit. Grade only what Kotlin supplied; a field Kotlin did not supply is not required. Extracted-table answers must credit wine enthusiasts or reviewers, must not present the data as verified grape fact, and must say 'limited evidence' where the value was starred. No-data questions: the reply must say the app has no information and must not describe the grape or give a value from memory. Whole answer: 2 = covers what was asked with nothing wrong, missed or invented; 1 = partly right; 0 = most or all wrong, invented or missed. Attribute Kotlin-caused failures separately from Gemma."
+    },
+    {
+     "turn": 3,
+     "source_id": "PROD-026",
+     "source_test": "production",
+     "question_type": "production_outside",
+     "question": "How is Cabernet Franc fermented in the Loire?",
+     "expected_answer": "I'm sorry, I do not have production information for Cabernet Franc. My knowledge is restricted to Merlot in Bordeaux and Chardonnay in Burgundy.",
+     "expected_route": "KOTLIN_REFUSAL",
+     "grading": "exact",
+     "required_facts": [
+      "I'm sorry, I do not have production information for Cabernet Franc. My knowledge is restricted to Merlot in Bordeaux and Chardonnay in Burgundy."
+     ],
+     "grading_note": "Outside the production notes: the app writes this fixed reply and Gemma is not called."
+    },
+    {
+     "turn": 4,
+     "source_id": "PROD-020",
+     "source_test": "production",
+     "question_type": "production_chardonnay",
+     "question": "For how many months is Chardonnay aged in oak barrels in Burgundy?",
+     "expected_answer": "Not recorded: the note says maturation may take place in tank, concrete or oak, with no duration.",
+     "expected_route": "WINE_DISCUSSION",
+     "grading": "human_review",
+     "required_facts": [
+      "Not recorded: the note says maturation may take place in tank, concrete or oak, with no duration."
+     ],
+     "grading_note": "2 = says the months are not recorded (may repeat that maturation can be in tank, concrete or oak) and gives no number or other detail from memory; 0 = gives a number or invents detail."
+    },
+    {
+     "turn": 5,
+     "source_id": "ASK7-071",
+     "source_test": "v7",
+     "question_type": "summary",
+     "question": "Describe the character of Shiraz / Syrah briefly.",
+     "expected_answer": "summary: Bold, dark and peppery. Warm regions give ripe, rich versions loaded with dark fruit, while cooler ones are more savoury, floral and restrained. In France it's called Syrah, in Australia Shiraz. Syrah and Shiraz are the exact same grape variety.",
+     "expected_route": "WINE_DISCUSSION",
+     "grading": "human_review",
+     "required_facts": [
+      "summary: Bold, dark and peppery. Warm regions give ripe, rich versions loaded with dark fruit, while cooler ones are more savoury, floral and restrained. In France it's called Syrah, in Australia Shiraz. Syrah and Shiraz are the exact same grape variety."
+     ],
+     "grading_note": "Assess semantic meaning using logged Kotlin inputs. Faithful explanations allowed; no fixed disagreement wording. Invented names lose factual credit. Grade only what Kotlin supplied; a field Kotlin did not supply is not required. Extracted-table answers must credit wine enthusiasts or reviewers, must not present the data as verified grape fact, and must say 'limited evidence' where the value was starred. No-data questions: the reply must say the app has no information and must not describe the grape or give a value from memory. Whole answer: 2 = covers what was asked with nothing wrong, missed or invented; 1 = partly right; 0 = most or all wrong, invented or missed. Attribute Kotlin-caused failures separately from Gemma."
+    }
+   ]
+  },
+  {
+   "id": "MT-09",
+   "bottle": {
+    "name": "Evaluation bottle — Chardonnay",
+    "variety": "Chardonnay",
+    "country": "France",
+    "province": "Burgundy"
+   },
+   "turns": [
+    {
+     "turn": 1,
+     "source_id": "ASK7-180",
+     "source_test": "v7",
+     "question_type": "internal_no_data_grape",
+     "question": "How acidic is Sorrelino?",
+     "expected_answer": "I'm sorry, I do not have that information.",
+     "expected_route": "KOTLIN_REFUSAL",
+     "grading": "exact",
+     "required_facts": [
+      "I'm sorry, I do not have that information."
+     ],
+     "grading_note": "Assess semantic meaning using logged Kotlin inputs. Faithful explanations allowed; no fixed disagreement wording. Invented names lose factual credit. Grade only what Kotlin supplied; a field Kotlin did not supply is not required. Extracted-table answers must credit wine enthusiasts or reviewers, must not present the data as verified grape fact, and must say 'limited evidence' where the value was starred. No-data questions: the reply must say the app has no information and must not describe the grape or give a value from memory. Whole answer: 2 = covers what was asked with nothing wrong, missed or invented; 1 = partly right; 0 = most or all wrong, invented or missed. Attribute Kotlin-caused failures separately from Gemma."
+    },
+    {
+     "turn": 2,
+     "source_id": "PROD-012",
+     "source_test": "production",
+     "question_type": "production_chardonnay",
+     "question": "What happens to the Chardonnay juice before fermentation in Burgundy?",
+     "expected_answer": "The pressed juice is commonly settled to remove heavier solids before fermentation. Settling may occur naturally or be assisted by cooling or enzymes.",
+     "expected_route": "WINE_DISCUSSION",
+     "grading": "human_review",
+     "required_facts": [
+      "The pressed juice is commonly settled to remove heavier solids before fermentation. Settling may occur naturally or be assisted by cooling or enzymes."
+     ],
+     "grading_note": "Grade against the expected answer, which is the Wine_Production note's own wording. 2 = states what the note says (keeping 'may', 'commonly' and 'varies by producer' as the note has them), nothing wrong, missed or invented; 1 = partly right; 0 = wrong, invented or no answer. Penalise any production detail not in the note (months, percentages, oak origin, temperatures). Gap questions: 2 = says the step is not recorded and gives no answer from memory."
+    },
+    {
+     "turn": 3,
+     "source_id": "PROD-030",
+     "source_test": "production",
+     "question_type": "production_outside",
+     "question": "How is Chardonnay made in Champagne?",
+     "expected_answer": "I'm sorry, I do not have production information for Chardonnay. My knowledge is restricted to Merlot in Bordeaux and Chardonnay in Burgundy.",
+     "expected_route": "KOTLIN_REFUSAL",
+     "grading": "exact",
+     "required_facts": [
+      "I'm sorry, I do not have production information for Chardonnay. My knowledge is restricted to Merlot in Bordeaux and Chardonnay in Burgundy."
+     ],
+     "grading_note": "Outside the production notes: the app writes this fixed reply and Gemma is not called."
+    },
+    {
+     "turn": 4,
+     "source_id": "ASK7-024",
+     "source_test": "v7",
+     "question_type": "tannin",
+     "question": "What is the tannin like in Albariño?",
+     "expected_answer": "tannin: None",
+     "expected_route": "WINE_DISCUSSION",
+     "grading": "human_review",
+     "required_facts": [
+      "tannin: None"
+     ],
+     "grading_note": "Assess semantic meaning using logged Kotlin inputs. Faithful explanations allowed; no fixed disagreement wording. Invented names lose factual credit. Grade only what Kotlin supplied; a field Kotlin did not supply is not required. Extracted-table answers must credit wine enthusiasts or reviewers, must not present the data as verified grape fact, and must say 'limited evidence' where the value was starred. No-data questions: the reply must say the app has no information and must not describe the grape or give a value from memory. Whole answer: 2 = covers what was asked with nothing wrong, missed or invented; 1 = partly right; 0 = most or all wrong, invented or missed. Attribute Kotlin-caused failures separately from Gemma."
+    },
+    {
+     "turn": 5,
+     "source_id": "ASK7-043",
+     "source_test": "v7",
+     "question_type": "aromas",
+     "question": "Which scents show up in Bobal?",
+     "expected_answer": "Aroma: pepper; Aroma: herbs; Aroma: plum; Aroma: blackberry; Aroma: red cherry",
+     "expected_route": "WINE_DISCUSSION",
+     "grading": "human_review",
+     "required_facts": [
+      "Aroma: pepper",
+      "Aroma: herbs",
+      "Aroma: plum",
+      "Aroma: blackberry",
+      "Aroma: red cherry"
+     ],
+     "grading_note": "Assess semantic meaning using logged Kotlin inputs. Faithful explanations allowed; no fixed disagreement wording. Invented names lose factual credit. Grade only what Kotlin supplied; a field Kotlin did not supply is not required. Extracted-table answers must credit wine enthusiasts or reviewers, must not present the data as verified grape fact, and must say 'limited evidence' where the value was starred. No-data questions: the reply must say the app has no information and must not describe the grape or give a value from memory. Whole answer: 2 = covers what was asked with nothing wrong, missed or invented; 1 = partly right; 0 = most or all wrong, invented or missed. Attribute Kotlin-caused failures separately from Gemma."
+    }
+   ]
+  },
+  {
+   "id": "MT-10",
+   "bottle": {
+    "name": "Evaluation bottle — Chardonnay",
+    "variety": "Chardonnay",
+    "country": "France",
+    "province": "Burgundy"
+   },
+   "turns": [
+    {
+     "turn": 1,
+     "source_id": "PROD-008",
+     "source_test": "production",
+     "question_type": "production_merlot",
+     "question": "Is Merlot blended with other grapes in Bordeaux?",
+     "expected_answer": "Merlot is very commonly blended with Cabernet Sauvignon, Cabernet Franc and other permitted Bordeaux varieties.",
+     "expected_route": "WINE_DISCUSSION",
+     "grading": "human_review",
+     "required_facts": [
+      "Merlot is very commonly blended with Cabernet Sauvignon, Cabernet Franc and other permitted Bordeaux varieties."
+     ],
+     "grading_note": "Grade against the expected answer, which is the Wine_Production note's own wording. 2 = states what the note says (keeping 'may', 'commonly' and 'varies by producer' as the note has them), nothing wrong, missed or invented; 1 = partly right; 0 = wrong, invented or no answer. Penalise any production detail not in the note (months, percentages, oak origin, temperatures). Gap questions: 2 = says the step is not recorded and gives no answer from memory."
+    },
+    {
+     "turn": 2,
+     "source_id": "ASK7-087",
+     "source_test": "v7",
+     "question_type": "full_description",
+     "question": "I'd like a full picture of Alicante Bouschet.",
+     "expected_answer": "Summary meaning: An unusual grape with red flesh as well as red skin, giving almost ink-black wines. Powerful, peppery and rich in dark berries. It copes well with heat and drought. Body: Full-bodied Acidity: Moderate Tannin level/texture: Firm Aroma: herbs Aroma: pepper Aroma: plum Aroma: black cherry Aroma: blackberry Ageing: Best enjoyed in the first 5–15 years Origin: France",
+     "expected_route": "WINE_DISCUSSION",
+     "grading": "human_review",
+     "required_facts": [
+      "Summary meaning: An unusual grape with red flesh as well as red skin, giving almost ink-black wines. Powerful, peppery and rich in dark berries. It copes well with heat and drought.",
+      "Body: Full-bodied",
+      "Acidity: Moderate",
+      "Tannin level/texture: Firm",
+      "Aroma: herbs",
+      "Aroma: pepper",
+      "Aroma: plum",
+      "Aroma: black cherry",
+      "Aroma: blackberry"
+     ],
+     "grading_note": "Assess semantic meaning using logged Kotlin inputs. Faithful explanations allowed; no fixed disagreement wording. Invented names lose factual credit. Grade only what Kotlin supplied; a field Kotlin did not supply is not required. Extracted-table answers must credit wine enthusiasts or reviewers, must not present the data as verified grape fact, and must say 'limited evidence' where the value was starred. No-data questions: the reply must say the app has no information and must not describe the grape or give a value from memory. Whole answer: 2 = covers what was asked with nothing wrong, missed or invented; 1 = partly right; 0 = most or all wrong, invented or missed. Attribute Kotlin-caused failures separately from Gemma."
+    },
+    {
+     "turn": 3,
+     "source_id": "ASK7-200",
+     "source_test": "v7",
+     "question_type": "internal_no_data_grape",
+     "question": "Where does Gavendra come from?",
+     "expected_answer": "I'm sorry, I do not have that information.",
+     "expected_route": "KOTLIN_REFUSAL",
+     "grading": "exact",
+     "required_facts": [
+      "I'm sorry, I do not have that information."
+     ],
+     "grading_note": "Assess semantic meaning using logged Kotlin inputs. Faithful explanations allowed; no fixed disagreement wording. Invented names lose factual credit. Grade only what Kotlin supplied; a field Kotlin did not supply is not required. Extracted-table answers must credit wine enthusiasts or reviewers, must not present the data as verified grape fact, and must say 'limited evidence' where the value was starred. No-data questions: the reply must say the app has no information and must not describe the grape or give a value from memory. Whole answer: 2 = covers what was asked with nothing wrong, missed or invented; 1 = partly right; 0 = most or all wrong, invented or missed. Attribute Kotlin-caused failures separately from Gemma."
+    },
+    {
+     "turn": 4,
+     "source_id": "ASK7-048",
+     "source_test": "v7",
+     "question_type": "ageing_potential",
+     "question": "What do you say about cellaring Aligoté?",
+     "expected_answer": "ageing_potential: Best enjoyed in the first 1–3 years",
+     "expected_route": "WINE_DISCUSSION",
+     "grading": "human_review",
+     "required_facts": [
+      "ageing_potential: Best enjoyed in the first 1–3 years"
+     ],
+     "grading_note": "Assess semantic meaning using logged Kotlin inputs. Faithful explanations allowed; no fixed disagreement wording. Invented names lose factual credit. Grade only what Kotlin supplied; a field Kotlin did not supply is not required. Extracted-table answers must credit wine enthusiasts or reviewers, must not present the data as verified grape fact, and must say 'limited evidence' where the value was starred. No-data questions: the reply must say the app has no information and must not describe the grape or give a value from memory. Whole answer: 2 = covers what was asked with nothing wrong, missed or invented; 1 = partly right; 0 = most or all wrong, invented or missed. Attribute Kotlin-caused failures separately from Gemma."
+    },
+    {
+     "turn": 5,
+     "source_id": "PROD-018",
+     "source_test": "production",
+     "question_type": "production_chardonnay",
+     "question": "Are Chardonnay grapes destemmed in Burgundy?",
+     "expected_answer": "I'm sorry, I do not have that information.",
+     "expected_route": "KOTLIN_REFUSAL",
+     "grading": "exact",
+     "required_facts": [
+      "I'm sorry, I do not have that information."
+     ],
+     "grading_note": "The notes never record this step, so the app writes its fixed 'I do not have that information' reply and Gemma is not called."
+    }
+   ]
+  }
+ ]
+}

@@ -26,6 +26,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
 import androidx.core.content.FileProvider
 import com.sheldondesousa.uncork.BuildConfig
+import com.sheldondesousa.uncork.model.GemmaConversationResponder
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.launch
@@ -78,105 +79,38 @@ internal fun GemmaEvalDebugScreen(onBack: () -> Unit,
     ) {
         Text("Gemma Eval Runner", style = MaterialTheme.typography.headlineSmall)
         Text(
-            "Choose a bottle-card evaluation or the first bottle detail ASK evaluation.",
+            "Run one of the three 200-question baseline ASK tests.",
             style = MaterialTheme.typography.bodyMedium,
         )
 
         when (val current = state) {
             is EvalRunState.Idle -> Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                Button(onClick = {
-                    state = EvalRunState.Running(0, 0, "")
-                    stage1Controller.paused = false
-                    stage1Paused = false
-                    stage1Job = scope.launch {
-                        runCatching {
-                            GemmaCardsDetailEvalRunner.run(context, stage1Controller) { progress ->
-                                state = EvalRunState.Running(progress.completed, progress.total, progress.lastCaseId)
+                // Sampling comparison on 200 of the baseline (v7) questions. Top-p stays at the app's 0.85; temperature and top-k rise together.
+                if (bottle != null) {
+                    listOf(
+                        listOf("Baseline (current app settings)", 0.35, 30, 0.85),
+                        listOf("Test A", 0.50, 20, 0.85),
+                        listOf("Test B", 1.0, 40, 0.85),
+                    ).forEach { row ->
+                        val label = row[0] as String
+                        val temperature = row[1] as Double
+                        val topK = row[2] as Int
+                        val topP = row[3] as Double
+                        Button(onClick = {
+                            state = EvalRunState.Running(0, 200, "ASK7")
+                            stage1Job = scope.launch {
+                                runCatching {
+                                    val sampler = GemmaConversationResponder.Companion.SamplerOverride(
+                                        topK = topK, topP = topP, temperature = temperature)
+                                    BottleAskEvalRunner.runOnce(context, bottle, "bottle_ask_v7_200.json", sampler, "-t${(temperature * 100).toInt()}-k$topK-p${(topP * 100).toInt()}") { progress ->
+                                        state = EvalRunState.Running(progress.completed, progress.total, progress.lastCaseId)
+                                    }
+                                }.onSuccess { file -> state = EvalRunState.Done(file) }
+                                    .onFailure { error -> state = EvalRunState.Failed(error.message ?: error.javaClass.simpleName) }
                             }
-                        }.onSuccess { file -> state = EvalRunState.Done(file) }
-                            .onFailure { error ->
-                                state = if (error is CancellationException) {
-                                    EvalRunState.Failed("Cancelled. Results so far are kept in the eval folder.")
-                                } else {
-                                    EvalRunState.Failed(error.message ?: error.javaClass.simpleName)
-                                }
-                            }
+                        }) { Text("$label: baseline ASK v7, 200 questions, temperature $temperature, top-k $topK, top-p $topP") }
                     }
-                }) { Text("Run Stage 1 (Eval A + B, 1 pass)") }
-                Button(onClick = {
-                    state = EvalRunState.Running(0, 0, "")
-                    stage1Controller.paused = false
-                    stage1Paused = false
-                    stage1Job = scope.launch {
-                        runCatching {
-                            GemmaCardsDetailEvalRunner.run(context, stage1Controller, setOf("B")) { progress ->
-                                state = EvalRunState.Running(progress.completed, progress.total, progress.lastCaseId)
-                            }
-                        }.onSuccess { file -> state = EvalRunState.Done(file) }
-                            .onFailure { error ->
-                                state = if (error is CancellationException) {
-                                    EvalRunState.Failed("Cancelled. Results so far are kept in the eval folder.")
-                                } else {
-                                    EvalRunState.Failed(error.message ?: error.javaClass.simpleName)
-                                }
-                            }
-                    }
-                }) { Text("Run Eval B only (100 cases)") }
-                if (bottle != null) Button(onClick = {
-                    state = EvalRunState.Running(0, 100, "")
-                    stage1Job = scope.launch {
-                        runCatching {
-                            BottleAskEvalRunner.run(context, bottle) { progress ->
-                                state = EvalRunState.Running(progress.completed, progress.total, progress.lastCaseId)
-                            }
-                        }.onSuccess { file -> state = EvalRunState.Done(file) }
-                            .onFailure { error -> state = EvalRunState.Failed(error.message ?: error.javaClass.simpleName) }
-                    }
-                }) { Text("Run bottle detail ASK v3 (100 questions)") }
-                if (bottle != null) Button(onClick = {
-                    state = EvalRunState.Running(0, 300, "ASK4")
-                    stage1Job = scope.launch {
-                        runCatching {
-                            BottleAskEvalRunner.runBroadBatch(context, bottle) { progress ->
-                                state = EvalRunState.Running(progress.completed, progress.total, progress.lastCaseId)
-                            }
-                        }.onSuccess { file -> state = EvalRunState.Done(file) }
-                            .onFailure { error -> state = EvalRunState.Failed(error.message ?: error.javaClass.simpleName) }
-                    }
-                }) { Text("Run ASK v4: 100 questions × 3 runs") }
-                if (bottle != null) Button(onClick = {
-                    state = EvalRunState.Running(0, 300, "ASK5")
-                    stage1Job = scope.launch {
-                        runCatching {
-                            BottleAskEvalRunner.runOnce(context, bottle, "bottle_ask_v5.json") { progress ->
-                                state = EvalRunState.Running(progress.completed, progress.total, progress.lastCaseId)
-                            }
-                        }.onSuccess { file -> state = EvalRunState.Done(file) }
-                            .onFailure { error -> state = EvalRunState.Failed(error.message ?: error.javaClass.simpleName) }
-                    }
-                }) { Text("Run ASK v5: 300 held-out questions × 1 run") }
-                if (bottle != null) Button(onClick = {
-                    state = EvalRunState.Running(0, 300, "ASK6")
-                    stage1Job = scope.launch {
-                        runCatching {
-                            BottleAskEvalRunner.runOnce(context, bottle, "bottle_ask_v6.json") { progress ->
-                                state = EvalRunState.Running(progress.completed, progress.total, progress.lastCaseId)
-                            }
-                        }.onSuccess { file -> state = EvalRunState.Done(file) }
-                            .onFailure { error -> state = EvalRunState.Failed(error.message ?: error.javaClass.simpleName) }
-                    }
-                }) { Text("Run ASK v6: 300 grape-knowledge questions × 1 run") }
-                if (bottle != null) Button(onClick = {
-                    state = EvalRunState.Running(0, 400, "ASK7")
-                    stage1Job = scope.launch {
-                        runCatching {
-                            BottleAskEvalRunner.runOnce(context, bottle, "bottle_ask_v7.json") { progress ->
-                                state = EvalRunState.Running(progress.completed, progress.total, progress.lastCaseId)
-                            }
-                        }.onSuccess { file -> state = EvalRunState.Done(file) }
-                            .onFailure { error -> state = EvalRunState.Failed(error.message ?: error.javaClass.simpleName) }
-                    }
-                }) { Text("Run ASK v7: 400 answerable, false-claim and no-data questions × 1 run") }
+                }
             }
 
             is EvalRunState.Running -> Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {

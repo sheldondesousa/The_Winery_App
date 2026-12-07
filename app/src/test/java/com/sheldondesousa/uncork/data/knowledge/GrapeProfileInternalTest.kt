@@ -87,14 +87,85 @@ class GrapeProfileInternalTest {
 
     private val style = KaggleExtractedProfile("full*", "medium to high", null, listOf("black pepper", "olive"), "Rhône Valley", "France")
 
+    private fun row(province: String, country: String = "Italy", body: String = "full") = KaggleExtractedProfile(body, null, "medium", emptyList(), province, country)
+
+    @Test fun onlyTheWinesOwnRegionIsSentWhenItHasARow() {
+        val rows = listOf(row("Tuscany"), row("Piedmont"), row("Sicily & Sardinia"))
+        val sent = WineFactsNote.rowsForAskedPlace(rows, "Tuscany")
+        assertEquals(listOf("Tuscany"), sent.map { it.province })
+        assertTrue(sent.none { it.otherPlace })
+        val block = WineFactsNote.kaggleExtractedBlock(sent, "Grape", askedPlace = "Tuscany, Italy")
+        assertTrue(block, block.contains("\n- region: Tuscany; country: Italy; body full; acidity medium") && !block.contains("I don't have information"))
+        assertFalse(block, block.contains("Piedmont") || block.contains("Sicily"))
+    }
+
+    @Test fun anotherPlaceIsOnlyOfferedWithADisclaimerWhenTheWinesOwnHasNoRow() {
+        val rows = listOf(row("Piedmont"), row("Sicily & Sardinia"))
+        val sent = WineFactsNote.rowsForAskedPlace(rows, "Tuscany")
+        assertTrue(sent.all { it.otherPlace })
+        val block = WineFactsNote.kaggleExtractedBlock(sent, "Grape", askedPlace = "Tuscany, Italy")
+        assertTrue(block, block.contains("- I don't have information for Tuscany, Italy, but these are from another place. region: Piedmont; country: Italy; body full") && block.contains("- region: Sicily & Sardinia; country: Italy; body full"))
+    }
+
+    @Test fun theAppWritesTheReplyWhenTheWinesRegionHasNoRow() {
+        val sent = WineFactsNote.rowsForAskedPlace(listOf(row("Tuscany", body = "light")), "Northeastern Italy")
+        assertEquals(
+            "I don't have information for Northeastern Italy, Italy, but some enthusiasts from Tuscany, Italy say: body light; acidity medium.",
+            WineFactsNote.otherPlaceReply(sent, "Northeastern Italy, Italy"),
+        )
+        assertEquals(null, WineFactsNote.otherPlaceReply(WineFactsNote.rowsForAskedPlace(listOf(row("Tuscany")), "Tuscany"), "Tuscany, Italy"))
+    }
+
+    @Test fun askAnswersFromTheAppWhenTheWinesRegionHasNoRowButTheCountryDoes() = kotlinx.coroutines.runBlocking {
+        val rows = WineFactsNote.rowsForAskedPlace(listOf(row("Tuscany", body = "light")), "Northeastern Italy")
+        fun extras(region: String) = com.sheldondesousa.uncork.model.WineAskExtras(
+            base, ownVariety = listOf("Canaiolo"), ownCountry = "Italy", ownRegion = region,
+            loadKaggleExtracted = { _, _ -> rows }, loadReviews = { _, _ -> null },
+        )
+        val lookup = extras("Northeastern Italy").lookup("How tannic is Canaiolo?")
+        assertEquals(
+            "I don't have information for Northeastern Italy, Italy, but some enthusiasts from Tuscany, Italy say: body light; acidity medium.",
+            lookup.refusal,
+        )
+        // The wine's own region has the row: Gemma answers, with the row's text as context.
+        val own = com.sheldondesousa.uncork.model.WineAskExtras(
+            base, ownVariety = listOf("Canaiolo"), ownCountry = "Italy", ownRegion = "Tuscany",
+            loadKaggleExtracted = { _, _ -> WineFactsNote.rowsForAskedPlace(listOf(row("Tuscany")), "Tuscany") }, loadReviews = { _, _ -> null },
+        ).lookup("How tannic is Canaiolo?")
+        assertEquals(null, own.refusal)
+        assertTrue(own.context.orEmpty(), own.context.orEmpty().contains("\n- region: Tuscany; country: Italy; body full"))
+    }
+
+    @Test fun aWineWithNoKnownRegionKeepsTheCountrysRowsWithTheirPlaces() {
+        val rows = listOf(row("Piedmont"), row("Tuscany"), row("Veneto"), row("Lombardy"))
+        val sent = WineFactsNote.rowsForAskedPlace(rows, "")
+        assertEquals(3, sent.size)
+        assertTrue(sent.none { it.otherPlace })
+        val block = WineFactsNote.kaggleExtractedBlock(sent, "Grape")
+        val countryOnly = WineFactsNote.kaggleExtractedBlock(sent, "Grape", placeStyle = WineFactsNote.PlaceStyle.COUNTRY_ONLY)
+        assertTrue(countryOnly, countryOnly.contains("- country: Italy; body full") && !countryOnly.contains("Piedmont"))
+        assertTrue(block, block.contains("- region: Piedmont; country: Italy; body full") && !block.contains("I don't have reviews"))
+    }
+
+    @Test fun aRegionStyleRowNamesTheCountryAndTheRegion() {
+        assertEquals("Vinho Verde, Portugal", WineFactsNote.placeLabel("Portugal", "Vinho Verde"))
+        assertEquals("Sicily & Sardinia, Italy", WineFactsNote.placeLabel("Italy", "Sicily & Sardinia"))
+        assertEquals("Turkey", WineFactsNote.placeLabel("Turkey", "Turkey"))
+        assertEquals("France", WineFactsNote.placeLabel("France", "France Other"))
+        assertEquals("", WineFactsNote.placeLabel("", ""))
+        val noPlace = WineFactsNote.kaggleExtractedBlock(listOf(KaggleExtractedProfile("full", null, "medium", listOf("plum"))), "Grape")
+        assertTrue(noPlace, noPlace.contains("\n- body full; acidity medium; flavours plum") && !noPlace.contains("Overall"))
+        assertTrue(WineFactsNote.KAGGLE_PROVENANCE.contains("Some enthusiasts from [region, country] say"))
+    }
+
     @Test fun regionStyleIsOnlyUsedWhenTheGrapeHasNoNotesAndIsCreditedToEnthusiasts() {
         val wine = WineSuggestion(name = "Estate", province = "Rhône Valley", country = "France", variety = "Zzyzx")
         val withNotes = WineFactsNote.build(wine.copy(variety = "Syrah"), base.find("Syrah"), listOf(style))
         assertFalse(withNotes.contains("Grape_Profile_Kaggle_Extracted"))
         val without = WineFactsNote.build(wine, base.find("Zzyzx"), listOf(style))
-        assertTrue(without.contains("Grape_Profile_Kaggle_Extracted: what wine enthusiasts say about Zzyzx in France"))
-        assertTrue(without.contains("NOT verified grape facts"))
-        assertTrue(without.contains("- Rhône Valley: body full (limited evidence); tannin medium to high; flavours black pepper, olive"))
+        assertTrue(without.contains("Grape_Profile_Kaggle_Extracted: Begin answer with"))
+        assertTrue(without.contains("Some enthusiasts from [region, country] say"))
+        assertTrue(without.contains("\n- region: Rhône Valley; country: France; body full (limited evidence); tannin medium to high; flavours black pepper, olive"))
         assertFalse(without.contains("*"))
         assertFalse(without.contains("acidity"))
     }
@@ -106,8 +177,8 @@ class GrapeProfileInternalTest {
             com.sheldondesousa.uncork.data.reviews.CountryReviewCount("Italy", 400),
         )
         val note = WineFactsNote.build(wine, base.find("Merlot"), otherCountries = others)
-        assertTrue(note.contains("OTHER COUNTRIES with the most reviews of Merlot"))
-        assertTrue(note.contains("United States (900 reviews), Italy (400 reviews)"))
+        // Left out of the warm-up for now.
+        assertFalse(note.contains("OTHER COUNTRIES"))
         assertFalse(WineFactsNote.build(wine, base.find("Merlot")).contains("OTHER COUNTRIES"))
     }
 
@@ -191,18 +262,17 @@ class ReviewDigestNoteTest {
 }
 
 class WineReminderTest {
-    @Test fun reminderNamesTheWineAndRepeatsTheHonestyRuleInAFewLines() {
+    @Test fun reminderNamesTheWineAndTheRulesFollowEveryQuestion() {
         val reminder = WineFactsNote.reminder(
             WineSuggestion(name = "Estate Merlot", province = "Bordeaux", country = "France", variety = "Merlot"),
         )
-        assertTrue(reminder.contains("Estate Merlot (Merlot, Bordeaux, France)"))
-        assertTrue(reminder.contains("State specifics about this bottle or <more context>"))
-        assertTrue(reminder.length < 400)
+        assertEquals("Bottle: Estate Merlot (Merlot, Bordeaux, France)", reminder)
+        assertTrue(WineFactsNote.TURN_REMINDER.contains("under 700 characters"))
     }
 
     @Test fun reminderSkipsUnknownFields() {
         val reminder = WineFactsNote.reminder(WineSuggestion(name = "Unknown", province = "Unknown"))
-        assertTrue(reminder.contains("about this wine."))
+        assertEquals("Bottle: this wine", reminder)
         assertFalse(reminder.contains("Unknown"))
     }
 }
@@ -328,7 +398,7 @@ class AskExtrasKaggleExtractedTest {
         )
         val block = extras.forQuestion("What about Aglianico?")!!
         assertEquals(listOf(listOf("Aglianico") to "Italy"), requests)
-        assertTrue(block.contains("Grape_Profile_Kaggle_Extracted: what wine enthusiasts say about Aglianico in Italy"))
+        assertTrue(block.contains("Grape_Profile_Kaggle_Extracted: Begin answer with"))
         assertNull(extras.forQuestion("Aglianico again?"))
         assertEquals(1, requests.size)
     }
@@ -355,7 +425,7 @@ class AskExtrasKaggleExtractedTest {
         )
         val block = extras.forQuestion("Yes, how is it in Italy?")!!
         assertEquals(listOf(listOf("Merlot") to "Italy"), requests)
-        assertTrue(block.contains("Grape_Profile_Kaggle_Extracted: what wine enthusiasts say about Merlot in Italy"))
+        assertTrue(block.contains("Grape_Profile_Kaggle_Extracted: Begin answer with"))
         assertNull(extras.forQuestion("And in Italy again?"))
     }
 
@@ -502,7 +572,7 @@ class ChatExtrasTest {
         assertTrue(requests.isEmpty())
         val block = extras.forQuestion("What is Aglianico like in Italy?")!!
         assertEquals(listOf(listOf("Aglianico") to "Italy"), requests)
-        assertTrue(block.contains("Grape_Profile_Kaggle_Extracted: what wine enthusiasts say about Aglianico in Italy"))
+        assertTrue(block.contains("Grape_Profile_Kaggle_Extracted: Begin answer with"))
     }
 
     @Test fun winerySamplesWorkWithoutAnOpenWine() = kotlinx.coroutines.runBlocking {
@@ -992,17 +1062,17 @@ class ProductionInKotlinTest {
 
     @Test fun aGrapeWithNoProductionNotesGetsTheAppsOwnSorry() = kotlinx.coroutines.runBlocking {
         val found = extras().lookup("How is Pinot Noir made in Burgundy?")
-        assertEquals("I'm sorry, I do not have information on how Pinot Noir is made in Burgundy.", found.refusal)
+        assertEquals("I'm sorry, I do not have production information for Pinot Noir. My knowledge is restricted to Merlot in Bordeaux and Chardonnay in Burgundy.", found.refusal)
         assertNull(found.context)
-        assertEquals("I'm sorry, I do not have information on how Syrah is made.", extras().lookup("How is Syrah made?").refusal)
+        assertEquals("I'm sorry, I do not have production information for Syrah. My knowledge is restricted to Merlot in Bordeaux and Chardonnay in Burgundy.", extras().lookup("How is Syrah made?").refusal)
     }
 
     @Test fun notesForAnotherPlaceAreOfferedFromTheData() = kotlinx.coroutines.runBlocking {
         val merlot = extras().lookup("How is Merlot made in Burgundy?")
-        assertEquals("I only have production notes for Merlot in Bordeaux, not Burgundy. Would you like to hear about Merlot in Bordeaux?", merlot.refusal)
+        assertEquals("I'm sorry, I do not have production information for Merlot. My knowledge is restricted to Merlot in Bordeaux and Chardonnay in Burgundy.", merlot.refusal)
         val chardonnay = extras().lookup("How is Chardonnay made in Bordeaux?")
-        assertEquals("I only have production notes for Chardonnay in Burgundy, not Bordeaux. Would you like to hear about Chardonnay in Burgundy?", chardonnay.refusal)
-        assertTrue(extras().lookup("How is Chardonnay made in Champagne?").refusal!!.contains("not Champagne"))
+        assertEquals("I'm sorry, I do not have production information for Chardonnay. My knowledge is restricted to Merlot in Bordeaux and Chardonnay in Burgundy.", chardonnay.refusal)
+        assertEquals("I'm sorry, I do not have production information for Chardonnay. My knowledge is restricted to Merlot in Bordeaux and Chardonnay in Burgundy.", extras().lookup("How is Chardonnay made in Champagne?").refusal)
     }
 
     @Test fun noPlaceNamedStillAsksWhichRegion() = kotlinx.coroutines.runBlocking {
@@ -1312,6 +1382,29 @@ class OpinionWordCheckTest {
         assertTrue(context.contains(fallback.substringBefore('.')))
     }
 
+    @Test fun aProductionQuestionGetsOnlyTheNotesForTheStepItNames() = kotlinx.coroutines.runBlocking {
+        suspend fun steps(question: String) = extras().lookup(question).context!!.lines().filter { it.startsWith("- ") && "]: " in it }.map { it.substringBefore(" [").removePrefix("- ") }
+        assertEquals(listOf("Sorting"), steps("Are Merlot grapes sorted before fermentation in Bordeaux?"))
+        assertEquals(listOf("Clarification"), steps("What happens to the Chardonnay juice before fermentation in Burgundy?"))
+        assertEquals(listOf("Fermentation"), steps("How is Merlot fermented in Bordeaux?"))
+        assertEquals(listOf("Maceration"), steps("Is Merlot fermented with its skins in Bordeaux?").filter { it == "Maceration" })
+        assertEquals(listOf("Malolactic fermentation"), steps("Is malolactic fermentation used for Merlot in Bordeaux?"))
+        assertEquals(listOf("Lees"), steps("Is lees stirring used for Chardonnay in Burgundy?"))
+        assertEquals(listOf("Destemming and crushing"), steps("Are Merlot grapes destemmed in Bordeaux?"))
+        assertEquals(listOf("Role of the grape"), steps("What role does Merlot play in Bordeaux?"))
+        assertEquals(listOf("Style"), steps("What styles of Merlot are made in Bordeaux?"))
+    }
+
+    @Test fun aProductionQuestionNamingNoStepGetsTheWholeNote() = kotlinx.coroutines.runBlocking {
+        val lines = extras().lookup("How is Merlot made in Bordeaux?").context!!.lines().filter { it.startsWith("- ") && "]: " in it }
+        assertEquals(10, lines.size)
+    }
+
+    @Test fun theProductionBlockSaysTheTagsAreForReferenceOnly() = kotlinx.coroutines.runBlocking {
+        val context = extras().lookup("Is lees stirring used for Chardonnay in Burgundy?").context!!
+        assertTrue(context.contains("The [bracketed tags] are for reference only"))
+    }
+
     @Test fun pr07FallsBackToExactlyWhatTheNotesSay() = kotlinx.coroutines.runBlocking {
         val context = extras().lookup("What does lees stirring mean in Chardonnay making?").context!!
         val fallback = ReplyCheck.factsFallback(context)!!
@@ -1325,5 +1418,50 @@ class OpinionWordCheckTest {
             assertTrue(name, text.contains("You may rephrase them in simple words, but do not add where something is used, how it is done, how famous or good it is, or any comparison"))
             assertTrue(name, text.contains("If the context gives one short fact, give one short sentence."))
         }
+    }
+}
+
+
+/** The words that bring in the production notes must not also bring in another context block. */
+class ProductionAliasOverlapTest {
+    private val productionWords: Set<String> =
+        (ProductionIntent.HOW_VERBS + ProductionIntent.TERMS + ProductionIntent.ROLE_OR_STYLE_WORDS + com.sheldondesousa.uncork.model.WineAskExtras.STEP_WORDS.keys).toSet()
+
+    @Test fun noProductionWordBringsInAnotherBlock() {
+        productionWords.forEach { w ->
+            listOf(w, "it $w").forEach { probe ->
+                assertFalse("$probe -> ageing field", com.sheldondesousa.uncork.model.AgeingIntent.asksAboutAgeing(probe))
+                assertFalse("$probe -> wineries", com.sheldondesousa.uncork.model.WineryIntent.asksAboutWineries(probe))
+                assertFalse("$probe -> a winery's wines", com.sheldondesousa.uncork.model.WineryWinesIntent.asksAboutWines(probe))
+                assertFalse("$probe -> reviews", ReviewIntent.asksForReviews(probe))
+                assertFalse("$probe -> grape description", com.sheldondesousa.uncork.model.GrapeIntent.asksToDescribe(probe))
+                assertNull("$probe -> unanswerable", com.sheldondesousa.uncork.model.UnanswerableIntent.missingData(probe))
+            }
+        }
+    }
+
+    @Test fun theWordsAnotherBlockOwnsStayOutOfProduction() {
+        // "make" and "produce" are production only after "how" (HOW_ONLY_VERBS), never on their own.
+        listOf("make", "makes", "produce", "produces", "aged", "ageing", "aging", "age").forEach { w ->
+            assertFalse(w, w in productionWords)
+        }
+        assertFalse(ProductionIntent.asksHowMade("How is Merlot aged?"))
+        assertTrue(ProductionIntent.asksHowMade("How do they make Merlot?"))
+        assertFalse(com.sheldondesousa.uncork.model.WineryWinesIntent.asksAboutWines("How do they make Merlot?"))
+        assertTrue(ProductionIntent.asksHowMade("How is Merlot made?"))
+    }
+
+    @Test fun howIsAndWhatIsWithMadeOrProducedAreProduction() {
+        listOf("How do they make Merlot?", "How does a winery produce Chardonnay?", "How is Merlot made?", "How is Chardonnay produced in Burgundy?", "What is Merlot made from?", "What is Chardonnay produced from in Burgundy?")
+            .forEach { assertTrue(it, ProductionIntent.asksHowMade(it)) }
+    }
+
+    @Test fun whereIsTheyAndAWineryNameBelongToTheWinery() {
+        listOf("Where is Merlot made?", "What wines do they make?", "What other wines does Château Margaux produce?", "How is the wine made by this winery?")
+            .forEach { assertFalse(it, ProductionIntent.asksHowMade(it)) }
+        assertTrue(com.sheldondesousa.uncork.model.WineryWinesIntent.asksAboutWines("What wines do they make?"))
+        assertFalse(ProductionIntent.asksHowMade("What is made by Château Margaux?", namesWinery = true))
+        // A production term still counts beside a winery.
+        assertTrue(ProductionIntent.asksHowMade("Does Château Margaux use oak?", namesWinery = true))
     }
 }
